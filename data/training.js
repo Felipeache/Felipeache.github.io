@@ -1,20 +1,20 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-11-28T02:28:06Z",
-  "period_start": "2025-11-28",
-  "period_end": "2026-11-28",
+  "generated_at": "2026-11-29T01:01:34Z",
+  "period_start": "2025-11-29",
+  "period_end": "2026-11-29",
   "totals": {
     "km": 2043.8,
-    "hours": 204.1,
+    "hours": 203.6,
     "elevation": 8998,
-    "sessions": 194
+    "sessions": 193
   },
   "months": [
     {
       "month": "2025-11",
       "km": 15.3,
-      "hours": 2.1,
+      "hours": 1.5,
       "elevation": 60,
-      "sessions": 3
+      "sessions": 2
     },
     {
       "month": "2025-12",
@@ -104,7 +104,7 @@ window.TRAINING_DATA = {
   "weeks": [
     {
       "week": "2025-11-24",
-      "sessions": 3
+      "sessions": 2
     },
     {
       "week": "2025-12-01",
@@ -316,8 +316,8 @@ window.TRAINING_DATA = {
     }
   ],
   "mix": {
-    "strength": 9,
     "run": 171,
+    "strength": 8,
     "ride": 1,
     "other": 7,
     "swim": 6
