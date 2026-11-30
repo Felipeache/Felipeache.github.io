@@ -1,20 +1,20 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-11-29T01:01:34Z",
-  "period_start": "2025-11-29",
-  "period_end": "2026-11-29",
+  "generated_at": "2026-11-30T01:46:30Z",
+  "period_start": "2025-11-30",
+  "period_end": "2026-11-30",
   "totals": {
-    "km": 2043.8,
-    "hours": 203.6,
-    "elevation": 8998,
+    "km": 2059.9,
+    "hours": 205.0,
+    "elevation": 9112,
     "sessions": 193
   },
   "months": [
     {
       "month": "2025-11",
-      "km": 15.3,
-      "hours": 1.5,
-      "elevation": 60,
-      "sessions": 2
+      "km": 12.0,
+      "hours": 1.2,
+      "elevation": 57,
+      "sessions": 1
     },
     {
       "month": "2025-12",
@@ -95,17 +95,13 @@ window.TRAINING_DATA = {
     },
     {
       "month": "2026-11",
-      "km": 66.3,
-      "hours": 9.0,
-      "elevation": 157,
-      "sessions": 9
+      "km": 85.7,
+      "hours": 10.8,
+      "elevation": 274,
+      "sessions": 10
     }
   ],
   "weeks": [
-    {
-      "week": "2025-11-24",
-      "sessions": 2
-    },
     {
       "week": "2025-12-01",
       "sessions": 5
@@ -312,6 +308,10 @@ window.TRAINING_DATA = {
     },
     {
       "week": "2026-11-23",
+      "sessions": 1
+    },
+    {
+      "week": "2026-11-30",
       "sessions": 0
     }
   ],
@@ -340,6 +340,13 @@ window.TRAINING_DATA = {
     }
   },
   "recent": [
+    {
+      "date": "2026-11-29",
+      "category": "run",
+      "km": 19.44,
+      "seconds": 6543,
+      "elevation": 117
+    },
     {
       "date": "2026-11-22",
       "category": "run",
@@ -402,13 +409,6 @@ window.TRAINING_DATA = {
       "km": 12.7,
       "seconds": 4205,
       "elevation": 48
-    },
-    {
-      "date": "2026-10-31",
-      "category": "run",
-      "km": 12.18,
-      "seconds": 3900,
-      "elevation": 31
     }
   ],
   "pbs": {
@@ -434,8 +434,8 @@ window.TRAINING_DATA = {
         "date": "2026-05-03"
       }
     ],
-    "runs_checked": 486,
-    "runs_total": 486,
+    "runs_checked": 487,
+    "runs_total": 487,
     "complete": true
   }
 };
