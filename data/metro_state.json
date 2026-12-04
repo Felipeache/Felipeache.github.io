@@ -999,6 +999,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-04": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": true
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": true
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": false
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -1328,6 +1378,26 @@
       "severity": "blocked",
       "title": "Métro 10 : Mesures de sécurité demandées par la Préfecture de Police - Trafic interrompu",
       "body": "Jusqu'à nouvel ordre, le trafic est interrompu entre Gare d’Austerlitz et Jussieu en raison de mesures de sécurité demandées par la Préfecture de Police.",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "af125b3b-14d4-4a6b-a2c1-69069c8f1bc2": {
+      "line": "2",
+      "first_seen": "2026-12-04",
+      "severity": "perturbed",
+      "title": "Métro 2 : Bagage oublié dans les espaces - Trains stationnent",
+      "body": "Des trains stationnent entre Couronnes et Anvers en raison d'un bagage oublié dans les espaces à La Chapelle .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "b5c65111-d6c7-498f-8154-76e15415c8fc": {
+      "line": "6",
+      "first_seen": "2026-12-04",
+      "severity": "perturbed",
+      "title": "Métro 6 : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation à Nation .",
       "tags": [
         "Actualité"
       ]
