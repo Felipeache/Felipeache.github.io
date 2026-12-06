@@ -1,7 +1,7 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-12-05T02:14:31Z",
-  "period_start": "2025-12-05",
-  "period_end": "2026-12-05",
+  "generated_at": "2026-12-06T01:27:34Z",
+  "period_start": "2025-12-06",
+  "period_end": "2026-12-06",
   "totals": {
     "km": 2019.5,
     "hours": 201.8,
