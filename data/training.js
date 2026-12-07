@@ -1,20 +1,20 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-12-06T01:27:34Z",
-  "period_start": "2025-12-06",
-  "period_end": "2026-12-06",
+  "generated_at": "2026-12-07T01:43:29Z",
+  "period_start": "2025-12-07",
+  "period_end": "2026-12-07",
   "totals": {
-    "km": 2019.5,
-    "hours": 201.8,
-    "elevation": 8921,
+    "km": 2027.8,
+    "hours": 202.4,
+    "elevation": 8966,
     "sessions": 190
   },
   "months": [
     {
       "month": "2025-12",
-      "km": 199.6,
-      "hours": 19.8,
-      "elevation": 643,
-      "sessions": 19
+      "km": 197.8,
+      "hours": 19.6,
+      "elevation": 641,
+      "sessions": 18
     },
     {
       "month": "2026-01",
@@ -95,17 +95,13 @@ window.TRAINING_DATA = {
     },
     {
       "month": "2026-12",
-      "km": 0.0,
-      "hours": 0.0,
-      "elevation": 0,
-      "sessions": 0
+      "km": 10.1,
+      "hours": 0.7,
+      "elevation": 47,
+      "sessions": 1
     }
   ],
   "weeks": [
-    {
-      "week": "2025-12-01",
-      "sessions": 2
-    },
     {
       "week": "2025-12-08",
       "sessions": 5
@@ -312,7 +308,11 @@ window.TRAINING_DATA = {
     },
     {
       "week": "2026-11-30",
-      "sessions": 1
+      "sessions": 2
+    },
+    {
+      "week": "2026-12-07",
+      "sessions": 0
     }
   ],
   "mix": {
@@ -340,6 +340,13 @@ window.TRAINING_DATA = {
     }
   },
   "recent": [
+    {
+      "date": "2026-12-06",
+      "category": "run",
+      "km": 10.07,
+      "seconds": 2626,
+      "elevation": 47
+    },
     {
       "date": "2026-11-30",
       "category": "other",
@@ -402,13 +409,6 @@ window.TRAINING_DATA = {
       "km": 0.0,
       "seconds": 3214,
       "elevation": 0
-    },
-    {
-      "date": "2026-11-05",
-      "category": "run",
-      "km": 12.49,
-      "seconds": 3753,
-      "elevation": 8
     }
   ],
   "pbs": {
@@ -420,8 +420,8 @@ window.TRAINING_DATA = {
       },
       {
         "name": "10K",
-        "seconds": 2616,
-        "date": "2026-10-04"
+        "seconds": 2605,
+        "date": "2026-12-06"
       },
       {
         "name": "Half-Marathon",
@@ -434,8 +434,8 @@ window.TRAINING_DATA = {
         "date": "2026-05-03"
       }
     ],
-    "runs_checked": 487,
-    "runs_total": 487,
+    "runs_checked": 488,
+    "runs_total": 488,
     "complete": true
   }
 };
