@@ -1199,6 +1199,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-08": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": true
+      },
+      "13": {
+        "disrupted": true
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -1598,6 +1648,26 @@
       "severity": "perturbed",
       "title": "Métro 13 : Incident technique sur un train - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un incident technique sur un train à Guy Môquet .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "a27aaa8b-4290-4001-a5cc-cf6de1479515": {
+      "line": "12",
+      "first_seen": "2026-12-08",
+      "severity": "perturbed",
+      "title": "Métro 12 : Bagage oublié dans un train - Reprise progressive / trafic reste perturbé",
+      "body": "Le trafic reprend mais reste perturbé sur toute la ligne en répercussion d'un bagage oublié dans un train à Mairie d'Issy .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "b45e2d39-43cc-4d1e-b7fb-66f0053fc122": {
+      "line": "13",
+      "first_seen": "2026-12-08",
+      "severity": "perturbed",
+      "title": "Métro 13 : Manoeuvre de train retardée - Train stationne",
+      "body": "Un train stationne entre Les Agnettes et Asnières - Gennevilliers - Les Courtilles vers Asnières - Gennevilliers - Les Courtilles en raison d'une manoeuvre de train retardée à Asnières - Gennevilliers - Les Courtilles .",
       "tags": [
         "Actualité"
       ]
