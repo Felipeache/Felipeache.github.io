@@ -1249,6 +1249,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-09": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": true
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": true
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": false
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -1668,6 +1718,26 @@
       "severity": "perturbed",
       "title": "Métro 13 : Manoeuvre de train retardée - Train stationne",
       "body": "Un train stationne entre Les Agnettes et Asnières - Gennevilliers - Les Courtilles vers Asnières - Gennevilliers - Les Courtilles en raison d'une manoeuvre de train retardée à Asnières - Gennevilliers - Les Courtilles .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "c5729362-71be-450b-87f6-1cd566f2c2f3": {
+      "line": "7",
+      "first_seen": "2026-12-09",
+      "severity": "perturbed",
+      "title": "Métro 7 : Malaise voyageur - Reprise progressive / trafic reste perturbé",
+      "body": "Le trafic reprend mais reste perturbé sur toute la ligne en répercussion d'un malaise voyageur à Crimée .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "262ba772-439b-4fb5-ab77-c069629b319e": {
+      "line": "9",
+      "first_seen": "2026-12-09",
+      "severity": "perturbed",
+      "title": "Métro 9 : Ajustement de l'intervalle entre les trains - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un ajustement de l'intervalle entre les trains  .",
       "tags": [
         "Actualité"
       ]
