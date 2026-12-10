@@ -1299,6 +1299,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-10": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": true
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": true
+      },
+      "9": {
+        "disrupted": true
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": true
+      },
+      "13": {
+        "disrupted": false
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -1738,6 +1788,46 @@
       "severity": "perturbed",
       "title": "Métro 9 : Ajustement de l'intervalle entre les trains - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en raison d'un ajustement de l'intervalle entre les trains  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "f4842c1f-af97-462b-a9fb-8d8fec06d82e": {
+      "line": "6",
+      "first_seen": "2026-12-10",
+      "severity": "perturbed",
+      "title": "Métro 6 : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un incident d'exploitation à Kléber .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "32b8d8a2-4b20-4367-9b78-60af9fd200e7": {
+      "line": "8",
+      "first_seen": "2026-12-10",
+      "severity": "perturbed",
+      "title": "Métro 8 : Bagage oublié dans un train - Reprise progressive / trafic reste perturbé",
+      "body": "Le trafic reprend mais reste perturbé sur toute la ligne en répercussion d'un bagage oublié dans un train à Créteil-Pointe du Lac .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "c56e1d1f-eef6-4fa4-9f4e-14520e47c448": {
+      "line": "9",
+      "first_seen": "2026-12-10",
+      "severity": "perturbed",
+      "title": "Métro 9 : Bagage oublié dans un train - Vitesse réduite",
+      "body": "Les trains circulent à vitesse réduite entre Mairie de Montreuil et Oberkampf en répercussion d'un bagage oublié dans un train à Mairie de Montreuil .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "5cf90343-d8c5-4a84-ada3-cc64116b8caa": {
+      "line": "12",
+      "first_seen": "2026-12-10",
+      "severity": "perturbed",
+      "title": "Métro 12 : Ajustement de l'intervalle entre les trains - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un ajustement de l'intervalle entre les trains à Assemblée Nationale .",
       "tags": [
         "Actualité"
       ]
