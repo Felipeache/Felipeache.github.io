@@ -1349,6 +1349,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-13": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": true
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": true
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -1828,6 +1878,26 @@
       "severity": "perturbed",
       "title": "Métro 12 : Ajustement de l'intervalle entre les trains - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en raison d'un ajustement de l'intervalle entre les trains à Assemblée Nationale .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "f92cb68f-4d8d-40bf-8ead-163551ffe866": {
+      "line": "7bis",
+      "first_seen": "2026-12-13",
+      "severity": "blocked",
+      "title": "Métro 7B : Travaux de modernisation - Trafic interrompu",
+      "body": "Le 13 décembre, le trafic est interrompu sur toute la ligne en raison de travaux de modernisation.",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "17a4c6b1-40f5-411a-9ec1-137fcaaab477": {
+      "line": "13",
+      "first_seen": "2026-12-13",
+      "severity": "blocked",
+      "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+      "body": "Le 13 décembre jusqu'à 12:00, le trafic est interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
       "tags": [
         "Actualité"
       ]
