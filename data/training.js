@@ -1,20 +1,20 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-12-13T08:22:14Z",
-  "period_start": "2025-12-13",
-  "period_end": "2026-12-13",
+  "generated_at": "2026-12-14T08:53:28Z",
+  "period_start": "2025-12-14",
+  "period_end": "2026-12-14",
   "totals": {
-    "km": 1994.6,
-    "hours": 198.7,
-    "elevation": 8864,
+    "km": 2011.5,
+    "hours": 200.2,
+    "elevation": 8999,
     "sessions": 187
   },
   "months": [
     {
       "month": "2025-12",
-      "km": 157.0,
-      "hours": 15.2,
-      "elevation": 497,
-      "sessions": 14
+      "km": 155.2,
+      "hours": 15.0,
+      "elevation": 496,
+      "sessions": 13
     },
     {
       "month": "2026-01",
@@ -95,17 +95,13 @@ window.TRAINING_DATA = {
     },
     {
       "month": "2026-12",
-      "km": 17.7,
-      "hours": 1.5,
-      "elevation": 89,
-      "sessions": 2
+      "km": 36.4,
+      "hours": 3.2,
+      "elevation": 225,
+      "sessions": 3
     }
   ],
   "weeks": [
-    {
-      "week": "2025-12-08",
-      "sessions": 2
-    },
     {
       "week": "2025-12-15",
       "sessions": 5
@@ -312,7 +308,11 @@ window.TRAINING_DATA = {
     },
     {
       "week": "2026-12-07",
-      "sessions": 1
+      "sessions": 2
+    },
+    {
+      "week": "2026-12-14",
+      "sessions": 0
     }
   ],
   "mix": {
@@ -340,6 +340,13 @@ window.TRAINING_DATA = {
     }
   },
   "recent": [
+    {
+      "date": "2026-12-13",
+      "category": "run",
+      "km": 18.69,
+      "seconds": 6149,
+      "elevation": 136
+    },
     {
       "date": "2026-12-09",
       "category": "run",
@@ -402,13 +409,6 @@ window.TRAINING_DATA = {
       "km": 0.0,
       "seconds": 2740,
       "elevation": 0
-    },
-    {
-      "date": "2026-11-08",
-      "category": "run",
-      "km": 15.51,
-      "seconds": 5091,
-      "elevation": 33
     }
   ],
   "pbs": {
@@ -434,8 +434,8 @@ window.TRAINING_DATA = {
         "date": "2026-05-03"
       }
     ],
-    "runs_checked": 489,
-    "runs_total": 489,
+    "runs_checked": 490,
+    "runs_total": 490,
     "complete": true
   }
 };
