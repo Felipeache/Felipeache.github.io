@@ -1,20 +1,20 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-12-15T14:54:29Z",
-  "period_start": "2025-12-15",
-  "period_end": "2026-12-15",
+  "generated_at": "2026-12-16T09:05:57Z",
+  "period_start": "2025-12-16",
+  "period_end": "2026-12-16",
   "totals": {
-    "km": 1985.8,
-    "hours": 198.5,
-    "elevation": 8894,
-    "sessions": 187
+    "km": 1983.9,
+    "hours": 199.2,
+    "elevation": 8888,
+    "sessions": 188
   },
   "months": [
     {
       "month": "2025-12",
-      "km": 129.5,
-      "hours": 12.5,
-      "elevation": 391,
-      "sessions": 12
+      "km": 121.7,
+      "hours": 11.8,
+      "elevation": 385,
+      "sessions": 11
     },
     {
       "month": "2026-01",
@@ -95,16 +95,16 @@ window.TRAINING_DATA = {
     },
     {
       "month": "2026-12",
-      "km": 36.4,
-      "hours": 4.0,
+      "km": 42.3,
+      "hours": 5.4,
       "elevation": 225,
-      "sessions": 4
+      "sessions": 6
     }
   ],
   "weeks": [
     {
       "week": "2025-12-15",
-      "sessions": 5
+      "sessions": 4
     },
     {
       "week": "2025-12-22",
@@ -312,13 +312,13 @@ window.TRAINING_DATA = {
     },
     {
       "week": "2026-12-14",
-      "sessions": 1
+      "sessions": 3
     }
   ],
   "mix": {
     "run": 164,
     "ride": 1,
-    "other": 9,
+    "other": 10,
     "strength": 7,
     "swim": 6
   },
@@ -340,6 +340,20 @@ window.TRAINING_DATA = {
     }
   },
   "recent": [
+    {
+      "date": "2026-12-15",
+      "category": "run",
+      "km": 5.9,
+      "seconds": 2580,
+      "elevation": 0
+    },
+    {
+      "date": "2026-12-15",
+      "category": "other",
+      "km": 0.0,
+      "seconds": 2482,
+      "elevation": 0
+    },
     {
       "date": "2026-12-14",
       "category": "other",
@@ -395,20 +409,6 @@ window.TRAINING_DATA = {
       "km": 0.0,
       "seconds": 2682,
       "elevation": 0
-    },
-    {
-      "date": "2026-11-16",
-      "category": "other",
-      "km": 0.0,
-      "seconds": 2995,
-      "elevation": 0
-    },
-    {
-      "date": "2026-11-15",
-      "category": "run",
-      "km": 10.11,
-      "seconds": 2667,
-      "elevation": 22
     }
   ],
   "pbs": {
@@ -434,8 +434,8 @@ window.TRAINING_DATA = {
         "date": "2026-05-03"
       }
     ],
-    "runs_checked": 490,
-    "runs_total": 490,
+    "runs_checked": 491,
+    "runs_total": 491,
     "complete": true
   }
 };
