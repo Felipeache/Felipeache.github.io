@@ -1399,6 +1399,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-16": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": true
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": false
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -1898,6 +1948,16 @@
       "severity": "blocked",
       "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
       "body": "Le 13 décembre jusqu'à 12:00, le trafic est interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "1305c107-df48-4a34-848e-7f30856e1d82": {
+      "line": "3bis",
+      "first_seen": "2026-12-16",
+      "severity": "perturbed",
+      "title": "Métro 3B : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation  .",
       "tags": [
         "Actualité"
       ]
