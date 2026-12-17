@@ -1455,13 +1455,13 @@
         "disrupted": false
       },
       "2": {
-        "disrupted": false
+        "disrupted": true
       },
       "3": {
-        "disrupted": false
+        "disrupted": true
       },
       "3bis": {
-        "disrupted": false
+        "disrupted": true
       },
       "4": {
         "disrupted": false
@@ -1470,7 +1470,7 @@
         "disrupted": true
       },
       "6": {
-        "disrupted": false
+        "disrupted": true
       },
       "7": {
         "disrupted": false
@@ -2018,6 +2018,46 @@
       "severity": "perturbed",
       "title": "Métro 5 : Personnes sur les voies - Reprise progressive / trafic reste perturbé",
       "body": "Le trafic reprend mais reste perturbé sur toute la ligne en répercussion de personnes sur les voies  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "be3a44a1-4252-4982-a800-1b611e6de11f": {
+      "line": "2",
+      "first_seen": "2026-12-17",
+      "severity": "perturbed",
+      "title": "Métro 2 : Accident grave de personne - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un accident grave de personne à Barbès - Rochechouart .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "5bb34962-1cab-4cf8-adef-367de23f0e6f": {
+      "line": "3",
+      "first_seen": "2026-12-17",
+      "severity": "perturbed",
+      "title": "Métro 3 : Bagage oublié dans un train - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un bagage oublié dans un train à Gallieni .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "0357bf96-0bb1-40bc-890c-e7ddef3c0271": {
+      "line": "3bis",
+      "first_seen": "2026-12-17",
+      "severity": "perturbed",
+      "title": "Métro 3B : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "7554e4bf-0740-4af0-9625-a06dbca409c9": {
+      "line": "6",
+      "first_seen": "2026-12-17",
+      "severity": "blocked",
+      "title": "Métro 6 : Malaise voyageur - Trafic interrompu",
+      "body": "Le trafic est interrompu entre Bercy et Place d'Italie vers Charles de Gaulle – Étoile en raison d'un malaise voyageur à Quai de la Gare.\nReprise estimée : 18:35.\nVeuillez emprunter des itinéraires alternatifs et vous rapprocher des agents RATP.",
       "tags": [
         "Actualité"
       ]
