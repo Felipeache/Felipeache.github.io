@@ -1449,6 +1449,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-17": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": true
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": false
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -1958,6 +2008,16 @@
       "severity": "perturbed",
       "title": "Métro 3B : Incident d'exploitation - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "dc15e368-b26d-4dc5-b057-8a33aba9f618": {
+      "line": "5",
+      "first_seen": "2026-12-17",
+      "severity": "perturbed",
+      "title": "Métro 5 : Personnes sur les voies - Reprise progressive / trafic reste perturbé",
+      "body": "Le trafic reprend mais reste perturbé sur toute la ligne en répercussion de personnes sur les voies  .",
       "tags": [
         "Actualité"
       ]
