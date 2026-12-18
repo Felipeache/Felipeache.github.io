@@ -1505,7 +1505,7 @@
         "disrupted": false
       },
       "2": {
-        "disrupted": false
+        "disrupted": true
       },
       "3": {
         "disrupted": false
@@ -1526,7 +1526,7 @@
         "disrupted": false
       },
       "7bis": {
-        "disrupted": false
+        "disrupted": true
       },
       "8": {
         "disrupted": true
@@ -2138,6 +2138,46 @@
       "severity": "perturbed",
       "title": "Métro 12 : Panne électrique - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en répercussion d'une panne électrique  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "09fb2287-fa6f-4524-bbde-c4d85a8bbe93": {
+      "line": "2",
+      "first_seen": "2026-12-18",
+      "severity": "perturbed",
+      "title": "Métro 2 : Bagage oublié sur un quai - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un bagage oublié sur un quai à Philippe Auguste .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "0d4ebb75-d3f6-45ca-8239-d138b04e20f7": {
+      "line": "3bis",
+      "first_seen": "2026-12-18",
+      "severity": "perturbed",
+      "title": "Métro 3B : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "89b1dac2-25d0-4f8a-a5a5-1477a78e25c2": {
+      "line": "7bis",
+      "first_seen": "2026-12-18",
+      "severity": "perturbed",
+      "title": "Métro 7B : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "fb369a31-8db9-45cb-81bd-ce04fe05f9b3": {
+      "line": "8",
+      "first_seen": "2026-12-18",
+      "severity": "perturbed",
+      "title": "Métro 8 : Bagage oublié dans un train - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un bagage oublié dans un train à Montgallet .",
       "tags": [
         "Actualité"
       ]
