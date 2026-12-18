@@ -1499,6 +1499,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-18": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": true
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": true
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": true
+      },
+      "13": {
+        "disrupted": false
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -2058,6 +2108,36 @@
       "severity": "blocked",
       "title": "Métro 6 : Malaise voyageur - Trafic interrompu",
       "body": "Le trafic est interrompu entre Bercy et Place d'Italie vers Charles de Gaulle – Étoile en raison d'un malaise voyageur à Quai de la Gare.\nReprise estimée : 18:35.\nVeuillez emprunter des itinéraires alternatifs et vous rapprocher des agents RATP.",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "c127f34e-635d-4ca2-bf65-a6a51ff9f567": {
+      "line": "3bis",
+      "first_seen": "2026-12-18",
+      "severity": "perturbed",
+      "title": "Métro 3B : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "05b7d9a5-7ee5-4420-8878-dd576e07bd04": {
+      "line": "8",
+      "first_seen": "2026-12-18",
+      "severity": "perturbed",
+      "title": "Métro 8 : Intervention des équipes techniques - Reprise progressive / trafic reste perturbé",
+      "body": "Le trafic reprend mais reste perturbé entre Porte de Charenton et Créteil – Préfecture en répercussion d'une intervention des équipes techniques à Créteil – L'Échat .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "63789d9c-0f09-457d-80ea-5400e4649367": {
+      "line": "12",
+      "first_seen": "2026-12-18",
+      "severity": "perturbed",
+      "title": "Métro 12 : Panne électrique - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en répercussion d'une panne électrique  .",
       "tags": [
         "Actualité"
       ]
