@@ -1573,7 +1573,7 @@
         "disrupted": false
       },
       "7": {
-        "disrupted": false
+        "disrupted": true
       },
       "7bis": {
         "disrupted": false
@@ -2268,6 +2268,16 @@
       "severity": "blocked",
       "title": "Métro 5 : Personnes sur les voies - Trafic interrompu",
       "body": "Le trafic est interrompu entre Bastille et Place d'Italie en raison de personnes sur les voies à Campo-Formio.\nReprise estimée : 17:00.\nVeuillez emprunter des itinéraires alternatifs et vous rapprocher des agents RATP.",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "47409a67-0a90-4b53-963a-6f7a5382cb9e": {
+      "line": "7",
+      "first_seen": "2026-12-19",
+      "severity": "perturbed",
+      "title": "Métro 7 : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un incident d'exploitation à Mairie d'Ivry .",
       "tags": [
         "Actualité"
       ]
