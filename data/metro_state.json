@@ -1549,6 +1549,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-19": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": true
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": true
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -2178,6 +2228,36 @@
       "severity": "perturbed",
       "title": "Métro 8 : Bagage oublié dans un train - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un bagage oublié dans un train à Montgallet .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "60b645d4-a723-4777-9909-e334426d0584": {
+      "line": "11",
+      "first_seen": "2026-12-19",
+      "severity": "blocked",
+      "title": "Métro 11 : Mesures de sécurité demandées par la Préfecture de Police - Trafic interrompu",
+      "body": "Le 19 décembre, le trafic est interrompu entre Châtelet et Arts et Métiers en raison de mesures de sécurité demandées par la Préfecture de Police.",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "708372e6-05fc-4fc5-93e9-264d29999918": {
+      "line": "11",
+      "first_seen": "2026-12-19",
+      "severity": "blocked",
+      "title": "Métro 11 : Mesures de sécurité demandées par la Préfecture de Police - Trafic interrompu",
+      "body": "Le 19 décembre, le trafic est interrompu entre Rosny-Bois-Perrier et Coteaux Beauclair en raison de mesures de sécurité demandées par la Préfecture de Police.",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "00bbe8ae-bde9-4197-8768-e18795eee668": {
+      "line": "13",
+      "first_seen": "2026-12-19",
+      "severity": "blocked",
+      "title": "Métro 13 : Mesures de sécurité demandées par la Préfecture de Police - Trafic interrompu",
+      "body": "Le 19 décembre, le trafic est interrompu entre Les Agnettes et Asnières - Gennevilliers - Les Courtilles en raison de mesures de sécurité demandées par la Préfecture de Police.",
       "tags": [
         "Actualité"
       ]
