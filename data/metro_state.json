@@ -1567,7 +1567,7 @@
         "disrupted": false
       },
       "5": {
-        "disrupted": false
+        "disrupted": true
       },
       "6": {
         "disrupted": false
@@ -2258,6 +2258,16 @@
       "severity": "blocked",
       "title": "Métro 13 : Mesures de sécurité demandées par la Préfecture de Police - Trafic interrompu",
       "body": "Le 19 décembre, le trafic est interrompu entre Les Agnettes et Asnières - Gennevilliers - Les Courtilles en raison de mesures de sécurité demandées par la Préfecture de Police.",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "4af8dd8d-13df-4b7c-bdd5-adfd1b1e0d72": {
+      "line": "5",
+      "first_seen": "2026-12-19",
+      "severity": "blocked",
+      "title": "Métro 5 : Personnes sur les voies - Trafic interrompu",
+      "body": "Le trafic est interrompu entre Bastille et Place d'Italie en raison de personnes sur les voies à Campo-Formio.\nReprise estimée : 17:00.\nVeuillez emprunter des itinéraires alternatifs et vous rapprocher des agents RATP.",
       "tags": [
         "Actualité"
       ]
