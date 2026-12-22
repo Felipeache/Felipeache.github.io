@@ -1699,6 +1699,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-22": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": true
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": true
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": false
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -2378,6 +2428,26 @@
       "severity": "perturbed",
       "title": "Métro 7 : Incident d'exploitation - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un incident d'exploitation à Mairie d'Ivry .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "0d5a2dd1-fbed-400f-8750-54537dbdf08f": {
+      "line": "3bis",
+      "first_seen": "2026-12-22",
+      "severity": "perturbed",
+      "title": "Métro 3B : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "934b77a5-5eed-4452-aa38-8090ae63d9ba": {
+      "line": "9",
+      "first_seen": "2026-12-22",
+      "severity": "perturbed",
+      "title": "Métro 9 : Ajustement de l'intervalle entre les trains - Vitesse réduite",
+      "body": "Les trains circulent à vitesse réduite entre Trocadéro et Pont de Sèvres vers Pont de Sèvres en raison d'un ajustement de l'intervalle entre les trains  .",
       "tags": [
         "Actualité"
       ]
