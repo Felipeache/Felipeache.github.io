@@ -1714,13 +1714,13 @@
         "disrupted": true
       },
       "4": {
-        "disrupted": false
+        "disrupted": true
       },
       "5": {
         "disrupted": false
       },
       "6": {
-        "disrupted": false
+        "disrupted": true
       },
       "7": {
         "disrupted": false
@@ -2448,6 +2448,26 @@
       "severity": "perturbed",
       "title": "Métro 9 : Ajustement de l'intervalle entre les trains - Vitesse réduite",
       "body": "Les trains circulent à vitesse réduite entre Trocadéro et Pont de Sèvres vers Pont de Sèvres en raison d'un ajustement de l'intervalle entre les trains  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "58723f60-daf7-4873-b088-ff4c2394673c": {
+      "line": "4",
+      "first_seen": "2026-12-22",
+      "severity": "perturbed",
+      "title": "Métro 4 : Gêne à la fermeture des portes de quai - Trains stationnent",
+      "body": "Des trains stationnent entre Châtelet et Montparnasse Bienvenue vers Bagneux–Lucie Aubrac en raison d'une gêne à la fermeture des portes de quai à Odéon .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "11fe20a1-1e7b-4e96-b659-85e5247e49d3": {
+      "line": "6",
+      "first_seen": "2026-12-22",
+      "severity": "blocked",
+      "title": "Métro 6 : Bagage oublié sur un quai - Trafic interrompu",
+      "body": "Le trafic est interrompu entre Bercy et Place d'Italie en raison d'un bagage oublié sur un quai à Quai de la Gare.\nReprise estimée : 21:00.\nVeuillez emprunter des itinéraires alternatifs et vous rapprocher des agents RATP.",
       "tags": [
         "Actualité"
       ]
