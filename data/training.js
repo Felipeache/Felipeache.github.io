@@ -1,20 +1,20 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-12-22T01:57:13Z",
-  "period_start": "2025-12-22",
-  "period_end": "2026-12-22",
+  "generated_at": "2026-12-23T00:09:07Z",
+  "period_start": "2025-12-23",
+  "period_end": "2026-12-23",
   "totals": {
-    "km": 1939.5,
-    "hours": 195.5,
-    "elevation": 8774,
+    "km": 1941.4,
+    "hours": 196.2,
+    "elevation": 8758,
     "sessions": 186
   },
   "months": [
     {
       "month": "2025-12",
-      "km": 66.6,
-      "hours": 6.3,
-      "elevation": 234,
-      "sessions": 7
+      "km": 65.1,
+      "hours": 6.1,
+      "elevation": 218,
+      "sessions": 6
     },
     {
       "month": "2026-01",
@@ -95,16 +95,16 @@ window.TRAINING_DATA = {
     },
     {
       "month": "2026-12",
-      "km": 53.1,
-      "hours": 7.2,
+      "km": 56.4,
+      "hours": 8.1,
       "elevation": 262,
-      "sessions": 8
+      "sessions": 9
     }
   ],
   "weeks": [
     {
       "week": "2025-12-22",
-      "sessions": 6
+      "sessions": 5
     },
     {
       "week": "2025-12-29",
@@ -312,7 +312,7 @@ window.TRAINING_DATA = {
     },
     {
       "week": "2026-12-21",
-      "sessions": 0
+      "sessions": 1
     }
   ],
   "mix": {
@@ -340,6 +340,13 @@ window.TRAINING_DATA = {
     }
   },
   "recent": [
+    {
+      "date": "2026-12-22",
+      "category": "run",
+      "km": 3.34,
+      "seconds": 3079,
+      "elevation": 0
+    },
     {
       "date": "2026-12-20",
       "category": "run",
@@ -402,13 +409,6 @@ window.TRAINING_DATA = {
       "km": 0.0,
       "seconds": 2851,
       "elevation": 0
-    },
-    {
-      "date": "2026-11-29",
-      "category": "run",
-      "km": 19.44,
-      "seconds": 6543,
-      "elevation": 117
     }
   ],
   "pbs": {
@@ -434,8 +434,8 @@ window.TRAINING_DATA = {
         "date": "2026-05-03"
       }
     ],
-    "runs_checked": 492,
-    "runs_total": 492,
+    "runs_checked": 493,
+    "runs_total": 493,
     "complete": true
   }
 };
