@@ -1749,6 +1749,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-23": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": true
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -2468,6 +2518,16 @@
       "severity": "blocked",
       "title": "Métro 6 : Bagage oublié sur un quai - Trafic interrompu",
       "body": "Le trafic est interrompu entre Bercy et Place d'Italie en raison d'un bagage oublié sur un quai à Quai de la Gare.\nReprise estimée : 21:00.\nVeuillez emprunter des itinéraires alternatifs et vous rapprocher des agents RATP.",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "b01056aa-5f8f-46fe-8cfe-ed7648566e3b": {
+      "line": "13",
+      "first_seen": "2026-12-23",
+      "severity": "perturbed",
+      "title": "Métro 13 : Intervention des équipes techniques - Trafic perturbé",
+      "body": "Le trafic est perturbé entre Asnières - Gennevilliers - Les Courtilles et La Fourche en répercussion d'une intervention des équipes techniques à Les Agnettes .",
       "tags": [
         "Actualité"
       ]
