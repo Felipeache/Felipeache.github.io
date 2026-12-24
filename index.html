@@ -421,6 +421,7 @@ a.card.mini .chips { margin-top: auto; padding-top: 12px; }
 @media (max-width: 720px) { .feature { grid-template-columns: 1fr; padding: 20px; gap: 16px; } }
 
 #personal { padding: 40px 0; }
+#personal-grid { display: grid; gap: 14px; }
 .row-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .row-card h3 { margin: 0 0 4px; }
 .row-card p { margin: 0; }
@@ -540,7 +541,7 @@ a.card.mini .chips { margin-top: auto; padding-top: 12px; }
     </section><section id="personal">
       <div class="wrap" data-reveal="">
         <p class="eyebrow" id="personal-title">Beyond work</p>
-        <div id="personal-grid"><div class="row-card"><div><h3>Training dashboard</h3><p class="meta">Running, cycling, strength and swimming over the last 12 months, with personal bests, from Strava. A small pipeline for my own data.</p></div><a class="btn" href="training.html">Open dashboard<span class="sr-only">: Training dashboard</span></a></div></div>
+        <div id="personal-grid"><div class="row-card"><div><h3>Training dashboard</h3><p class="meta">Running, cycling, strength and swimming over the last 12 months, with personal bests, from Strava. A small pipeline for my own data.</p></div><a class="btn" href="training.html">Open dashboard<span class="sr-only">: Training dashboard</span></a></div><div class="row-card"><div><h3>PDF Toolkit</h3><p class="meta">A private, offline Android app to merge, split, compress and protect PDFs. Built with Kotlin and Jetpack Compose.</p></div><a class="btn" href="projects/pdf-toolkit.html">View app and download<span class="sr-only">: PDF Toolkit</span></a></div></div>
       </div>
     </section><section id="skills" class="band">
       <div class="wrap two-col" data-reveal="">
@@ -857,7 +858,8 @@ const SiteLang = (() => {
               "title": "Training dashboard",
               "text": "Running, cycling, strength and swimming over the last 12 months, with personal bests, from Strava. A small pipeline for my own data.",
               "href": "training.html"
-            }
+            },
+            {"title": "PDF Toolkit", "text": "A private, offline Android app to merge, split, compress and protect PDFs. Built with Kotlin and Jetpack Compose.", "href": "projects/pdf-toolkit.html", "link": "View app and download"}
           ]
         },
         "education": {
@@ -1158,7 +1160,8 @@ const SiteLang = (() => {
               "title": "Panel de entrenamiento",
               "text": "Carreras, bici, fuerza y natación de los últimos 12 meses, con mejores marcas personales, desde Strava. Un pequeño pipeline para mis propios datos.",
               "href": "training.html"
-            }
+            },
+            {"title": "PDF Toolkit", "text": "Una app Android privada y sin conexión para unir, dividir, comprimir y proteger PDF. Hecha con Kotlin y Jetpack Compose.", "href": "projects/pdf-toolkit.html", "link": "Ver y descargar la app"}
           ]
         },
         "education": {
@@ -1459,7 +1462,8 @@ const SiteLang = (() => {
               "title": "Tableau de bord d'entraînement",
               "text": "Courses, vélo, renforcement et natation sur les 12 derniers mois, avec les records personnels, depuis Strava. Un petit pipeline pour mes propres données.",
               "href": "training.html"
-            }
+            },
+            {"title": "PDF Toolkit", "text": "Une application Android privée et hors ligne pour fusionner, diviser, compresser et protéger des PDF. Écrite en Kotlin et Jetpack Compose.", "href": "projects/pdf-toolkit.html", "link": "Voir et télécharger l'application"}
           ]
         },
         "education": {
@@ -1777,7 +1781,7 @@ const SiteLang = (() => {
         const text = el('div');
         text.appendChild(el('h3', null, item.title));
         text.appendChild(el('p', 'meta', item.text));
-        const link = el('a', 'btn', t.personal.link);
+        const link = el('a', 'btn', item.link || t.personal.link);
         link.href = item.href;
         link.appendChild(el('span', 'sr-only', ': ' + item.title));
         row.append(text, link);
@@ -1962,6 +1966,7 @@ const SiteLang = (() => {
         if (href === '#contact') return 'contact-button';
         if (href.charAt(0) === '#') return 'section/' + href.slice(1);
         if (a.classList.contains('back')) return 'back';
+        if (href.indexOf('pdf-toolkit') !== -1) return 'project-pdf-toolkit';
         if (href.indexOf('deduplication') !== -1) return 'project-deduplication';
         if (href.indexOf('validation') !== -1) return 'project-validation';
         if (href.indexOf('customer-identity') !== -1) return 'project-customer-identity';

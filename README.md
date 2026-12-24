@@ -13,6 +13,7 @@ A one-page personal site for Luis Felipe Henao, Senior Data Engineer, with two d
 | `projects/validation.html` | Detail page for the agentic validation website |
 | `projects/customer-identity-delivery.html` | Detail page for the customer identity delivery pipeline |
 | `projects/retail-pos-ingestion.html` | Detail page for the retail point-of-sale ingestion pipeline |
+| `projects/pdf-toolkit.html` | Personal project: the PDF Toolkit Android app, with the APK download (`assets/PdfToolkit-1.3.apk`) and its MD5 and SHA-256. Update the file name and both hashes together for a new version |
 | `CNAME` | Custom domain used by GitHub Pages (`henao.me`) |
 
 Each page is self-contained. Its styles and scripts are inline, so the page opens by double-clicking the file.
