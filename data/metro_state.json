@@ -1808,7 +1808,7 @@
         "disrupted": false
       },
       "3": {
-        "disrupted": false
+        "disrupted": true
       },
       "3bis": {
         "disrupted": false
@@ -1826,7 +1826,7 @@
         "disrupted": false
       },
       "7bis": {
-        "disrupted": false
+        "disrupted": true
       },
       "8": {
         "disrupted": false
@@ -2588,6 +2588,26 @@
       "severity": "perturbed",
       "title": "Métro 13 : Bagage oublié dans un train - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un bagage oublié dans un train à Gabriel Péri .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "96d48290-dcac-4451-8136-92503a91ff32": {
+      "line": "3",
+      "first_seen": "2026-12-24",
+      "severity": "perturbed",
+      "title": "Métro 3 : Manoeuvre de train retardée - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'une manoeuvre de train retardée à Pont de Levallois – Bécon .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "f9524c4e-34e4-4960-aeff-66926b1d2083": {
+      "line": "7bis",
+      "first_seen": "2026-12-24",
+      "severity": "perturbed",
+      "title": "Métro 7B : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation à Pré-Saint-Gervais .",
       "tags": [
         "Actualité"
       ]
