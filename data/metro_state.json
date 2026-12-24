@@ -1799,6 +1799,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-24": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": true
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -2528,6 +2578,16 @@
       "severity": "perturbed",
       "title": "Métro 13 : Intervention des équipes techniques - Trafic perturbé",
       "body": "Le trafic est perturbé entre Asnières - Gennevilliers - Les Courtilles et La Fourche en répercussion d'une intervention des équipes techniques à Les Agnettes .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "63284deb-21f5-4718-9c86-e0961181104f": {
+      "line": "13",
+      "first_seen": "2026-12-24",
+      "severity": "perturbed",
+      "title": "Métro 13 : Bagage oublié dans un train - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un bagage oublié dans un train à Gabriel Péri .",
       "tags": [
         "Actualité"
       ]

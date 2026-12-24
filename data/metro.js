@@ -1,10 +1,10 @@
 window.METRO_DATA = {
-  "generated_at": "2026-12-23T19:51:43+01:00",
+  "generated_at": "2026-12-24T13:06:11+01:00",
   "history_start": "2026-11-12",
   "summary": {
     "lines_total": 16,
-    "lines_disrupted": 0,
-    "lines_normal": 16
+    "lines_disrupted": 1,
+    "lines_normal": 15
   },
   "lines": [
     {
@@ -16,8 +16,8 @@ window.METRO_DATA = {
       "stats": {
         "by_month": {},
         "by_year": {},
-        "max_clear_days": 36,
-        "current_clear_streak": 36
+        "max_clear_days": 37,
+        "current_clear_streak": 37
       }
     },
     {
@@ -35,7 +35,7 @@ window.METRO_DATA = {
           "2026": 5
         },
         "max_clear_days": 13,
-        "current_clear_streak": 5
+        "current_clear_streak": 6
       }
     },
     {
@@ -52,7 +52,7 @@ window.METRO_DATA = {
           "2026": 1
         },
         "max_clear_days": 29,
-        "current_clear_streak": 6
+        "current_clear_streak": 7
       }
     },
     {
@@ -70,7 +70,7 @@ window.METRO_DATA = {
           "2026": 8
         },
         "max_clear_days": 12,
-        "current_clear_streak": 1
+        "current_clear_streak": 2
       }
     },
     {
@@ -87,7 +87,7 @@ window.METRO_DATA = {
           "2026": 1
         },
         "max_clear_days": 34,
-        "current_clear_streak": 1
+        "current_clear_streak": 2
       }
     },
     {
@@ -105,7 +105,7 @@ window.METRO_DATA = {
           "2026": 3
         },
         "max_clear_days": 18,
-        "current_clear_streak": 4
+        "current_clear_streak": 5
       }
     },
     {
@@ -115,8 +115,8 @@ window.METRO_DATA = {
       "status": "information",
       "messages": [
         {
-          "id": "73d563cc-0eae-47c5-bbf2-602e7e7510d2",
-          "disruption_id": "372fa568-9b1e-431d-b77f-fbaf6b22446a",
+          "id": "a9e0c5a3-e0a7-468b-bba5-2693775b2b35",
+          "disruption_id": "6043d680-0539-44db-89a6-554eb55ddcc4",
           "severity": "blocked",
           "status": "future",
           "cause": "travaux",
@@ -125,15 +125,15 @@ window.METRO_DATA = {
             "Actualité"
           ],
           "title": "Métro 6 : Travaux - Trafic interrompu",
-          "body": "Le 21 février, le trafic sera interrompu sur toute la ligne en raison de travaux.\nBus de remplacement entre Charles de Gaulle – Étoile et La Motte-Picquet - Grenelle.",
+          "body": "Le 28 février, le trafic sera interrompu sur toute la ligne en raison de travaux.\nBus de remplacement entre Charles de Gaulle – Étoile et La Motte-Picquet - Grenelle.",
           "messages": [
             {
-              "text": "Le 21 février, le trafic sera interrompu sur toute la ligne en raison de travaux.\nBus de remplacement entre Charles de Gaulle – Étoile et La Motte-Picquet - Grenelle.",
-              "channel": "moteur",
+              "text": "Trafic interrompu",
+              "channel": "cbiv",
               "types": [
-                "web"
+                "pids"
               ],
-              "content_type": "text/html"
+              "content_type": "text/plain"
             },
             {
               "text": "Métro 6 : Travaux - Trafic interrompu",
@@ -152,17 +152,17 @@ window.METRO_DATA = {
               "content_type": "text/plain"
             },
             {
-              "text": "Trafic interrompu",
-              "channel": "cbiv",
+              "text": "Le 28 février, le trafic sera interrompu sur toute la ligne en raison de travaux.\nBus de remplacement entre Charles de Gaulle – Étoile et La Motte-Picquet - Grenelle.",
+              "channel": "moteur",
               "types": [
-                "pids"
+                "web"
               ],
-              "content_type": "text/plain"
+              "content_type": "text/html"
             }
           ],
-          "begin": "20270221T044500",
-          "end": "20270222T043000",
-          "updated_at": "20261223T102610"
+          "begin": "20270228T044500",
+          "end": "20270301T043000",
+          "updated_at": "20261223T102809"
         },
         {
           "id": "b9e01b36-a3c6-4e03-b48a-0ca626f9d7f2",
@@ -215,8 +215,8 @@ window.METRO_DATA = {
           "updated_at": "20261223T102208"
         },
         {
-          "id": "a9e0c5a3-e0a7-468b-bba5-2693775b2b35",
-          "disruption_id": "6043d680-0539-44db-89a6-554eb55ddcc4",
+          "id": "73d563cc-0eae-47c5-bbf2-602e7e7510d2",
+          "disruption_id": "372fa568-9b1e-431d-b77f-fbaf6b22446a",
           "severity": "blocked",
           "status": "future",
           "cause": "travaux",
@@ -225,15 +225,15 @@ window.METRO_DATA = {
             "Actualité"
           ],
           "title": "Métro 6 : Travaux - Trafic interrompu",
-          "body": "Le 28 février, le trafic sera interrompu sur toute la ligne en raison de travaux.\nBus de remplacement entre Charles de Gaulle – Étoile et La Motte-Picquet - Grenelle.",
+          "body": "Le 21 février, le trafic sera interrompu sur toute la ligne en raison de travaux.\nBus de remplacement entre Charles de Gaulle – Étoile et La Motte-Picquet - Grenelle.",
           "messages": [
             {
-              "text": "Trafic interrompu",
-              "channel": "cbiv",
+              "text": "Le 21 février, le trafic sera interrompu sur toute la ligne en raison de travaux.\nBus de remplacement entre Charles de Gaulle – Étoile et La Motte-Picquet - Grenelle.",
+              "channel": "moteur",
               "types": [
-                "pids"
+                "web"
               ],
-              "content_type": "text/plain"
+              "content_type": "text/html"
             },
             {
               "text": "Métro 6 : Travaux - Trafic interrompu",
@@ -252,17 +252,17 @@ window.METRO_DATA = {
               "content_type": "text/plain"
             },
             {
-              "text": "Le 28 février, le trafic sera interrompu sur toute la ligne en raison de travaux.\nBus de remplacement entre Charles de Gaulle – Étoile et La Motte-Picquet - Grenelle.",
-              "channel": "moteur",
+              "text": "Trafic interrompu",
+              "channel": "cbiv",
               "types": [
-                "web"
+                "pids"
               ],
-              "content_type": "text/html"
+              "content_type": "text/plain"
             }
           ],
-          "begin": "20270228T044500",
-          "end": "20270301T043000",
-          "updated_at": "20261223T102809"
+          "begin": "20270221T044500",
+          "end": "20270222T043000",
+          "updated_at": "20261223T102610"
         }
       ],
       "stats": {
@@ -274,7 +274,7 @@ window.METRO_DATA = {
           "2026": 11
         },
         "max_clear_days": 9,
-        "current_clear_streak": 1
+        "current_clear_streak": 2
       }
     },
     {
@@ -291,7 +291,7 @@ window.METRO_DATA = {
           "2026": 3
         },
         "max_clear_days": 23,
-        "current_clear_streak": 4
+        "current_clear_streak": 5
       }
     },
     {
@@ -309,7 +309,7 @@ window.METRO_DATA = {
           "2026": 3
         },
         "max_clear_days": 25,
-        "current_clear_streak": 5
+        "current_clear_streak": 6
       }
     },
     {
@@ -378,7 +378,7 @@ window.METRO_DATA = {
           "2026": 7
         },
         "max_clear_days": 9,
-        "current_clear_streak": 5
+        "current_clear_streak": 6
       }
     },
     {
@@ -396,7 +396,7 @@ window.METRO_DATA = {
           "2026": 6
         },
         "max_clear_days": 12,
-        "current_clear_streak": 1
+        "current_clear_streak": 2
       }
     },
     {
@@ -413,8 +413,8 @@ window.METRO_DATA = {
         "by_year": {
           "2026": 4
         },
-        "max_clear_days": 16,
-        "current_clear_streak": 16
+        "max_clear_days": 17,
+        "current_clear_streak": 17
       }
     },
     {
@@ -432,7 +432,7 @@ window.METRO_DATA = {
           "2026": 6
         },
         "max_clear_days": 7,
-        "current_clear_streak": 4
+        "current_clear_streak": 5
       }
     },
     {
@@ -441,6 +441,56 @@ window.METRO_DATA = {
       "color": "#007852",
       "status": "information",
       "messages": [
+        {
+          "id": "9a9fa7ff-7b20-4ced-a292-2b5c21f5103c",
+          "disruption_id": "18d49980-1d89-4e5f-8b77-aab63d0060c2",
+          "severity": "blocked",
+          "status": "future",
+          "cause": "travaux",
+          "category": "Incidents",
+          "tags": [
+            "Actualité"
+          ],
+          "title": "Métro 12 : Travaux - Trafic interrompu",
+          "body": "Le 10 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
+          "messages": [
+            {
+              "text": "Métro 12 : Travaux - Trafic interrompu",
+              "channel": "titre",
+              "types": [
+                "title"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Trafic interrompu",
+              "channel": "cbiv",
+              "types": [
+                "pids"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Métro 12 : Travaux - Trafic interrompu",
+              "channel": "notification",
+              "types": [
+                "notification"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Le 10 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
+              "channel": "moteur",
+              "types": [
+                "web"
+              ],
+              "content_type": "text/html"
+            }
+          ],
+          "begin": "20270110T220000",
+          "end": "20270111T043000",
+          "updated_at": "20261125T184422"
+        },
         {
           "id": "ddf4a876-9711-4d46-93e9-c6c728e1d1ca",
           "disruption_id": "5fcf198c-1b16-4669-9f93-5e2d08b41b1d",
@@ -542,8 +592,8 @@ window.METRO_DATA = {
           "updated_at": "20261125T184453"
         },
         {
-          "id": "9a9fa7ff-7b20-4ced-a292-2b5c21f5103c",
-          "disruption_id": "18d49980-1d89-4e5f-8b77-aab63d0060c2",
+          "id": "264a8ee2-23e4-457e-87f5-711c63e9441b",
+          "disruption_id": "b236b56f-2a58-4c02-997b-4703426a921e",
           "severity": "blocked",
           "status": "future",
           "cause": "travaux",
@@ -552,107 +602,7 @@ window.METRO_DATA = {
             "Actualité"
           ],
           "title": "Métro 12 : Travaux - Trafic interrompu",
-          "body": "Le 10 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
-          "messages": [
-            {
-              "text": "Métro 12 : Travaux - Trafic interrompu",
-              "channel": "titre",
-              "types": [
-                "title"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Trafic interrompu",
-              "channel": "cbiv",
-              "types": [
-                "pids"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Métro 12 : Travaux - Trafic interrompu",
-              "channel": "notification",
-              "types": [
-                "notification"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Le 10 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
-              "channel": "moteur",
-              "types": [
-                "web"
-              ],
-              "content_type": "text/html"
-            }
-          ],
-          "begin": "20270110T220000",
-          "end": "20270111T043000",
-          "updated_at": "20261125T184422"
-        },
-        {
-          "id": "649e73ca-e517-49d3-ae6c-624035904fb3",
-          "disruption_id": "2484b69c-23ad-4467-8fca-5d10ffb82dc7",
-          "severity": "blocked",
-          "status": "future",
-          "cause": "travaux",
-          "category": "Incidents",
-          "tags": [
-            "Actualité"
-          ],
-          "title": "Métro 12 : Travaux - Trafic interrompu",
-          "body": "Le 6 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
-          "messages": [
-            {
-              "text": "Métro 12 : Travaux - Trafic interrompu",
-              "channel": "titre",
-              "types": [
-                "title"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Métro 12 : Travaux - Trafic interrompu",
-              "channel": "notification",
-              "types": [
-                "notification"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Trafic interrompu",
-              "channel": "cbiv",
-              "types": [
-                "pids"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Le 6 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
-              "channel": "moteur",
-              "types": [
-                "web"
-              ],
-              "content_type": "text/html"
-            }
-          ],
-          "begin": "20270106T220000",
-          "end": "20270107T043000",
-          "updated_at": "20261125T184408"
-        },
-        {
-          "id": "b227b50a-eeef-4534-ba1e-6e2045c2aae0",
-          "disruption_id": "e42ae578-804c-4341-b068-8512abd182db",
-          "severity": "blocked",
-          "status": "future",
-          "cause": "travaux",
-          "category": "Incidents",
-          "tags": [
-            "Actualité"
-          ],
-          "title": "Métro 12 : Travaux - Trafic interrompu",
-          "body": "Le 13 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
+          "body": "Le 17 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
           "messages": [
             {
               "text": "Métro 12 : Travaux - Trafic interrompu",
@@ -671,7 +621,7 @@ window.METRO_DATA = {
               "content_type": "text/plain"
             },
             {
-              "text": "Le 13 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
+              "text": "Le 17 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
               "channel": "moteur",
               "types": [
                 "web"
@@ -687,9 +637,9 @@ window.METRO_DATA = {
               "content_type": "text/plain"
             }
           ],
-          "begin": "20270113T220000",
-          "end": "20270114T043000",
-          "updated_at": "20261125T184437"
+          "begin": "20270117T220000",
+          "end": "20270118T043000",
+          "updated_at": "20261125T184445"
         },
         {
           "id": "d1b3dc7f-0fc4-45c5-b5d0-2ed6fe3381c3",
@@ -742,8 +692,8 @@ window.METRO_DATA = {
           "updated_at": "20261125T184430"
         },
         {
-          "id": "264a8ee2-23e4-457e-87f5-711c63e9441b",
-          "disruption_id": "b236b56f-2a58-4c02-997b-4703426a921e",
+          "id": "b227b50a-eeef-4534-ba1e-6e2045c2aae0",
+          "disruption_id": "e42ae578-804c-4341-b068-8512abd182db",
           "severity": "blocked",
           "status": "future",
           "cause": "travaux",
@@ -752,7 +702,7 @@ window.METRO_DATA = {
             "Actualité"
           ],
           "title": "Métro 12 : Travaux - Trafic interrompu",
-          "body": "Le 17 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
+          "body": "Le 13 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
           "messages": [
             {
               "text": "Métro 12 : Travaux - Trafic interrompu",
@@ -771,7 +721,7 @@ window.METRO_DATA = {
               "content_type": "text/plain"
             },
             {
-              "text": "Le 17 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
+              "text": "Le 13 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
               "channel": "moteur",
               "types": [
                 "web"
@@ -787,9 +737,59 @@ window.METRO_DATA = {
               "content_type": "text/plain"
             }
           ],
-          "begin": "20270117T220000",
-          "end": "20270118T043000",
-          "updated_at": "20261125T184445"
+          "begin": "20270113T220000",
+          "end": "20270114T043000",
+          "updated_at": "20261125T184437"
+        },
+        {
+          "id": "649e73ca-e517-49d3-ae6c-624035904fb3",
+          "disruption_id": "2484b69c-23ad-4467-8fca-5d10ffb82dc7",
+          "severity": "blocked",
+          "status": "future",
+          "cause": "travaux",
+          "category": "Incidents",
+          "tags": [
+            "Actualité"
+          ],
+          "title": "Métro 12 : Travaux - Trafic interrompu",
+          "body": "Le 6 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
+          "messages": [
+            {
+              "text": "Métro 12 : Travaux - Trafic interrompu",
+              "channel": "titre",
+              "types": [
+                "title"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Métro 12 : Travaux - Trafic interrompu",
+              "channel": "notification",
+              "types": [
+                "notification"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Trafic interrompu",
+              "channel": "cbiv",
+              "types": [
+                "pids"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Le 6 janvier à partir de 22:00, le trafic sera interrompu sur toute la ligne en raison de travaux.",
+              "channel": "moteur",
+              "types": [
+                "web"
+              ],
+              "content_type": "text/html"
+            }
+          ],
+          "begin": "20270106T220000",
+          "end": "20270107T043000",
+          "updated_at": "20261125T184408"
         }
       ],
       "stats": {
@@ -801,18 +801,18 @@ window.METRO_DATA = {
           "2026": 6
         },
         "max_clear_days": 9,
-        "current_clear_streak": 5
+        "current_clear_streak": 6
       }
     },
     {
       "code": "13",
       "name": "Asnières / Gennevilliers ↔ Châtillon",
       "color": "#6EC4E8",
-      "status": "information",
+      "status": "perturbed",
       "messages": [
         {
-          "id": "534a7aa5-1bae-4bbb-8eca-deb2ff5f77ba",
-          "disruption_id": "9cd9e127-5b34-463c-8809-0e3e1a9e1a1f",
+          "id": "c03372e1-0b7a-409e-b25c-90a6b16ffcca",
+          "disruption_id": "e0364f46-fe59-4946-b18f-5a2f1d611341",
           "severity": "blocked",
           "status": "future",
           "cause": "travaux",
@@ -821,7 +821,7 @@ window.METRO_DATA = {
             "Actualité"
           ],
           "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-          "body": "Le 21 mars, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement Les Courtilles et Porte de Clichy",
+          "body": "Le 10 janvier jusqu'à 12:00, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation .\nBus de remplacement entre Les Courtilles et Porte de Clichy",
           "messages": [
             {
               "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
@@ -830,6 +830,14 @@ window.METRO_DATA = {
                 "title"
               ],
               "content_type": "text/plain"
+            },
+            {
+              "text": "Le 10 janvier jusqu'à 12:00, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation .\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+              "channel": "moteur",
+              "types": [
+                "web"
+              ],
+              "content_type": "text/html"
             },
             {
               "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
@@ -846,69 +854,11 @@ window.METRO_DATA = {
                 "pids"
               ],
               "content_type": "text/plain"
-            },
-            {
-              "text": "Le 21 mars, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement Les Courtilles et Porte de Clichy",
-              "channel": "moteur",
-              "types": [
-                "web"
-              ],
-              "content_type": "text/html"
             }
           ],
-          "begin": "20270321T044500",
-          "end": "20270322T043000",
-          "updated_at": "20261209T173818"
-        },
-        {
-          "id": "d07dea7e-abc0-4c46-b3b3-476f69c9d3e2",
-          "disruption_id": "d7674a47-57f5-4b83-a205-0abe2de55cef",
-          "severity": "blocked",
-          "status": "future",
-          "cause": "travaux",
-          "category": "Incidents",
-          "tags": [
-            "Actualité"
-          ],
-          "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-          "body": "Le 25 avril, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
-          "messages": [
-            {
-              "text": "Trafic interrompu",
-              "channel": "cbiv",
-              "types": [
-                "pids"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-              "channel": "notification",
-              "types": [
-                "notification"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-              "channel": "titre",
-              "types": [
-                "title"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Le 25 avril, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
-              "channel": "moteur",
-              "types": [
-                "web"
-              ],
-              "content_type": "text/html"
-            }
-          ],
-          "begin": "20270425T044500",
-          "end": "20270426T043000",
-          "updated_at": "20261209T173826"
+          "begin": "20270110T044500",
+          "end": "20270110T120000",
+          "updated_at": "20261209T175812"
         },
         {
           "id": "b612395b-43b2-48e9-853c-b53482eca734",
@@ -961,106 +911,6 @@ window.METRO_DATA = {
           "updated_at": "20261209T173628"
         },
         {
-          "id": "c6646f7e-9ad8-43e2-bc98-da5369e95dc6",
-          "disruption_id": "0df17992-42cd-4230-8742-26485138ee62",
-          "severity": "blocked",
-          "status": "future",
-          "cause": "travaux",
-          "category": "Incidents",
-          "tags": [
-            "Actualité"
-          ],
-          "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-          "body": "Le 31 janvier, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
-          "messages": [
-            {
-              "text": "Le 31 janvier, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
-              "channel": "moteur",
-              "types": [
-                "web"
-              ],
-              "content_type": "text/html"
-            },
-            {
-              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-              "channel": "titre",
-              "types": [
-                "title"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Trafic interrompu",
-              "channel": "cbiv",
-              "types": [
-                "pids"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-              "channel": "notification",
-              "types": [
-                "notification"
-              ],
-              "content_type": "text/plain"
-            }
-          ],
-          "begin": "20270131T044500",
-          "end": "20270201T043000",
-          "updated_at": "20261209T173620"
-        },
-        {
-          "id": "86bdd6f2-18e4-458f-a87f-ba8c84604def",
-          "disruption_id": "99d11322-d352-4fb7-8e3b-ed46fa640363",
-          "severity": "blocked",
-          "status": "future",
-          "cause": "travaux",
-          "category": "Incidents",
-          "tags": [
-            "Actualité"
-          ],
-          "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-          "body": "Le 28 mars jusqu'à 12:00, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
-          "messages": [
-            {
-              "text": "Le 28 mars jusqu'à 12:00, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
-              "channel": "moteur",
-              "types": [
-                "web"
-              ],
-              "content_type": "text/html"
-            },
-            {
-              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-              "channel": "titre",
-              "types": [
-                "title"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Trafic interrompu",
-              "channel": "cbiv",
-              "types": [
-                "pids"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-              "channel": "notification",
-              "types": [
-                "notification"
-              ],
-              "content_type": "text/plain"
-            }
-          ],
-          "begin": "20270328T034500",
-          "end": "20270328T120000",
-          "updated_at": "20261209T173018"
-        },
-        {
           "id": "a4f5a4d8-d892-454f-9948-a5da28237e0e",
           "disruption_id": "83c939ef-b393-49e5-bcb5-a25f40a11e65",
           "severity": "blocked",
@@ -1111,20 +961,20 @@ window.METRO_DATA = {
           "updated_at": "20261209T175820"
         },
         {
-          "id": "c03372e1-0b7a-409e-b25c-90a6b16ffcca",
-          "disruption_id": "e0364f46-fe59-4946-b18f-5a2f1d611341",
-          "severity": "blocked",
-          "status": "future",
-          "cause": "travaux",
+          "id": "63284deb-21f5-4718-9c86-e0961181104f",
+          "disruption_id": "76dd22d9-e50c-44fe-8b26-d5f88edf3645",
+          "severity": "perturbed",
+          "status": "active",
+          "cause": "perturbation",
           "category": "Incidents",
           "tags": [
             "Actualité"
           ],
-          "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-          "body": "Le 10 janvier jusqu'à 12:00, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation .\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+          "title": "Métro 13 : Bagage oublié dans un train - Trafic perturbé",
+          "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un bagage oublié dans un train à Gabriel Péri .",
           "messages": [
             {
-              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "text": "Métro 13 : Bagage oublié dans un train - Trafic perturbé",
               "channel": "titre",
               "types": [
                 "title"
@@ -1132,7 +982,7 @@ window.METRO_DATA = {
               "content_type": "text/plain"
             },
             {
-              "text": "Le 10 janvier jusqu'à 12:00, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation .\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+              "text": "Le trafic est perturbé sur toute la ligne en répercussion d'un bagage oublié dans un train à Gabriel Péri .",
               "channel": "moteur",
               "types": [
                 "web"
@@ -1140,7 +990,7 @@ window.METRO_DATA = {
               "content_type": "text/html"
             },
             {
-              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "text": "Métro 13 : Bagage oublié dans un train - Trafic perturbé",
               "channel": "notification",
               "types": [
                 "notification"
@@ -1148,7 +998,7 @@ window.METRO_DATA = {
               "content_type": "text/plain"
             },
             {
-              "text": "Trafic interrompu",
+              "text": "Trafic perturbé",
               "channel": "cbiv",
               "types": [
                 "pids"
@@ -1156,59 +1006,9 @@ window.METRO_DATA = {
               "content_type": "text/plain"
             }
           ],
-          "begin": "20270110T044500",
-          "end": "20270110T120000",
-          "updated_at": "20261209T175812"
-        },
-        {
-          "id": "b8a60ab2-7820-4d14-8e87-4ffa77cbbbea",
-          "disruption_id": "77642564-e1db-4045-a260-6b237ffe0af3",
-          "severity": "blocked",
-          "status": "future",
-          "cause": "travaux",
-          "category": "Incidents",
-          "tags": [
-            "Actualité"
-          ],
-          "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-          "body": "Le 7 mars, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
-          "messages": [
-            {
-              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-              "channel": "titre",
-              "types": [
-                "title"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Trafic interrompu",
-              "channel": "cbiv",
-              "types": [
-                "pids"
-              ],
-              "content_type": "text/plain"
-            },
-            {
-              "text": "Le 7 mars, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
-              "channel": "moteur",
-              "types": [
-                "web"
-              ],
-              "content_type": "text/html"
-            },
-            {
-              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
-              "channel": "notification",
-              "types": [
-                "notification"
-              ],
-              "content_type": "text/plain"
-            }
-          ],
-          "begin": "20270307T044500",
-          "end": "20270308T043000",
-          "updated_at": "20261209T173811"
+          "begin": "20261224T124718",
+          "end": "20261225T043000",
+          "updated_at": "20261224T125010"
         },
         {
           "id": "b3a9592b-726d-45bf-9694-8af47be92986",
@@ -1261,6 +1061,206 @@ window.METRO_DATA = {
           "updated_at": "20261209T173034"
         },
         {
+          "id": "c6646f7e-9ad8-43e2-bc98-da5369e95dc6",
+          "disruption_id": "0df17992-42cd-4230-8742-26485138ee62",
+          "severity": "blocked",
+          "status": "future",
+          "cause": "travaux",
+          "category": "Incidents",
+          "tags": [
+            "Actualité"
+          ],
+          "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+          "body": "Le 31 janvier, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+          "messages": [
+            {
+              "text": "Le 31 janvier, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+              "channel": "moteur",
+              "types": [
+                "web"
+              ],
+              "content_type": "text/html"
+            },
+            {
+              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "channel": "titre",
+              "types": [
+                "title"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Trafic interrompu",
+              "channel": "cbiv",
+              "types": [
+                "pids"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "channel": "notification",
+              "types": [
+                "notification"
+              ],
+              "content_type": "text/plain"
+            }
+          ],
+          "begin": "20270131T044500",
+          "end": "20270201T043000",
+          "updated_at": "20261209T173620"
+        },
+        {
+          "id": "d07dea7e-abc0-4c46-b3b3-476f69c9d3e2",
+          "disruption_id": "d7674a47-57f5-4b83-a205-0abe2de55cef",
+          "severity": "blocked",
+          "status": "future",
+          "cause": "travaux",
+          "category": "Incidents",
+          "tags": [
+            "Actualité"
+          ],
+          "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+          "body": "Le 25 avril, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+          "messages": [
+            {
+              "text": "Trafic interrompu",
+              "channel": "cbiv",
+              "types": [
+                "pids"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "channel": "notification",
+              "types": [
+                "notification"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "channel": "titre",
+              "types": [
+                "title"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Le 25 avril, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+              "channel": "moteur",
+              "types": [
+                "web"
+              ],
+              "content_type": "text/html"
+            }
+          ],
+          "begin": "20270425T044500",
+          "end": "20270426T043000",
+          "updated_at": "20261209T173826"
+        },
+        {
+          "id": "86bdd6f2-18e4-458f-a87f-ba8c84604def",
+          "disruption_id": "99d11322-d352-4fb7-8e3b-ed46fa640363",
+          "severity": "blocked",
+          "status": "future",
+          "cause": "travaux",
+          "category": "Incidents",
+          "tags": [
+            "Actualité"
+          ],
+          "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+          "body": "Le 28 mars jusqu'à 12:00, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+          "messages": [
+            {
+              "text": "Le 28 mars jusqu'à 12:00, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+              "channel": "moteur",
+              "types": [
+                "web"
+              ],
+              "content_type": "text/html"
+            },
+            {
+              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "channel": "titre",
+              "types": [
+                "title"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Trafic interrompu",
+              "channel": "cbiv",
+              "types": [
+                "pids"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "channel": "notification",
+              "types": [
+                "notification"
+              ],
+              "content_type": "text/plain"
+            }
+          ],
+          "begin": "20270328T034500",
+          "end": "20270328T120000",
+          "updated_at": "20261209T173018"
+        },
+        {
+          "id": "534a7aa5-1bae-4bbb-8eca-deb2ff5f77ba",
+          "disruption_id": "9cd9e127-5b34-463c-8809-0e3e1a9e1a1f",
+          "severity": "blocked",
+          "status": "future",
+          "cause": "travaux",
+          "category": "Incidents",
+          "tags": [
+            "Actualité"
+          ],
+          "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+          "body": "Le 21 mars, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement Les Courtilles et Porte de Clichy",
+          "messages": [
+            {
+              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "channel": "titre",
+              "types": [
+                "title"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "channel": "notification",
+              "types": [
+                "notification"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Trafic interrompu",
+              "channel": "cbiv",
+              "types": [
+                "pids"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Le 21 mars, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement Les Courtilles et Porte de Clichy",
+              "channel": "moteur",
+              "types": [
+                "web"
+              ],
+              "content_type": "text/html"
+            }
+          ],
+          "begin": "20270321T044500",
+          "end": "20270322T043000",
+          "updated_at": "20261209T173818"
+        },
+        {
           "id": "c358c328-73fb-4e75-9b0a-16b9058b1a91",
           "disruption_id": "713c20f2-bd31-4ba2-b284-f2689f3f5b1a",
           "severity": "blocked",
@@ -1309,15 +1309,65 @@ window.METRO_DATA = {
           "begin": "20270124T044500",
           "end": "20270125T043000",
           "updated_at": "20261209T173612"
+        },
+        {
+          "id": "b8a60ab2-7820-4d14-8e87-4ffa77cbbbea",
+          "disruption_id": "77642564-e1db-4045-a260-6b237ffe0af3",
+          "severity": "blocked",
+          "status": "future",
+          "cause": "travaux",
+          "category": "Incidents",
+          "tags": [
+            "Actualité"
+          ],
+          "title": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+          "body": "Le 7 mars, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+          "messages": [
+            {
+              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "channel": "titre",
+              "types": [
+                "title"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Trafic interrompu",
+              "channel": "cbiv",
+              "types": [
+                "pids"
+              ],
+              "content_type": "text/plain"
+            },
+            {
+              "text": "Le 7 mars, le trafic sera interrompu sur toute la ligne en raison de travaux de modernisation.\nBus de remplacement entre Les Courtilles et Porte de Clichy",
+              "channel": "moteur",
+              "types": [
+                "web"
+              ],
+              "content_type": "text/html"
+            },
+            {
+              "text": "Métro 13 : Travaux de modernisation - Trafic interrompu",
+              "channel": "notification",
+              "types": [
+                "notification"
+              ],
+              "content_type": "text/plain"
+            }
+          ],
+          "begin": "20270307T044500",
+          "end": "20270308T043000",
+          "updated_at": "20261209T173811"
         }
       ],
       "stats": {
         "by_month": {
           "2026-11": 4,
-          "2026-12": 5
+          "2026-12": 6
         },
         "by_year": {
-          "2026": 9
+          "2026": 10
         },
         "max_clear_days": 9,
         "current_clear_streak": 0
@@ -1332,8 +1382,8 @@ window.METRO_DATA = {
       "stats": {
         "by_month": {},
         "by_year": {},
-        "max_clear_days": 36,
-        "current_clear_streak": 36
+        "max_clear_days": 37,
+        "current_clear_streak": 37
       }
     }
   ]
