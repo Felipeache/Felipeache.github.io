@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/assets/christmas.css">
+  <script src="/assets/christmas.js"></script>
+  <title>Page not found | Luis Felipe Henao</title>
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      var t = 'dark';
+      try { t = localStorage.getItem('site-theme') || 'dark'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <style>
+:root {
+  --bg: #e8eff9;
+  --surface: #f3f7fd;
+  --text: #1d2433;
+  --muted: #5b6474;
+  --accent: #1f5fbf;
+  --accent-soft: #dbe7f7;
+  --accent-2: #0d6b63;
+  --border: #c9d6e8;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1420;
+    --surface: #171e2d;
+    --text: #e6eaf2;
+    --muted: #9aa4b5;
+    --accent: #7fb0ff;
+    --accent-soft: #1e2b44;
+    --accent-2: #5eead4;
+    --border: #2a3448;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1420;
+  --surface: #171e2d;
+  --text: #e6eaf2;
+  --muted: #9aa4b5;
+  --accent: #7fb0ff;
+  --accent-soft: #1e2b44;
+  --accent-2: #5eead4;
+  --border: #2a3448;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; }
+h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 0.75rem; }
+ul { margin: 0; padding-left: 1.2rem; }
+li { margin-bottom: 0.4rem; }
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+section { padding: 40px 0; border-top: 1px solid var(--border); }
+section[id] { scroll-margin-top: 72px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 56px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px;
+}
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+nav.main-nav { display: flex; gap: 14px; flex-wrap: wrap; }
+nav.main-nav a { display: inline-block; padding: 10px 0; color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+nav.main-nav a:hover { color: var(--accent); }
+
+.lang { display: flex; gap: 6px; }
+.lang button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 2px solid transparent; border-radius: 8px;
+  background: none; cursor: pointer;
+}
+.lang button svg { display: block; width: 36px; height: 24px; border-radius: 3px; }
+.lang button[aria-pressed="true"] { position: relative; border-color: transparent; background: none; }
+.lang button[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 50%; bottom: 3px;
+  width: 32px; height: 3px; margin-left: -16px;
+  border-radius: 2px; background: var(--accent-2);
+}
+.lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.hero { padding: 64px 0 48px; border-top: none; }
+.hero .location { color: var(--muted); font-size: 0.95rem; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3rem); }
+.role { font-size: 1.25rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+.summary { max-width: 640px; font-size: 1.05rem; color: var(--muted); }
+.links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+.btn {
+  display: inline-block; padding: 10px 18px; border-radius: var(--radius);
+  background: var(--accent); color: var(--surface); text-decoration: none; font-weight: 600;
+}
+.links a.plain { padding: 10px 0; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px;
+}
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid > .card { margin-bottom: 0; }
+.card a { display: inline-block; padding: 8px 0; font-weight: 600; }
+.meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 8px; }
+.job-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.job-head .dates { color: var(--muted); font-size: 0.92rem; }
+.point strong { color: var(--text); }
+
+.tag {
+  display: inline-block; font-size: 0.78rem; padding: 2px 8px; margin-bottom: 8px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent-2);
+}
+.sub-title { margin-top: 20px; }
+footer { padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+
+.back { display: block; margin: 24px 0 16px; font-size: 0.95rem; }
+.detail .tag { margin-bottom: 12px; }
+.detail { padding: 32px 0 40px; border-top: none; }
+.detail h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); }
+.detail .lead { font-size: 1.1rem; color: var(--muted); max-width: 680px; }
+.detail h2 { font-size: 1.25rem; margin-top: 32px; }
+.detail ol { padding-left: 1.4rem; }
+.detail .note { font-size: 0.9rem; color: var(--muted); border-left: 3px solid var(--border); padding-left: 12px; margin-top: 24px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips .tag { margin-bottom: 0; }
+.impact { border-left: 3px solid var(--accent); padding-left: 12px; }
+
+@media (max-width: 480px) {
+  .wrap { padding: 0 16px; }
+  .site-header .wrap { flex-direction: column; align-items: stretch; }
+  nav.main-nav { justify-content: center; gap: 10px; }
+  .lang { justify-content: center; }
+}
+
+/* ---- Data presentation and motion (shared) ---- */
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+main { transition: opacity 0.18s ease; }
+main.is-swapping { opacity: 0; }
+
+.site-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+}
+.stat-value {
+  margin: 0; font-size: clamp(1.9rem, 5vw, 2.4rem); font-weight: 700; line-height: 1.1;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.stat-value .unit { font-size: 0.6em; margin-left: 2px; }
+.stat-label { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.card.lift { transition: transform 0.2s ease, border-color 0.2s ease; }
+.card.lift:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+.timeline { position: relative; padding-left: 22px; border-left: 2px solid var(--border); margin: 8px 0 0 6px; }
+.tl-item { position: relative; padding-bottom: 18px; }
+.tl-item::before {
+  content: ""; position: absolute; left: -29px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 3px var(--bg);
+}
+.tl-date { margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+.skill-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.skill { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; }
+.pill {
+  display: inline-block; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--accent-soft); color: var(--accent-2); white-space: nowrap;
+}
+
+.stepper { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 16px; }
+.step { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; margin: 0; }
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--surface);
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.step-text { margin: 6px 0 0; }
+
+@media (min-width: 720px) {
+  .stepper { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .stepper:has(.step:nth-child(6)) { grid-template-columns: repeat(3, 1fr); }
+  .step { grid-template-columns: 1fr; }
+}
+
+.js-reveal [data-reveal]:not(.in),
+.js-reveal .stat:not(.in) { opacity: 0; transform: translateY(12px); }
+[data-reveal], .stat { transition: opacity 0.5s ease, transform 0.5s ease; }
+[data-reveal].in, .stat.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js-reveal [data-reveal]:not(.in),
+  .js-reveal .stat:not(.in) { opacity: 1; transform: none; }
+  .card.lift:hover { transform: none; }
+}
+
+/* ---- Theme toggle and accent colours ---- */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; margin-left: 6px;
+  border: 2px solid var(--border); border-radius: 8px;
+  background: none; color: var(--accent); cursor: pointer;
+}
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero h1 {
+  color: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.role { color: var(--accent-2); }
+h2 { color: var(--accent); }
+.tag, .pill { color: var(--accent-2); }
+.md5-box { margin: 24px 0 8px; }
+.md5-box code { white-space: pre-wrap; display: block; overflow-wrap: anywhere; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); margin-bottom: 8px; font-size: 0.9rem; }
+.step { align-content: start; }
+.lost { text-align: center; }
+.lost .code { font-size: clamp(3.5rem, 14vw, 6rem); font-weight: 800; line-height: 1; color: var(--accent); margin: 0; }
+.lost .lead { margin: 0 auto 20px; }
+#game { display: block; width: 100%; height: 200px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#game:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lost .hint { font-size: 0.9rem; color: var(--muted); margin: 8px 0 24px; }
+.lost .links { justify-content: center; align-items: center; }
+</style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="a1116ae4-e920-4ce0-a14b-6a8459cb377e"></script>
+  <script src="/assets/analytics.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/index.html#top">LFH</a>
+      <div class="lang" id="lang" role="group" aria-label="Language"></div>
+      <button type="button" class="theme-toggle" id="theme-toggle"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="detail lost">
+      <div class="wrap">
+        <p class="code">404</p>
+        <h1 id="heading">This page went missing</h1>
+        <p class="lead" id="lead"></p>
+        <canvas id="game" tabindex="0" role="application"></canvas>
+        <p class="hint" id="hint"></p>
+        <div class="links">
+          <a class="btn" id="home" href="/index.html">Back to home</a>
+          <a class="plain" id="app" href="/projects/pdf-toolkit.html">PDF Toolkit</a>
+        </div>
+        <noscript><p><a href="/index.html">Back to home</a></p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" id="footer"></div>
+  </footer>
+
+  <script>
+// Shared language switcher used by every page.
+// Pages call SiteLang.pick() for the starting language, SiteLang.renderButtons()
+// to draw the flags, and SiteLang.store() to remember the choice.
+const SiteLang = (() => {
+  const LANGS = ['es', 'en', 'fr'];
+  const NAMES = { es: 'Español', en: 'English', fr: 'Français' };
+  const STORAGE_KEY = 'site-lang';
+
+  const FLAGS = {
+    es: '<svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>',
+    en: '<svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"/></svg>',
+    fr: '<svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg>'
+  };
+
+  function readStored() {
+    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  }
+
+  function pick() {
+    const stored = readStored();
+    if (LANGS.includes(stored)) return stored;
+    const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    return LANGS.includes(browser) ? browser : 'en';
+  }
+
+  function store(lang) {
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage unavailable */ }
+  }
+
+  function renderButtons(container, current, onPick) {
+    container.textContent = '';
+    LANGS.forEach(code => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', NAMES[code]);
+      btn.setAttribute('aria-pressed', String(code === current));
+      btn.title = NAMES[code];
+      btn.innerHTML = FLAGS[code];
+      btn.addEventListener('click', () => onPick(code));
+      container.appendChild(btn);
+    });
+  }
+
+  return { LANGS, NAMES, pick, store, renderButtons };
+})();
+</script>
+  <script>
+    const T = {
+  "en": {
+    "title": "Page not found | Luis Felipe Henao",
+    "heading": "This page went missing",
+    "lead": "Help it run home, or take the shortcut below.",
+    "hint": "Space or ↑ to jump, ↓ to duck. On a phone, tap to jump and hold the lower half to duck.",
+    "home": "Back to home",
+    "app": "PDF Toolkit",
+    "start": "Press Space or tap to run",
+    "over": "Ouch! Press Space or tap to try again",
+    "paused": "Paused. Press Space or tap",
+    "score": "Score",
+    "best": "Best",
+    "canvas": "Lost Page, a small running game",
+    "footer": "Luis Felipe Henao."
+  },
+  "es": {
+    "title": "Página no encontrada | Luis Felipe Henao",
+    "heading": "Esta página se ha perdido",
+    "lead": "Ayúdala a volver a casa corriendo, o usa el atajo de abajo.",
+    "hint": "Espacio o ↑ para saltar, ↓ para agacharte. En el móvil, toca para saltar y mantén la mitad inferior para agacharte.",
+    "home": "Volver al inicio",
+    "app": "PDF Toolkit",
+    "start": "Pulsa Espacio o toca para correr",
+    "over": "¡Ay! Pulsa Espacio o toca para reintentar",
+    "paused": "En pausa. Pulsa Espacio o toca",
+    "score": "Puntos",
+    "best": "Récord",
+    "canvas": "La página perdida, un pequeño juego de correr",
+    "footer": "Luis Felipe Henao."
+  },
+  "fr": {
+    "title": "Page introuvable | Luis Felipe Henao",
+    "heading": "Cette page s'est perdue",
+    "lead": "Aidez-la à rentrer en courant, ou prenez le raccourci ci-dessous.",
+    "hint": "Espace ou ↑ pour sauter, ↓ pour se baisser. Sur mobile, touchez pour sauter et maintenez la moitié basse pour vous baisser.",
+    "home": "Retour à l'accueil",
+    "app": "PDF Toolkit",
+    "start": "Appuyez sur Espace ou touchez pour courir",
+    "over": "Aïe ! Espace ou touchez pour réessayer",
+    "paused": "En pause. Espace ou touchez",
+    "score": "Score",
+    "best": "Record",
+    "canvas": "La page perdue, un petit jeu de course",
+    "footer": "Luis Felipe Henao."
+  }
+};
+
+    let text = T.en;
+
+    // ---- Lost Page: a sheet of paper runs home, jumping over desk clutter. ----
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const H = 200, GROUND = 168, HERO_X = 36, GRAVITY = 1800, JUMP = 580;
+    const KINDS = {
+      mug: { w: 24, h: 26, y: 0 },
+      stapler: { w: 38, h: 18, y: 0 },
+      books: { w: 30, h: 36, y: 0 },
+      plane: { w: 34, h: 14, y: 28 }   // flies at head height: duck under it
+    };
+    let W = 600, state = 'ready', score = 0, best = 0, speed, lift, vy, duck, obstacles, gap, travelled, last, overAt = 0, C = {};
+    try { best = Number(localStorage.getItem('site-404-best')) || 0; } catch (e) { /* storage unavailable */ }
+
+    function reset() {
+      speed = 260; lift = 0; vy = 0; duck = false; obstacles = []; gap = 260; travelled = 0; score = 0;
+    }
+
+    function readColours() {
+      const css = getComputedStyle(document.documentElement);
+      ['text', 'muted', 'accent', 'accent-2', 'surface', 'border'].forEach(n => { C[n] = css.getPropertyValue('--' + n).trim(); });
+    }
+
+    function resize() {
+      const ratio = window.devicePixelRatio || 1;
+      W = canvas.clientWidth;
+      canvas.width = Math.round(W * ratio);
+      canvas.height = Math.round(H * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw();
+    }
+
+    function setState(next) {
+      state = next;
+      canvas.dataset.state = next;
+      draw();
+    }
+
+    function press() {
+      if (state === 'running') {
+        if (lift === 0) { vy = JUMP; duck = false; }
+        return;
+      }
+      if (state === 'over' && performance.now() - overAt < 400) return;   // avoid restarting by accident
+      if (state !== 'paused') {
+        reset();
+        if (typeof siteTrack === 'function') siteTrack('click/404-game');
+      }
+      last = null;
+      setState('running');
+      requestAnimationFrame(step);
+    }
+
+    function hero() {
+      const w = duck && lift === 0 ? 38 : 28;
+      const h = duck && lift === 0 ? 22 : 38;
+      return { x: HERO_X, y: GROUND - lift - h, w, h };
+    }
+
+    function step(now) {
+      if (state !== 'running') return;
+      // Time based, so the game runs at the same speed on every screen.
+      const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.05);
+      last = now;
+      speed = Math.min(620, speed + 6 * dt);
+      travelled += speed * dt;
+      score = Math.floor(travelled / 25);
+
+      vy -= GRAVITY * (duck ? 2.2 : 1) * dt;   // ducking in mid-air drops faster
+      lift = Math.max(0, lift + vy * dt);
+      if (lift === 0 && vy < 0) vy = 0;
+
+      gap -= speed * dt;
+      if (gap <= 0) {
+        const names = score > 60 ? ['mug', 'stapler', 'books', 'plane'] : ['mug', 'stapler', 'books'];
+        const kind = names[Math.floor(Math.random() * names.length)];
+        obstacles.push({ kind, x: W + 10 });
+        gap = speed * 0.8 + Math.random() * 260;   // always leaves room to land
+      }
+      obstacles.forEach(o => { o.x -= speed * dt; });
+      obstacles = obstacles.filter(o => o.x + KINDS[o.kind].w > -10);
+
+      const me = hero();
+      const hit = obstacles.some(o => {
+        const k = KINDS[o.kind], top = GROUND - k.y - k.h;
+        // A few pixels of forgiveness on each side.
+        return me.x + 4 < o.x + k.w - 3 && me.x + me.w - 4 > o.x + 3 && me.y + 3 < top + k.h - 2 && me.y + me.h - 2 > top + 3;
+      });
+      canvas.dataset.score = score;
+      if (hit) {
+        overAt = performance.now();
+        if (score > best) {
+          best = score;
+          try { localStorage.setItem('site-404-best', String(best)); } catch (e) { /* storage unavailable */ }
+        }
+        setState('over');
+        return;
+      }
+      draw();
+      requestAnimationFrame(step);
+    }
+
+    function line(points, colour, width) {
+      ctx.strokeStyle = colour; ctx.lineWidth = width || 2; ctx.beginPath();
+      points.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.stroke();
+    }
+
+    function shape(points, fill, stroke) {
+      ctx.beginPath();
+      points.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+    }
+
+    function drawHero() {
+      const { x, y, w, h } = hero();
+      const legs = 6, bottom = y + h - legs, fold = 9;
+      const stride = state === 'running' && lift === 0 ? (Math.floor(travelled / 18) % 2 ? 4 : -4) : 0;
+      line([[x + 9, bottom], [x + 9 + stride, y + h]], C.text, 3);
+      line([[x + w - 9, bottom], [x + w - 9 - stride, y + h]], C.text, 3);
+      shape([[x, y], [x + w - fold, y], [x + w, y + fold], [x + w, bottom], [x, bottom]], '#ffffff', C.accent);
+      shape([[x + w - fold, y], [x + w - fold, y + fold], [x + w, y + fold]], C.border, C.accent);
+      ctx.fillStyle = '#1d2433';
+      const eye = y + Math.min(12, h * 0.4);
+      if (state === 'over') {
+        [w - 15, w - 7].forEach(dx => {
+          line([[x + dx - 2, eye - 2], [x + dx + 2, eye + 2]], '#1d2433', 1.5);
+          line([[x + dx + 2, eye - 2], [x + dx - 2, eye + 2]], '#1d2433', 1.5);
+        });
+      } else {
+        ctx.fillRect(x + w - 16, eye - 2, 3, 4);
+        ctx.fillRect(x + w - 8, eye - 2, 3, 4);
+      }
+      if (h > 30) [22, 27].forEach(dy => line([[x + 5, y + dy], [x + w - 6, y + dy]], '#9aa4b5', 1.5));
+    }
+
+    function drawObstacle(o) {
+      const k = KINDS[o.kind], x = o.x, y = GROUND - k.y - k.h;
+      if (o.kind === 'mug') {
+        ctx.fillStyle = C['accent-2']; ctx.fillRect(x, y + 6, 18, k.h - 6);
+        ctx.strokeStyle = C['accent-2']; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 18, y + 16, 5, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+        line([[x + 5, y + 3], [x + 7, y]], C.muted); line([[x + 11, y + 3], [x + 13, y]], C.muted);
+      } else if (o.kind === 'stapler') {
+        shape([[x, y + 12], [x + k.w, y + 12], [x + k.w, y + k.h], [x, y + k.h]], C.muted);
+        shape([[x + 2, y + 2], [x + k.w - 6, y], [x + k.w, y + 9], [x + 4, y + 10]], C.accent);
+      } else if (o.kind === 'books') {
+        [[0, 30, C.accent], [3, 26, C['accent-2']], [1, 28, C.muted]].forEach(([dx, w, colour], i) => {
+          ctx.fillStyle = colour; ctx.fillRect(x + dx, y + i * 12, w, 11);
+        });
+      } else {
+        shape([[x, y + 7], [x + k.w, y], [x + k.w - 10, y + k.h]], C.text);
+        line([[x, y + 7], [x + k.w - 4, y + 4]], C.surface, 1.5);
+      }
+    }
+
+    function draw() {
+      if (!obstacles) return;
+      readColours();
+      ctx.clearRect(0, 0, W, H);
+      line([[0, GROUND + 1], [W, GROUND + 1]], C.muted);
+      ctx.fillStyle = C.border;
+      for (let x = -(travelled % 46); x < W; x += 46) ctx.fillRect(x, GROUND + 8, 14, 2);
+      obstacles.forEach(drawObstacle);
+      drawHero();
+      ctx.font = '600 13px system-ui, sans-serif';
+      ctx.fillStyle = C.muted;
+      ctx.textAlign = 'right';
+      ctx.fillText(text.score + ' ' + score + '   ' + text.best + ' ' + best, W - 12, 22);
+      if (state !== 'running') {
+        ctx.textAlign = 'center';
+        ctx.fillStyle = C.text;
+        ctx.font = '600 ' + (W < 420 ? 13 : 16) + 'px system-ui, sans-serif';
+        ctx.fillText(state === 'over' ? text.over : state === 'paused' ? text.paused : text.start, W / 2, 68);
+      }
+    }
+
+    // Keys control the game when it has focus, or when nothing else does and the page is at the top.
+    function keysAreOurs() {
+      const a = document.activeElement;
+      return a === canvas || ((!a || a === document.body) && window.scrollY < 40);
+    }
+    window.addEventListener('keydown', e => {
+      if (!keysAreOurs() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); if (!e.repeat) press(); }
+      else if (e.code === 'ArrowDown' && state === 'running') { e.preventDefault(); duck = true; }
+    });
+    window.addEventListener('keyup', e => { if (e.code === 'ArrowDown') duck = false; });
+    canvas.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      canvas.focus({ preventScroll: true });
+      const low = e.pointerType !== 'mouse' && e.clientY - canvas.getBoundingClientRect().top > H / 2;
+      if (state === 'running' && low) duck = true;
+      else press();
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(name => canvas.addEventListener(name, () => { duck = false; }));
+    function pause() { if (state === 'running') { duck = false; setState('paused'); } }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+    window.addEventListener('blur', pause);
+    window.addEventListener('resize', resize);
+
+    function render(lang) {
+      text = T[lang];
+      document.documentElement.lang = lang;
+      document.title = text.title;
+      SiteLang.renderButtons(document.getElementById('lang'), lang, next => { render(next); });
+      renderThemeToggle(lang);
+      ['heading', 'lead', 'hint', 'home', 'app'].forEach(id => { document.getElementById(id).textContent = text[id]; });
+      canvas.setAttribute('aria-label', text.canvas + '. ' + text.hint);
+      document.getElementById('footer').textContent = text.footer + ' © ' + new Date().getFullYear();
+      SiteLang.store(lang);
+      draw();
+    }
+
+    const THEME_LABELS = {
+      en: ['Switch to light theme', 'Switch to dark theme'],
+      es: ['Cambiar a tema claro', 'Cambiar a tema oscuro'],
+      fr: ['Passer au thème clair', 'Passer au thème sombre']
+    };
+    const ICON_SUN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+    const ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+    function renderThemeToggle(lang) {
+      const btn = document.getElementById('theme-toggle');
+      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+      btn.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+      const label = THEME_LABELS[lang][isDark ? 0 : 1];
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+      btn.onclick = () => {
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('site-theme', next); } catch (e) { /* storage unavailable */ }
+        if (typeof siteTrack === 'function') siteTrack('click/theme-' + next);
+        renderThemeToggle(lang);
+        draw();
+      };
+    }
+
+    reset();
+    canvas.dataset.state = state;
+    render(SiteLang.pick());
+    resize();
+  </script>
+  <script>
+    (function () {
+      var start = Date.now();
+      var sent = false;
+      function bucket(sec) {
+        return sec < 10 ? 'under-10s' : sec < 60 ? '10-60s' : sec < 180 ? '1-3min' : 'over-3min';
+      }
+      function send() {
+        if (sent || typeof siteTrack !== 'function') return;
+        sent = true;
+        var sec = Math.round((Date.now() - start) / 1000);
+        siteTrack('time/' + bucket(sec) + location.pathname);
+      }
+      window.addEventListener('pagehide', send);
+    })();
+  </script>
+  <script>
+    (function () {
+      var SITE_HOSTS = ['henao.me', 'www.henao.me', 'felipeache.github.io'];
+      function send(path) {
+        if (typeof siteTrack === 'function') siteTrack(path);
+      }
+      function labelFor(a) {
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('mailto:') === 0) return 'email';
+        if (a.hostname === 'www.linkedin.com') return 'linkedin';
+        if (a.hostname === 'github.com') return 'github';
+        if (href === '#contact') return 'contact-button';
+        if (href.charAt(0) === '#') return 'section/' + href.slice(1);
+        if (a.classList.contains('back')) return 'back';
+        if (href.indexOf('.apk') !== -1) return 'apk-pdf-toolkit';
+        if (href.indexOf('pdf-toolkit') !== -1) return 'project-pdf-toolkit';
+        if (href.indexOf('deduplication') !== -1) return 'project-deduplication';
+        if (href.indexOf('validation') !== -1) return 'project-validation';
+        if (href.indexOf('customer-identity') !== -1) return 'project-customer-identity';
+        if (href.indexOf('retail-pos') !== -1) return 'project-retail-pos';
+        if (href.indexOf('training') !== -1) return 'training';
+        return 'other';
+      }
+      var from = null;
+      try { from = document.referrer ? new URL(document.referrer) : null; } catch (e) { from = null; }
+      if (from && SITE_HOSTS.indexOf(from.hostname) !== -1) {
+        send('nav/' + from.pathname + ' > ' + location.pathname);
+      } else {
+        send('entry' + location.pathname);
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (a) send('click/' + labelFor(a));
+      });
+    })();
+  </script>
+</body>
+</html>
