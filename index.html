@@ -425,6 +425,25 @@ a.card.mini .chips { margin-top: auto; padding-top: 12px; }
 .row-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .row-card h3 { margin: 0 0 4px; }
 .row-card p { margin: 0; }
+#race-widgets { margin-bottom: 14px; text-align: center; }
+.race-grid { display: grid; gap: 12px; justify-content: center; grid-template-columns: repeat(auto-fit, 192px); }
+.race-card { display: flex; flex-direction: column; align-items: center; width: 192px; height: 192px; padding: 12px; line-height: 1.2; border-radius: 28px; background: var(--accent-soft); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
+.race-card h3 { margin: 0; color: #855c00; font-size: 0.86rem; line-height: 1.2; }
+:root[data-theme="dark"] .race-card h3 { color: #ffd35c; }
+.race-card p { margin: 0; }
+.race-card .meta { display: block; margin: 0; color: var(--text); font-weight: 500; font-size: 0.8rem; line-height: 1.2; }
+.race-card strong { font-variant-numeric: tabular-nums; }
+.race-card .race-days { margin: auto 0; }
+.race-days strong { display: block; font-size: 2.4rem; line-height: 1; letter-spacing: -0.02em; color: var(--accent); }
+.race-time { align-self: stretch; padding: 3px 8px; border-radius: 16px; background: color-mix(in srgb, var(--surface) 85%, transparent); text-align: center; }
+p.race-time[aria-hidden] { font-size: 1.6rem; line-height: 1.4; }
+.race-time strong { display: block; color: var(--text); font-size: 1.15rem; }
+.race-card { position: relative; overflow: hidden; isolation: isolate; }
+.race-card::before, .race-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16%; z-index: -1; background: var(--accent); opacity: 0.09; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q30 4 60 20T120 20V40H0Z'/%3E%3C/svg%3E") 0 0 / 120px 100% repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q30 4 60 20T120 20V40H0Z'/%3E%3C/svg%3E") 0 0 / 120px 100% repeat-x; animation: race-wave 16s linear infinite; }
+.race-card::after { height: 11%; background: var(--accent-2); animation-duration: 24s; animation-direction: reverse; }
+@keyframes race-wave { to { -webkit-mask-position: 120px 0; mask-position: 120px 0; } }
+@media (prefers-reduced-motion: reduce) { .race-card::before, .race-card::after { animation: none; } }
+.race-card .race-clock { margin-bottom: 4px; color: var(--text); font-size: 1rem; }
 
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; gap: 40px; } }
@@ -488,6 +507,7 @@ a.card.mini .chips { margin-top: auto; padding-top: 12px; }
 </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a1116ae4-e920-4ce0-a14b-6a8459cb377e"></script>
   <script src="assets/analytics.js"></script>
+  <script src="data/training.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -541,6 +561,7 @@ a.card.mini .chips { margin-top: auto; padding-top: 12px; }
     </section><section id="personal">
       <div class="wrap" data-reveal="">
         <p class="eyebrow" id="personal-title">Beyond work</p>
+        <div id="race-widgets"><div class="race-grid"><article class="race-card" data-race="half"><h3>Paris Half Marathon</h3><p class="meta">7 March 2027</p><p class="race-days"><strong data-live="">–</strong><span class="meta">days to go</span></p><p class="race-clock"><strong data-live="">–</strong></p><p class="race-time"><strong data-live="">–</strong><span class="meta">predicted time</span></p></article><article class="race-card" data-race="marathon"><h3>Paris Marathon</h3><p class="meta">4 April 2027</p><p class="race-days"><strong data-live="">–</strong><span class="meta">days to go</span></p><p class="race-clock"><strong data-live="">–</strong></p><p class="race-time"><strong data-live="">–</strong><span class="meta">predicted time</span></p></article><article class="race-card"><h3>My yearly run total</h3><p class="race-days"><strong data-live="">–</strong><span class="meta">km run in 2026</span></p><p class="race-time" aria-hidden="true">🏃💨</p></article></div></div>
         <div id="personal-grid"><div class="row-card"><div><h3>Training dashboard</h3><p class="meta">Running, cycling, strength and swimming over the last 12 months, with personal bests, from Strava. A small pipeline for my own data.</p></div><a class="btn" href="training.html">Open dashboard<span class="sr-only">: Training dashboard</span></a></div><div class="row-card"><div><h3>PDF Toolkit</h3><p class="meta">A private, offline Android app to merge, split, compress and protect PDFs. Built with Kotlin and Jetpack Compose.</p></div><a class="btn" href="projects/pdf-toolkit.html">View app and download<span class="sr-only">: PDF Toolkit</span></a></div></div>
       </div>
     </section><section id="skills" class="band">
@@ -852,6 +873,7 @@ const SiteLang = (() => {
         },
         "personal": {
           "title": "Beyond work",
+          "races": {"half": "Paris Half Marathon", "halfDate": "7 March 2027", "marathon": "Paris Marathon", "marathonDate": "4 April 2027", "days": "days to go", "day": "day to go", "raceDay": "Race day", "done": "Done", "predicted": "predicted time", "yearTitle": "My yearly run total", "km": "km run in"},
           "link": "Open dashboard",
           "items": [
             {
@@ -1154,6 +1176,7 @@ const SiteLang = (() => {
         },
         "personal": {
           "title": "Más allá del trabajo",
+          "races": {"half": "Media maratón de París", "halfDate": "7 de marzo de 2027", "marathon": "Maratón de París", "marathonDate": "4 de abril de 2027", "days": "días restantes", "day": "día restante", "raceDay": "Día de carrera", "done": "Terminada", "predicted": "tiempo previsto", "yearTitle": "Mi total anual corriendo", "km": "km corridos en"},
           "link": "Abrir panel",
           "items": [
             {
@@ -1456,6 +1479,7 @@ const SiteLang = (() => {
         },
         "personal": {
           "title": "Au-delà du travail",
+          "races": {"half": "Semi-marathon de Paris", "halfDate": "7 mars 2027", "marathon": "Marathon de Paris", "marathonDate": "4 avril 2027", "days": "jours restants", "day": "jour restant", "raceDay": "Jour de course", "done": "Terminé", "predicted": "temps prévu", "yearTitle": "Mon total annuel couru", "km": "km courus en"},
           "link": "Ouvrir le tableau de bord",
           "items": [
             {
@@ -1773,7 +1797,83 @@ const SiteLang = (() => {
       grid.appendChild(minis);
     }
 
+    const RACES = [
+      { key: 'half', date: '2027-03-07', start: '2027-03-07T08:00:00+01:00' },
+      { key: 'marathon', date: '2027-04-04', start: '2027-04-04T08:00:00+02:00' }
+    ];
+
+    function raceTime(seconds) {
+      if (!seconds) return '–';
+      const pad = n => String(n).padStart(2, '0');
+      return Math.floor(seconds / 3600) + ':' + pad(Math.floor(seconds % 3600 / 60)) + ':' + pad(seconds % 60);
+    }
+
+    function raceFigure(className, value, label) {
+      const box = el('p', className);
+      const number = el('strong', null, value);
+      number.dataset.live = '';
+      box.append(number, el('span', 'meta', label));
+      return box;
+    }
+
+    // Countdown to an 08:00 Paris start: whole days, then hours, minutes and seconds.
+    function tickRaces() {
+      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+      const pad = n => String(n).padStart(2, '0');
+      document.querySelectorAll('.race-card[data-race]').forEach(card => {
+        const race = RACES.find(r => r.key === card.dataset.race);
+        const labels = card.raceLabels;
+        const left = Math.max(0, Math.floor((Date.parse(race.start) - new Date().getTime()) / 1000));
+        const days = Math.floor(left / 86400);
+        const [number, label] = card.querySelectorAll('.race-days > *');
+        const clock = card.querySelector('.race-clock');
+        number.textContent = left ? String(days) : today === race.date ? '🏁' : '✓';
+        label.textContent = !left ? (today === race.date ? labels.raceDay : labels.done) : days === 1 ? labels.day : labels.days;
+        clock.hidden = !left;
+        clock.firstChild.textContent = pad(Math.floor(left % 86400 / 3600)) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60);
+      });
+    }
+    setInterval(tickRaces, 1000);
+
+    function yearCard(labels) {
+      const data = window.TRAINING_DATA || {};
+      const year = Number(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric' }).format(new Date()));
+      const total = data.year || {};
+      // A new year starts at zero until the first sync of that year.
+      const km = total.year === year ? total.run_km : total.year ? 0 : null;
+      const locale = document.documentElement.lang || 'en';
+      const card = el('article', 'race-card');
+      const runner = el('p', 'race-time', '🏃💨');
+      runner.setAttribute('aria-hidden', 'true');
+      card.append(el('h3', null, labels.yearTitle),
+        raceFigure('race-days', km == null ? '–' : Math.round(km).toLocaleString(locale), labels.km + ' ' + year),
+        runner);
+      return card;
+    }
+
+    function renderRaces(t) {
+      const labels = t.personal.races;
+      const predictions = (window.TRAINING_DATA || {}).predictions || {};
+      const grid = el('div', 'race-grid');
+      RACES.forEach(race => {
+        const card = el('article', 'race-card');
+        card.dataset.race = race.key;
+        card.raceLabels = labels;
+        const clock = el('p', 'race-clock');
+        const digits = el('strong');
+        digits.dataset.live = '';
+        clock.appendChild(digits);
+        card.append(el('h3', null, labels[race.key]), el('p', 'meta', labels[race.key + 'Date']), raceFigure('race-days', '', ''), clock,
+          raceFigure('race-time', raceTime(predictions[race.key]), labels.predicted));
+        grid.appendChild(card);
+      });
+      grid.appendChild(yearCard(labels));
+      document.getElementById('race-widgets').replaceChildren(grid);
+      tickRaces();
+    }
+
     function renderPersonal(t) {
+      renderRaces(t);
       const grid = document.getElementById('personal-grid');
       grid.textContent = '';
       t.personal.items.forEach(item => {

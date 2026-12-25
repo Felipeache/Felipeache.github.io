@@ -1,2 +1,9 @@
 .DS_Store
 __pycache__/
+/athlete-dashboard.html
+/athlete-dashboard.data.js
+/athlete-activities.json
+/scripts/athlete_*.py
+/athlete-activities*.json
+/athlete.command
+/athlete-activities*.json.tmp

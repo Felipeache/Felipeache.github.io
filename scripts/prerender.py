@@ -45,6 +45,8 @@ def render_html() -> str:
 def clean(sections: str) -> str:
     sections = re.sub(r' data-watch=""', "", sections)
     sections = re.sub(r'class="([^"]*)"', lambda m: 'class="%s"' % " ".join(c for c in m.group(1).split() if c != "in"), sections)
+    # Countdowns and predicted times are filled in by the page; don't bake today's values.
+    sections = re.sub(r'(<strong data-live="">)[^<]*(</strong>)', r"\1–\2", sections)
     return sections
 
 
