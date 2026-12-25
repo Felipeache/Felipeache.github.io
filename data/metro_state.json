@@ -1888,10 +1888,10 @@
         "disrupted": false
       },
       "11": {
-        "disrupted": false
+        "disrupted": true
       },
       "12": {
-        "disrupted": false
+        "disrupted": true
       },
       "13": {
         "disrupted": false
@@ -2668,6 +2668,26 @@
       "severity": "perturbed",
       "title": "Métro 9 : Ajustement de l'intervalle entre les trains - Vitesse réduite",
       "body": "Les trains circulent à vitesse réduite entre Trocadéro et Pont de Sèvres en raison d'un ajustement de l'intervalle entre les trains  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "25fb0980-9cac-426d-867c-b4ee99de7b69": {
+      "line": "11",
+      "first_seen": "2026-12-25",
+      "severity": "blocked",
+      "title": "Métro 11 : Incident technique sur un train - Trafic interrompu",
+      "body": "Le trafic est interrompu entre Porte des Lilas et Châtelet et très perturbé sur le reste de la ligne en raison d'un incident technique sur un train à Châtelet.\nReprise estimée : 20:00.\nVeuillez emprunter des itinéraires alternatifs et vous rapprocher des agents RATP.",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "180944da-c9f5-4e05-85fb-ba37a831a70c": {
+      "line": "12",
+      "first_seen": "2026-12-25",
+      "severity": "perturbed",
+      "title": "Métro 12 : Bagage oublié sur un quai - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un bagage oublié sur un quai à Marcadet - Poissonniers .",
       "tags": [
         "Actualité"
       ]
