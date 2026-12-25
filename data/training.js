@@ -1,7 +1,7 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-12-24T23:53:24Z",
-  "period_start": "2025-12-24",
-  "period_end": "2026-12-24",
+  "generated_at": "2026-12-25T23:40:48Z",
+  "period_start": "2025-12-25",
+  "period_end": "2026-12-25",
   "totals": {
     "km": 1943.3,
     "hours": 196.3,
@@ -411,6 +411,10 @@ window.TRAINING_DATA = {
       "elevation": 47
     }
   ],
+  "year": {
+    "year": 2026,
+    "run_km": 1870.4
+  },
   "pbs": {
     "best": [
       {
@@ -441,9 +445,5 @@ window.TRAINING_DATA = {
   "predictions": {
     "half": 5739,
     "marathon": 12299
-  },
-  "year": {
-    "year": 2026,
-    "run_km": 1938.0
   }
 };
