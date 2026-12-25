@@ -437,5 +437,13 @@ window.TRAINING_DATA = {
     "runs_checked": 494,
     "runs_total": 494,
     "complete": true
+  },
+  "predictions": {
+    "half": 5739,
+    "marathon": 12299
+  },
+  "year": {
+    "year": 2026,
+    "run_km": 1938.0
   }
 };

@@ -18,6 +18,7 @@ Required environment variables (GitHub Actions secrets):
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import pathlib
 import urllib.error
@@ -139,6 +140,13 @@ def build(activities, now):
     }
 
 
+def build_year(activities, now):
+    """Kilometres run since 1 January, from the full activity list."""
+    metres = sum(a.get("distance") or 0 for a in activities
+                 if category(a.get("sport_type") or a.get("type", "")) == "run" and activity_date(a).year == now.year)
+    return {"year": now.year, "run_km": round(metres / 1000, 1)}
+
+
 # ---- Personal bests -------------------------------------------------------
 
 def hash_id(activity_id):
@@ -217,6 +225,42 @@ def build_pbs(state, runs):
     }
 
 
+# ---- Race predictions ------------------------------------------------------
+# Daniels VDOT from the best 10K and half marathon.
+
+MARATHON_MARGIN = 1.03  # endurance usually lags behind shorter-distance fitness
+
+
+def vdot(seconds, metres):
+    minutes = seconds / 60
+    speed = metres / minutes  # m/min
+    vo2 = -4.60 + 0.182258 * speed + 0.000104 * speed * speed
+    share = 0.8 + 0.1894393 * math.exp(-0.012778 * minutes) + 0.2989558 * math.exp(-0.1932605 * minutes)
+    return vo2 / share
+
+
+def predict_seconds(fitness, metres):
+    low, high = 600.0, 30000.0
+    for _ in range(60):
+        mid = (low + high) / 2
+        if vdot(mid, metres) > fitness:
+            low = mid
+        else:
+            high = mid
+    return (low + high) / 2
+
+
+def build_predictions(pbs):
+    """Predicted half and full marathon times in seconds, or None without a 10K or half best."""
+    scores = [vdot(pbs[name]["seconds"], metres)
+              for name, metres in (("10K", 10000), ("Half-Marathon", 21097.5)) if name in pbs]
+    if not scores:
+        return None
+    fitness = max(scores)
+    return {"half": round(predict_seconds(fitness, 21097.5)),
+            "marathon": round(predict_seconds(fitness, 42195) * MARATHON_MARGIN)}
+
+
 # ---- Strava access ---------------------------------------------------------
 
 def read_secret(name):
@@ -269,6 +313,7 @@ def main():
     # Full history: the 12-month view filters by date, and personal bests need every run.
     activities = fetch_activities(token, 0)
     data = build(activities, now)
+    data["year"] = build_year(activities, now)
 
     runs = [a for a in activities if a.get("sport_type") in RUN_TYPES]
     runs.sort(key=activity_date, reverse=True)  # newest first
@@ -276,6 +321,9 @@ def main():
     checked = check_best_efforts(token, runs, state)
     save_state(state)
     data["pbs"] = build_pbs(state, runs)
+    predictions = build_predictions(state["pbs"])
+    if predictions:
+        data["predictions"] = predictions
 
     OUT.write_text("window.TRAINING_DATA = " + json.dumps(data, indent=2) + ";\n", encoding="utf-8")
     print(f"wrote {OUT}: {data['totals']['sessions']} sessions in 12 months; "
