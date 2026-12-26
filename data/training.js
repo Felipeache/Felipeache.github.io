@@ -1,20 +1,20 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-12-25T23:40:48Z",
-  "period_start": "2025-12-25",
-  "period_end": "2026-12-25",
+  "generated_at": "2026-12-26T23:23:03Z",
+  "period_start": "2025-12-26",
+  "period_end": "2026-12-26",
   "totals": {
-    "km": 1943.3,
-    "hours": 196.3,
-    "elevation": 8772,
+    "km": 1936.2,
+    "hours": 195.5,
+    "elevation": 8764,
     "sessions": 186
   },
   "months": [
     {
       "month": "2025-12",
-      "km": 62.5,
-      "hours": 5.9,
-      "elevation": 195,
-      "sessions": 5
+      "km": 53.8,
+      "hours": 4.9,
+      "elevation": 176,
+      "sessions": 4
     },
     {
       "month": "2026-01",
@@ -95,16 +95,16 @@ window.TRAINING_DATA = {
     },
     {
       "month": "2026-12",
-      "km": 61.0,
-      "hours": 8.4,
-      "elevation": 299,
-      "sessions": 10
+      "km": 62.5,
+      "hours": 8.6,
+      "elevation": 310,
+      "sessions": 11
     }
   ],
   "weeks": [
     {
       "week": "2025-12-22",
-      "sessions": 4
+      "sessions": 3
     },
     {
       "week": "2025-12-29",
@@ -312,7 +312,7 @@ window.TRAINING_DATA = {
     },
     {
       "week": "2026-12-21",
-      "sessions": 2
+      "sessions": 3
     }
   ],
   "mix": {
@@ -340,6 +340,13 @@ window.TRAINING_DATA = {
     }
   },
   "recent": [
+    {
+      "date": "2026-12-26",
+      "category": "run",
+      "km": 1.52,
+      "seconds": 608,
+      "elevation": 11
+    },
     {
       "date": "2026-12-24",
       "category": "run",
@@ -402,18 +409,11 @@ window.TRAINING_DATA = {
       "km": 7.63,
       "seconds": 2739,
       "elevation": 42
-    },
-    {
-      "date": "2026-12-06",
-      "category": "run",
-      "km": 10.07,
-      "seconds": 2626,
-      "elevation": 47
     }
   ],
   "year": {
     "year": 2026,
-    "run_km": 1870.4
+    "run_km": 1871.9
   },
   "pbs": {
     "best": [
@@ -438,8 +438,8 @@ window.TRAINING_DATA = {
         "date": "2026-05-03"
       }
     ],
-    "runs_checked": 494,
-    "runs_total": 494,
+    "runs_checked": 495,
+    "runs_total": 495,
     "complete": true
   },
   "predictions": {
