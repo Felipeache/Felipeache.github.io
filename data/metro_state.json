@@ -1949,6 +1949,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-27": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": true
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": false
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -2738,6 +2788,16 @@
       "severity": "perturbed",
       "title": "Métro 12 : Bagage oublié sur un quai - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en répercussion d'un bagage oublié sur un quai à Marcadet - Poissonniers .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "e46c7d7b-e837-4bd3-861d-e4e5b87e569b": {
+      "line": "7bis",
+      "first_seen": "2026-12-27",
+      "severity": "perturbed",
+      "title": "Métro 7B : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation à Pré-Saint-Gervais .",
       "tags": [
         "Actualité"
       ]
