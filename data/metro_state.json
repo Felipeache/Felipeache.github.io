@@ -1999,6 +1999,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-28": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": true
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": true
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": false
+      },
+      "13": {
+        "disrupted": false
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -2795,6 +2845,26 @@
     "e46c7d7b-e837-4bd3-861d-e4e5b87e569b": {
       "line": "7bis",
       "first_seen": "2026-12-27",
+      "severity": "perturbed",
+      "title": "Métro 7B : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation à Pré-Saint-Gervais .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "5736ca61-aa9b-4f9a-9e57-8a5f6743a194": {
+      "line": "3bis",
+      "first_seen": "2026-12-28",
+      "severity": "perturbed",
+      "title": "Métro 3B : Panne de signalisation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'une panne de signalisation à Porte des Lilas .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "4e81e65e-a1d3-49e5-9e69-47b80a477a38": {
+      "line": "7bis",
+      "first_seen": "2026-12-28",
       "severity": "perturbed",
       "title": "Métro 7B : Incident d'exploitation - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation à Pré-Saint-Gervais .",
