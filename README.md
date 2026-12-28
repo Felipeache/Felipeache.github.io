@@ -70,14 +70,17 @@ What it does not record: names, email addresses, IP addresses, or anything that 
 
 The training charts use [Chart.js](https://www.chartjs.org) 4.5.1, stored in `vendor/chart.umd.min.js` (MIT licence, copy in `vendor/CHART_JS_LICENSE.md`).
 
-## Training dashboard (Strava)
+## Training page (Garmin and Strava)
 
-`training.html` shows the last 12 months of training from Strava: totals, monthly distance, sessions per week, activity mix, personal records, and the ten most recent activities.
+`training.html` (English only) shows all-time personal bests, the race plan for the Paris Marathon 2027 with a week-by-week view of past training, a training calendar, a summary, the latest run and training load. It uses React, Babel, Tailwind and Lucide from public CDNs.
 
 How it works:
-- `scripts/sync_strava.py` fetches the activities and writes only aggregates to `data/training.js`. Routes, maps, coordinates, and activity names are never saved.
-- `.github/workflows/strava-sync.yml` runs the script once a day at 21:00 Paris time (20:00 UTC; 22:00 in summer, when UTC shifts), and can be started by hand from the Actions tab (Run workflow). It commits `data/training.js` only when the data changed, and GitHub Pages then rebuilds the site.
-- The dashboard reads `data/training.js` with a normal script tag, so it also opens from a local file.
+- `scripts/athlete_garmin.py` fetches activities and recovery data from Garmin, and `scripts/athlete_dashboard_build.py` writes `data/athlete.js`, which is **public**. Activity names and routes are not included. `scripts/athlete_plan.py` holds the plan's weekly volumes and race dates.
+- Recovery data (sleep, HRV, resting heart rate, stress) goes only to `athlete-private.js`, which is gitignored. The Recovery card appears only where that file exists. The snapshot `athlete-activities.json` is gitignored too: never commit it.
+- `.github/workflows/athlete-sync.yml` runs daily at 20:30 UTC and commits `data/athlete.js`. It needs the `GARMIN_API_KEY` secret (a Garmin Connect personal API key).
+- On your own computer, `athlete.command` refreshes both files and opens the page. The key is read from `~/.config/garmin/connect-personal-api-key`.
+- `scripts/sync_strava.py` still writes `data/training.js`, for the personal bests here and the widgets on the home page. Routes, maps, coordinates and activity names are never saved.
+- `.github/workflows/strava-sync.yml` runs it once a day at 20:00 UTC.
 
 One-time setup:
 1. Create a Strava API application at https://www.strava.com/settings/api. Note the Client ID and Client Secret.

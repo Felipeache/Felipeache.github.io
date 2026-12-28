@@ -1,0 +1,41 @@
+name: Sync Garmin training
+
+on:
+  schedule:
+    - cron: "30 20 * * *"   # once a day, after the Strava sync
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Garmin activities and build the public data file
+        env:
+          GARMIN_API_KEY: ${{ secrets.GARMIN_API_KEY }}
+          TZ: Europe/Paris
+        run: |
+          python3 scripts/athlete_garmin.py
+          python3 scripts/athlete_dashboard_build.py
+
+      - name: Commit the data file if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/athlete.js
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update Garmin training data"
+            git pull --rebase
+            git push
+          fi
