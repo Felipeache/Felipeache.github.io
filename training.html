@@ -6,12 +6,12 @@
   <link rel="stylesheet" href="assets/christmas.css">
   <script src="assets/christmas.js"></script>
   <title>My training | Luis Felipe Henao</title>
-  <meta name="description" content="Training dashboard from Strava, covering the last 12 months.">
+  <meta name="description" content="My training: personal bests, road to the Paris Marathon 2027 and past weeks.">
   <link rel="canonical" href="https://henao.me/training.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Luis Felipe Henao">
   <meta property="og:title" content="My training | Luis Felipe Henao">
-  <meta property="og:description" content="Training dashboard from Strava, covering the last 12 months.">
+  <meta property="og:description" content="My training: personal bests, road to the Paris Marathon 2027 and past weeks.">
   <meta property="og:url" content="https://henao.me/training.html">
   <meta property="og:image" content="https://henao.me/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,1156 +22,621 @@
       document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
     })();
   </script>
-  <style>
-:root {
-  --bg: #e8eff9;
-  --surface: #f3f7fd;
-  --text: #1d2433;
-  --muted: #5b6474;
-  --accent: #1f5fbf;
-  --accent-soft: #dbe7f7;
-  --accent-2: #0d6b63;
-  --gold: #a87400;
-  --border: #c9d6e8;
-  --radius: 10px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1420;
-    --surface: #171e2d;
-    --text: #e6eaf2;
-    --muted: #9aa4b5;
-    --accent: #7fb0ff;
-    --accent-soft: #1e2b44;
-    --accent-2: #5eead4;
-    --gold: #e0b030;
-    --border: #2a3448;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1420;
-  --surface: #171e2d;
-  --text: #e6eaf2;
-  --muted: #9aa4b5;
-  --accent: #7fb0ff;
-  --accent-soft: #1e2b44;
-  --accent-2: #5eead4;
-    --gold: #e0b030;
-  --border: #2a3448;
-}
-
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.6;
-}
-a { color: var(--accent); }
-h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; }
-h2 { font-size: 1.5rem; margin-bottom: 1rem; }
-h3 { font-size: 1.1rem; }
-p { margin: 0 0 0.75rem; }
-ul { margin: 0; padding-left: 1.2rem; }
-li { margin-bottom: 0.4rem; }
-
-.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-section { padding: 40px 0; border-top: 1px solid var(--border); }
-section[id] { scroll-margin-top: 72px; }
-
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
-
-.site-header {
-  position: sticky; top: 0; z-index: 10;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-.site-header .wrap {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; min-height: 56px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px;
-}
-.brand { font-weight: 700; color: var(--text); text-decoration: none; }
-nav.main-nav { display: flex; gap: 14px; flex-wrap: wrap; }
-nav.main-nav a { display: inline-block; padding: 10px 0; color: var(--muted); text-decoration: none; font-size: 0.95rem; }
-nav.main-nav a:hover { color: var(--accent); }
-
-.lang { display: flex; gap: 6px; }
-.lang button {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; padding: 0;
-  border: 2px solid transparent; border-radius: 8px;
-  background: none; cursor: pointer;
-}
-.lang button svg { display: block; width: 36px; height: 24px; border-radius: 3px; }
-.lang button[aria-pressed="true"] { position: relative; border-color: transparent; background: none; }
-.lang button[aria-pressed="true"]::after {
-  content: ""; position: absolute; left: 50%; bottom: 3px;
-  width: 32px; height: 3px; margin-left: -16px;
-  border-radius: 2px; background: var(--accent-2);
-}
-.lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.hero { padding: 64px 0 48px; border-top: none; }
-.hero .location { color: var(--muted); font-size: 0.95rem; }
-.hero h1 { font-size: clamp(2rem, 6vw, 3rem); }
-.role { font-size: 1.25rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
-.summary { max-width: 640px; font-size: 1.05rem; color: var(--muted); }
-.links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
-.btn {
-  display: inline-block; padding: 10px 18px; border-radius: var(--radius);
-  background: var(--accent); color: var(--surface); text-decoration: none; font-weight: 600;
-}
-.links a.plain { padding: 10px 0; }
-
-.card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px;
-}
-.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.grid > .card { margin-bottom: 0; }
-.card a { display: inline-block; padding: 8px 0; font-weight: 600; }
-.meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 8px; }
-.job-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.job-head .dates { color: var(--muted); font-size: 0.92rem; }
-.point strong { color: var(--text); }
-
-.tag {
-  display: inline-block; font-size: 0.78rem; padding: 2px 8px; margin-bottom: 8px;
-  border-radius: 999px; background: var(--accent-soft); color: var(--accent-2);
-}
-.sub-title { margin-top: 20px; }
-footer { padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
-
-.back { display: block; margin: 24px 0 16px; font-size: 0.95rem; }
-.detail .tag { margin-bottom: 12px; }
-.detail { padding: 32px 0 40px; border-top: none; }
-.detail h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); }
-.detail .lead { font-size: 1.1rem; color: var(--muted); max-width: 680px; }
-.detail h2 { font-size: 1.25rem; margin-top: 32px; }
-.detail ol { padding-left: 1.4rem; }
-.detail .note { font-size: 0.9rem; color: var(--muted); border-left: 3px solid var(--border); padding-left: 12px; margin-top: 24px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips .tag { margin-bottom: 0; }
-.impact { border-left: 3px solid var(--accent); padding-left: 12px; }
-
-@media (max-width: 480px) {
-  .wrap { padding: 0 16px; }
-  .site-header .wrap { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; }
-  .brand { margin-right: auto; }
-  nav.main-nav { justify-content: center; gap: 10px; }
-  .lang { justify-content: flex-end; gap: 2px; }
-}
-lolcat: : No such file or directory
-lolcat: : No such file or directory
-
-/* ---- Data presentation and motion (shared) ---- */
-html { scroll-behavior: auto; }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
-main { transition: opacity 0.18s ease; }
-main.is-swapping { opacity: 0; }
-
-.site-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12); }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0 8px; }
-.stat {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 14px 16px;
-}
-.stat-value {
-  margin: 0; font-size: clamp(1.9rem, 5vw, 2.4rem); font-weight: 700; line-height: 1.1;
-  color: var(--accent); font-variant-numeric: tabular-nums;
-}
-.stat-value .unit { font-size: 0.6em; margin-left: 2px; }
-.stat-label { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
-
-.card.lift { transition: transform 0.2s ease, border-color 0.2s ease; }
-.card.lift:hover { transform: translateY(-2px); border-color: var(--accent); }
-
-.timeline { position: relative; padding-left: 22px; border-left: 2px solid var(--border); margin: 8px 0 0 6px; }
-.tl-item { position: relative; padding-bottom: 18px; }
-.tl-item::before {
-  content: ""; position: absolute; left: -29px; top: 6px;
-  width: 12px; height: 12px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 3px var(--bg);
-}
-.tl-date { margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-
-.skill-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.skill { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; }
-.pill {
-  display: inline-block; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
-  border: 1px solid var(--border); background: var(--accent-soft); color: var(--accent-2); white-space: nowrap;
-}
-
-.stepper { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 16px; }
-.step { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; margin: 0; }
-.step-num {
-  width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--surface);
-  display: flex; align-items: center; justify-content: center; font-weight: 700;
-}
-.step-text { margin: 6px 0 0; }
-
-@media (min-width: 720px) {
-  .stepper { grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .stepper:has(.step:nth-child(6)) { grid-template-columns: repeat(3, 1fr); }
-  .step { grid-template-columns: 1fr; }
-}
-
-.js-reveal [data-reveal]:not(.in),
-.js-reveal .stat:not(.in) { opacity: 0; transform: translateY(12px); }
-[data-reveal], .stat { transition: opacity 0.5s ease, transform 0.5s ease; }
-[data-reveal].in, .stat.in { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-  .js-reveal [data-reveal]:not(.in),
-  .js-reveal .stat:not(.in) { opacity: 1; transform: none; }
-  .card.lift:hover { transform: none; }
-}
-
-/* ---- Theme toggle and accent colours ---- */
-.theme-toggle {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; padding: 0; margin-left: 6px;
-  border: 2px solid var(--border); border-radius: 8px;
-  background: none; color: var(--accent); cursor: pointer;
-}
-.theme-toggle svg { width: 20px; height: 20px; }
-.theme-toggle:hover { border-color: var(--accent); }
-.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.hero h1 {
-  color: var(--accent);
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.role { color: var(--accent-2); }
-h2 { color: var(--accent); }
-.tag, .pill { color: var(--accent-2); }
-
-/* ---- Training dashboard ---- */
-.mix { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
-.legend { list-style: none; padding: 0; margin: 0; }
-.legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: 0 0 auto; }
-.recent-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.recent-table th, .recent-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
-.recent-table th { color: var(--muted); font-weight: 600; }
-
-#monthly, #weekly, #donut { position: relative; }
-#donut { width: 170px; flex: 0 0 170px; }
-.trophies { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-.trophies { margin-bottom: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.trophy-card { min-width: 0; padding: 14px 16px; }
-.trophy-card .stat-value { font-size: clamp(1.5rem, 4vw, 1.9rem); }
-@media (max-width: 480px) { .trophy-head h3 { font-size: 0.85rem; } }
-@media (min-width: 900px) { .trophies { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.trophy-head h3 { font-size: 0.98rem; }
-.trophy-card { margin-bottom: 0; }
-.trophy-card { text-align: center; }
-.trophy-head { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; margin-bottom: 8px; }
-.trophy-head h3 { margin: 0; }
-.trophy { width: 40px; height: 40px; flex: 0 0 40px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.trophy.earned { stroke: var(--gold); fill: color-mix(in srgb, var(--gold) 18%, transparent); }
-
-/* ---- Layout: summary line, two-column dashboard, shared heading style ---- */
-.detail h2 { font-size: 1.35rem; color: var(--text); margin-top: 8px; }
-.detail h2::after { content: ""; display: block; width: 32px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--accent-2); }
-.summary-strip { display: flex; flex-wrap: wrap; gap: 12px 0; margin: 0 0 24px; padding: 14px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-.summary-strip > div { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 0 16px; text-align: center; border-left: 1px solid var(--border); }
-.summary-strip > div:first-child { border-left: 0; }
-.summary-strip dt { font-size: 0.8rem; color: var(--muted); }
-.summary-strip dd { margin: 2px 0 0; font-size: 1.35rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.summary-strip .unit { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
-@media (max-width: 480px) {
-  .summary-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 0; }
-  .summary-strip > div { padding: 0 8px; }
-  .summary-strip > div:nth-child(odd) { border-left: 0; }
-}
-.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; margin-top: 24px; }
-.dash-grid > div { min-width: 0; }
-@media (max-width: 860px) { .dash-grid { grid-template-columns: 1fr; } }
-.recent-table { font-size: 0.88rem; }
-.recent-table th:nth-child(n+3), .recent-table td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.recent-table tr.no-dist td { color: var(--muted); }
-.recent-table .swatch { margin-right: 6px; }
-#recent { overflow-x: auto; }
-.legend-item { font-variant-numeric: tabular-nums; }
-@media (max-width: 480px) { .recent-table .hide-sm { display: none; } }
-.pb-block { margin-top: 24px; }
-.dash-mixed > .col-mix { grid-column: 1; grid-row: 1; }
-.dash-mixed > .col-recent { grid-column: 2; grid-row: 1 / span 2; }
-.dash-mixed > .how { grid-column: 1; grid-row: 2; align-self: start; }
-@media (max-width: 860px) { .dash-mixed > .col-mix, .dash-mixed > .col-recent, .dash-mixed > .how { grid-column: auto; grid-row: auto; } }
-.how { margin: 8px 0 0; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.92rem; }
-.how summary { cursor: pointer; }
-.how summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.detail #credit { border-left: 0; padding-left: 0; margin-top: 28px; font-size: 0.85rem; }
-.how-title { font-weight: 600; color: var(--text); }
-.how[open] .how-title { margin-bottom: 8px; }
-.how-steps { margin: 0; padding-left: 1.2rem; }
-.how-steps li { margin: 0 0 6px; }
-#credit a { color: inherit; }
-</style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a1116ae4-e920-4ce0-a14b-6a8459cb377e"></script>
   <script src="assets/analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { bg: 'rgb(var(--c-bg) / <alpha-value>)', card: 'rgb(var(--c-card) / <alpha-value>)', line: 'rgb(var(--c-line) / <alpha-value>)', strava: '#FC4C02', terra: '#D97757', violet: '#8B5CF6' },
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+    } }
+  };
+</script>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="data/athlete.js"></script>
+<script src="athlete-private.js" onerror="this.remove()"></script>
+<script src="data/training.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root { --c-bg: 15 17 21; --c-card: 24 27 32; --c-line: 37 42 50; --text: #e6e8eb; --muted: #9aa4b5; --accent: #7fb0ff; --accent-2: #5eead4; --border: #2a3448; --surface: #181b20; --pb-bg: #171e2d; --gold: #e0b030; }
+  :root[data-theme="light"] { --c-bg: 232 239 249; --c-card: 243 247 253; --c-line: 201 214 232; --text: #1d2433; --muted: #5b6474; --accent: #1f5fbf; --accent-2: #0d6b63; --border: #c9d6e8; --surface: #f3f7fd; --pb-bg: #ffffff; --gold: #a87400; }
+  .site-header { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .site-header .wrap { max-width: 1400px; margin: 0 auto; padding: 8px 16px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { font-weight: 700; margin-right: auto; }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; margin-left: 6px; border: 2px solid var(--border); border-radius: 8px; background: none; color: var(--accent); cursor: pointer; }
+  .theme-toggle svg { width: 20px; height: 20px; }
+  .theme-toggle:hover { border-color: var(--accent); }
+  [data-theme="light"] :is(.text-zinc-100, .text-zinc-200) { color: #1d2433; }
+  [data-theme="light"] .text-zinc-300 { color: #2f3a4d; }
+  [data-theme="light"] :is(.text-zinc-400, .text-zinc-500) { color: #5b6474; }
+  [data-theme="light"] .text-zinc-600 { color: #7b8494; }
+  [data-theme="light"] .text-amber-300 { color: #92580a; }
+  [data-theme="light"] .text-emerald-400 { color: #0b7a55; }
+  [data-theme="light"] .text-rose-400 { color: #be123c; }
+  html, body { background: rgb(var(--c-bg)); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+  .num { font-variant-numeric: tabular-nums; }
+  .expand { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s ease, opacity .3s ease; }
+  .expand.open { grid-template-rows: 1fr; opacity: 1; }
+  .expand > div { overflow: hidden; }
+  .bar { transition: height .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1); }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .pop { animation: pop .3s ease both; }
+  ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: rgb(var(--c-line)); border-radius: 8px; }
+  .trophies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (min-width: 900px) { .trophies { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .trophy-card { min-width: 0; padding: 14px 16px; text-align: center; background: var(--pb-bg); border: 1px solid var(--border); border-radius: 10px; }
+  .trophy-head { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; margin-bottom: 8px; }
+  .trophy-head h3 { font-size: .98rem; font-weight: 700; line-height: 1.25; }
+  .trophy { width: 40px; height: 40px; flex: 0 0 40px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .trophy.earned { stroke: var(--gold); fill: rgba(224, 176, 48, .18); }
+  .trophy-time { font-size: clamp(1.5rem, 4vw, 1.9rem); font-weight: 700; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .trophy-date { margin-top: 8px; font-size: .92rem; color: var(--muted); }
+  @media (max-width: 480px) { .trophy-head h3 { font-size: .85rem; } }
+  /* Personal bests: a gold glint crosses each card every 6 s, one card after another */
+  .trophy-card { position: relative; overflow: hidden; }
+  .trophy-card::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(224, 176, 48, .22), transparent); transform: skewX(-20deg); animation: shine 6s ease-in-out infinite; }
+  .trophy-card:nth-child(2)::after { animation-delay: .4s; }
+  .trophy-card:nth-child(3)::after { animation-delay: .8s; }
+  .trophy-card:nth-child(4)::after { animation-delay: 1.2s; }
+  @keyframes shine { 0% { left: -60%; } 20%, 100% { left: 130%; } }
+  @media (prefers-reduced-motion: reduce) { .trophy-card::after { display: none; } }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html#top">LFH</a>
-      <div class="lang" id="lang" role="group" aria-label="Language"></div>
-      <button type="button" class="theme-toggle" id="theme-toggle"></button>
-    </div>
-  </header>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html#top">LFH</a>
+    <a class="text-sm underline" href="index.html#top">← Back to home</a>
+    <button type="button" class="theme-toggle" id="theme-toggle"></button>
+  </div>
+</header>
+<div id="root"></div>
 
-  <main>
-    <section class="detail">
-      <div class="wrap">
-        <a class="back" id="back" href="index.html#top"></a>
-        <span class="tag" id="note"></span>
-        <h1 id="title"></h1>
-        <p class="lead" id="lead"></p>
-        <p class="note" id="empty" hidden></p>
-        <div id="dashboard">
-          <dl class="summary-strip" id="summary-line"></dl>
-          <div class="dash-grid">
-            <div>
-              <h2 id="h-monthly"></h2>
-              <div id="monthly"></div>
-            </div>
-            <div>
-              <h2 id="h-weekly"></h2>
-              <div id="weekly"></div>
-            </div>
-          </div>
-          <div class="pb-block">
-            <h2 id="h-pbs"></h2>
-            <div id="pbs"></div>
-          </div>
-          <div class="dash-grid dash-mixed">
-            <div class="col-mix">
-              <h2 id="h-mix"></h2>
-              <div class="mix"><div id="donut"></div><ul id="legend" class="legend"></ul></div>
-            </div>
-            <div class="col-recent">
-              <h2 id="h-recent"></h2>
-              <div id="recent"></div>
-            </div>
-            <details class="how" id="how"></details>
-          </div>
-        </div>
-        <p class="note" id="credit"></p>
-      </div>
-    </section>
-  </main>
+<script type="text/babel">
+const { useState, useMemo, useEffect } = React;
 
-  <footer>
-    <div class="wrap" id="footer"></div>
-  </footer>
+/* ---------- Today (the viewer's clock, not the build date) ---------- */
+const isoDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dayNum = t => Date.parse(t + 'T00:00:00Z') / 86400000;
+const useToday = () => {
+  const [today, setToday] = useState(() => isoDate(new Date()));
+  useEffect(() => {
+    const id = setInterval(() => setToday(isoDate(new Date())), 60000);
+    return () => clearInterval(id);
+  }, []);
+  return today;
+};
+const weekIndex = (weeks, today) => {
+  const i = weeks.findIndex(w => today >= w.start && today <= w.end);
+  return i >= 0 ? i : today < weeks[0].start ? 0 : weeks.length - 1;
+};
+/* A day is only "missed" if the data covers the whole of it */
+const liveStatus = (se, today, asOf) =>
+  se.status === 'rest' || se.status === 'done' ? se.status
+  : se.date === today ? 'today' : se.date > today ? 'upcoming' : se.date < asOf ? 'missed' : 'no data';
 
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/motion.js"></script>
-  <script src="vendor/chart.umd.min.js"></script>
-  <script src="data/training.js"></script>
-  <script>
-// Shared language switcher used by every page.
-// Pages call SiteLang.pick() for the starting language, SiteLang.renderButtons()
-// to draw the flags, and SiteLang.store() to remember the choice.
-const SiteLang = (() => {
-  const LANGS = ['es', 'en', 'fr'];
-  const NAMES = { es: 'Español', en: 'English', fr: 'Français' };
-  const STORAGE_KEY = 'site-lang';
+/* ---------- Icon wrapper (Lucide UMD) ---------- */
+const Icon = ({ name, size = 16, className = '', strokeWidth = 2 }) => {
+  const def = window.lucide && window.lucide.icons && window.lucide.icons[name];
+  if (!def) return <span style={{ width: size, height: size }} className="inline-block" />;
+  const nodes = (Array.isArray(def) && typeof def[0] === 'string') ? def[2] : def;
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+      {(nodes || []).map(([tag, attrs], i) => React.createElement(tag, { key: i, ...attrs }))}
+    </svg>
+  );
+};
 
-  const FLAGS = {
-    es: '<svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>',
-    en: '<svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"/></svg>',
-    fr: '<svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg>'
+/* ---------- Data (data/athlete.js) ---------- */
+const A = window.ATHLETE;
+const DATA = A.ranges;
+
+const fmtPace = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const fmtTime = m => m >= 60 ? `${Math.floor(m / 60)}h ${String(Math.round(m % 60)).padStart(2, '0')}m` : `${Math.round(m)}m`;
+const fmtNum = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/* ---------- Primitives ---------- */
+const Card = ({ id, icon, title, subtitle, children }) => {
+  const key = 'athlete-closed-' + id;
+  const [open, setOpen] = useState(() => { try { return localStorage.getItem(key) !== '1'; } catch (e) { return true; } });
+  const toggle = () => {
+    setOpen(!open);
+    try { localStorage.setItem(key, open ? '1' : '0'); } catch (e) { /* storage unavailable */ }
   };
+  return (
+    <section className="bg-card border border-line rounded-2xl p-5 text-center">
+      <div className="relative px-10">
+        <h2 className="text-lg font-bold">
+          <button type="button" onClick={toggle} aria-expanded={open} aria-controls={'card-' + id} className="w-full flex items-center justify-center gap-2 cursor-pointer hover:text-strava">
+            {icon && <Icon name={icon} size={18} className="text-strava shrink-0" />}{title}
+          </button>
+        </h2>
+        {subtitle && <p className="text-xs text-zinc-500">{subtitle}</p>}
+        <button type="button" onClick={toggle} aria-expanded={open} aria-controls={'card-' + id} aria-label={`${open ? 'Collapse' : 'Expand'} ${title}`}
+          title={open ? 'Collapse' : 'Expand'} className="absolute right-0 top-0 w-9 h-9 grid place-items-center rounded-lg border border-line text-zinc-400 hover:border-strava hover:text-zinc-100">
+          <Icon name={open ? 'ChevronUp' : 'ChevronDown'} />
+        </button>
+      </div>
+      <div id={'card-' + id} hidden={!open} className="mt-4">{children}</div>
+    </section>
+  );
+};
 
-  function readStored() {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
-  }
+const Sparkline = ({ series, avg, color = '#FC4C02' }) => {
+  const w = 110, h = 34, pad = 3;
+  const all = [...series, avg];
+  const lo = Math.min(...all), hi = Math.max(...all);
+  const span = hi - lo || 1;
+  const x = i => pad + (i * (w - pad * 2)) / (series.length - 1);
+  const y = v => h - pad - ((v - lo) / span) * (h - pad * 2);
+  const pts = series.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      <line x1={pad} x2={w - pad} y1={y(avg)} y2={y(avg)} stroke="#6B7280" strokeDasharray="3 3" strokeWidth="1" />
+      <polyline points={pts} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={x(series.length - 1)} cy={y(series[series.length - 1])} r="3" fill={color} />
+    </svg>
+  );
+};
 
-  function pick() {
-    const stored = readStored();
-    if (LANGS.includes(stored)) return stored;
-    const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
-    return LANGS.includes(browser) ? browser : 'en';
-  }
+const TYPE_LABEL = { load: 'Load week', down: 'Down week', race: 'Race week' };
+const TYPE_CLS = { load: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', down: 'bg-sky-500/15 text-sky-400 border-sky-500/30', race: 'bg-violet/15 text-violet border-violet/30' };
+const GROUP_COL = { Base: '#2DD4BF', Build: '#D97757', Peak: '#FC4C02', 'Race week': '#8B5CF6', Recovery: '#60A5FA', Taper: '#F59E0B' };
 
-  function store(lang) {
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage unavailable */ }
-  }
+/* ---------- Phase calendar (month grid) ---------- */
+const PhaseCalendar = () => {
+  const rp = A.racePlan;
+  const [hovWk, setHovWk] = useState(null);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const parse = t => new Date(t + 'T00:00:00');
+  const byStart = Object.fromEntries(rp.calendar.map(w => [w.start, w]));
+  const maxKm = Math.max(...rp.calendar.map(w => w.km || 0));
+  const raceByDate = Object.fromEntries(rp.raceDays.map(r => [r.date, r]));
+  const todayIso = useToday();
+  const first = parse(rp.calendar[0].start), last = parse(rp.calendar[rp.calendar.length - 1].end);
+  const months = [];
+  for (let m = new Date(first.getFullYear(), first.getMonth(), 1); m <= last; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) months.push(m);
+  const mondayOf = d => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+  const fmtD = t => parse(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const hw = hovWk != null ? rp.calendar[hovWk] : null;
+  return (
+    <Card id="calendar" icon="CalendarDays" title="Training Calendar" subtitle={`Every week from ${fmtD(rp.calendar[0].start)} to the marathon, by phase and load type`}>
+      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 mb-3 text-[11px] text-zinc-400">
+        {rp.phases.map((p, i) => <span key={i} title={p.purpose} className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm" style={{ background: GROUP_COL[p.group] }} />{p.group} <span className="text-zinc-600">{fmtD(p.start)}–{fmtD(p.end)}</span></span>)}
+      </div>
+      <div className="flex flex-wrap justify-center gap-2 mb-3">
+        {Object.keys(TYPE_LABEL).map(t => <span key={t} className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border ${TYPE_CLS[t]}`}>{TYPE_LABEL[t]}</span>)}
+        <span className="text-[11px] text-zinc-500 self-center">Load = building, Down = cut-back / recovery / taper</span>
+      </div>
+      <div className="h-5 mb-2 text-xs num text-zinc-400">
+        {hw ? <span key={hovWk} className="pop"><b className="text-zinc-100">{fmtD(hw.start)} to {fmtD(hw.end)}</b> · {hw.phase} · {TYPE_LABEL[hw.type]} · {hw.km == null ? 'km not set yet' : hw.km + ' km'}</span> : <span>Hover a week for details</span>}
+      </div>
+      <div className="overflow-x-auto">
+        <div className="min-w-[560px] grid sm:grid-cols-2 gap-x-5 gap-y-5">
+          {months.map(m => {
+            const gridStart = mondayOf(m);
+            const monthEnd = new Date(m.getFullYear(), m.getMonth() + 1, 0);
+            const rows = [];
+            for (let ws = new Date(gridStart); ws <= monthEnd && ws <= last; ws.setDate(ws.getDate() + 7)) rows.push(new Date(ws));
+            return (
+              <div key={m.toISOString()}>
+                <div className="text-sm font-semibold mb-1.5">{m.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</div>
+                <div className="grid grid-cols-[repeat(7,minmax(0,1fr))_64px] gap-1 text-[10px] text-zinc-500 mb-1 text-center">
+                  {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <div key={i}>{d}</div>)}<div>Week</div>
+                </div>
+                <div className="space-y-1">
+                  {rows.map(ws => {
+                    const wsIso = iso(ws), w = byStart[wsIso], wi = w ? rp.calendar.indexOf(w) : null;
+                    const col = w ? GROUP_COL[w.group] : null;
+                    return (
+                      <div key={wsIso} onMouseEnter={() => w && setHovWk(wi)} onMouseLeave={() => setHovWk(null)}
+                        className="grid grid-cols-[repeat(7,minmax(0,1fr))_64px] gap-1 rounded-lg p-0.5 transition-all"
+                        style={{ background: col ? col + (hovWk === wi ? '33' : '18') : 'transparent', boxShadow: hovWk === wi && col ? `inset 0 0 0 1px ${col}` : 'none', opacity: w ? 1 : 0.45 }}>
+                        {[0, 1, 2, 3, 4, 5, 6].map(k => {
+                          const d = new Date(ws); d.setDate(d.getDate() + k);
+                          const di = iso(d), inMonth = d.getMonth() === m.getMonth(), race = raceByDate[di];
+                          const rest = k === 2 || k === 4;
+                          return (
+                            <div key={k} title={race ? race.name : rest ? 'Rest day' : 'Run day'}
+                              className={`relative h-9 rounded-md grid place-items-center num text-xs ${inMonth ? 'text-zinc-200' : 'text-zinc-600'} ${di === todayIso ? 'ring-2 ring-strava' : ''} ${race ? 'bg-violet/40 text-white font-bold' : ''}`}>
+                              {race ? <Icon name="Flag" size={11} className="absolute top-0.5 right-0.5" /> : null}
+                              <span>{d.getDate()}</span>
+                              {w ? <span className="absolute bottom-0.5 w-1 h-1 rounded-full" style={{ background: rest ? '#52525B' : col }} /> : null}
+                            </div>
+                          );
+                        })}
+                        <div className="flex flex-col items-center justify-center gap-0.5">
+                          {w ? <>
+                            <span className={`text-[9px] font-bold uppercase px-1.5 rounded-full border ${TYPE_CLS[w.type]}`}>{w.type}</span>
+                            <span className="num text-[11px] text-zinc-300">{w.km == null ? 'TBD' : Math.round(w.km) + ' km'}</span>
+                            {w.km != null && <span className="h-1 rounded-full" style={{ width: `${(w.km / maxKm) * 100}%`, background: col }} />}
+                          </> : <span className="text-[10px] text-zinc-600">·</span>}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <p className="text-xs text-zinc-500 mt-3">Dots: coloured = run day, grey = rest day (Wed, Fri). Flags mark the two races. Volumes are from my plan; TBD weeks are not set yet.</p>
+    </Card>
+  );
+};
 
-  function renderButtons(container, current, onPick) {
-    container.textContent = '';
-    LANGS.forEach(code => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', NAMES[code]);
-      btn.setAttribute('aria-pressed', String(code === current));
-      btn.title = NAMES[code];
-      btn.innerHTML = FLAGS[code];
-      btn.addEventListener('click', () => onPick(code));
-      container.appendChild(btn);
-    });
-  }
+/* ---------- Race plan ---------- */
+const RacePlan = ({ sport }) => {
+  const rp = A.racePlan;
+  const [hov, setHov] = useState(null);
+  const todayIso = useToday();
+  const thisWeek = mondayIso(todayIso);
+  const firstWeek = A.history.length ? mondayIso(A.history[0].date) : thisWeek;
+  const planned = rp.weeks[rp.weeks.length - 1].start;
+  const lastWeek = planned > thisWeek ? planned : thisWeek;
+  const [picked, setPicked] = useState(null);                 // Monday of the week on show; null = this week
+  const start = picked || thisWeek;
+  const wk = start >= thisWeek ? rp.weeks.find(w => w.start === start) : undefined;   // planned sessions
+  const cal = rp.calendar.find(w => w.start === start);
+  const runKm = A.history.filter(a => a.group === 'Run' && a.date >= start && a.date <= addDays(start, 6)).reduce((t, a) => t + a.km, 0);
+  const arrow = 'w-9 h-9 grid place-items-center rounded-lg border border-line text-zinc-300 hover:border-strava disabled:opacity-30 disabled:cursor-not-allowed';
+  const rampNow = weekIndex(rp.calendar, todayIso);
+  const ran = rp.ramp.map(w => w.start > thisWeek ? null
+    : Math.round(A.history.filter(a => a.group === 'Run' && a.date >= w.start && a.date <= addDays(w.start, 6)).reduce((t, a) => t + a.km, 0)));
+  const maxKm = Math.max(rp.peakKm * 1.1, ...rp.ramp.map(w => w.km || 0));
+  const fmtD = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const mmss = sec => { const a = Math.abs(sec); return `${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; };
+  const stCls = { done: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', today: 'bg-strava/15 text-strava border-strava/40',
+                  upcoming: 'bg-bg text-zinc-400 border-line', 'no data': 'bg-bg text-zinc-500 border-line border-dashed', rest: '', missed: 'bg-rose-500/10 text-rose-400 border-rose-500/30' };
+  const h = hov != null ? rp.ramp[hov] : null;
+  return (
+    <Card id="race" icon="Flag" title="Road to Paris Marathon 2027 · Race Plan" subtitle={`Follow my training to my second marathon · week ${rampNow + 1} of ${rp.weeksTotal}`}>
+      <div className="flex justify-center mb-4">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-violet/15 text-violet border border-violet/30">
+          <Icon name="Layers" size={12} /> {rp.calendar[rampNow].phase}
+        </span>
+      </div>
 
-  return { LANGS, NAMES, pick, store, renderButtons };
-})();
+      <div className="grid sm:grid-cols-2 gap-3 mb-5">
+        {rp.races.map(r => (
+          <div key={r.key} className={`rounded-xl border p-4 ${r.key === 'marathon' ? 'border-strava/40 bg-strava/5' : 'border-line bg-bg/60'}`}>
+            <div className="flex flex-wrap items-baseline justify-center gap-2">
+              <span className="text-xs text-zinc-400 font-medium">{r.name} · {fmtD(r.date)}</span>
+              {r.key === 'marathon' && <span className="text-[10px] font-bold uppercase tracking-wide text-strava">A-race</span>}
+            </div>
+            <div className="flex flex-col items-center mt-1"><span className="num text-3xl font-bold">{Math.max(0, dayNum(r.date) - dayNum(todayIso))}</span><span className="text-xs text-zinc-500">days to go</span></div>
+            <div className="num text-xs text-zinc-400 mt-2">Fitness estimate <b className="text-zinc-100">{r.estimate}</b> @ {r.goalPace}/km</div>
+            <div className="num text-xs text-zinc-500">PB {r.pb} · {r.faster === 0 ? 'matches your PB' : r.faster > 0 ? `${mmss(r.faster)} faster than PB` : `${mmss(r.faster)} slower than PB`}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex items-center justify-center gap-2 mb-2">
+        <button type="button" className={arrow} aria-label="Previous week" disabled={start <= firstWeek} onClick={() => setPicked(addDays(start, -7))}><Icon name="ChevronLeft" /></button>
+        <span aria-live="polite" className="num text-xs text-zinc-300 min-w-[11rem]">{fmtD(start)} to {fmtD(addDays(start, 6))} {addDays(start, 6).slice(0, 4)}{start === thisWeek ? ' (this week)' : ''}</span>
+        <button type="button" className={arrow} aria-label="Next week" disabled={start >= lastWeek} onClick={() => setPicked(addDays(start, 7))}><Icon name="ChevronRight" /></button>
+      </div>
+      {wk ? <>
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
+          <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full border ${TYPE_CLS[wk.type]}`}>{TYPE_LABEL[wk.type]}</span>
+          <span className="num text-xs text-zinc-400">{wk.phase} · {Math.round(wk.doneKm)} / {Math.round(wk.km)} km</span>
+        </div>
+      <div className="h-1.5 rounded-full bg-bg overflow-hidden mb-3"><div className="bar h-full bg-strava rounded-full" style={{ width: `${Math.min(100, (wk.doneKm / wk.km) * 100)}%`, transition: 'width .6s' }} /></div>
+      {wk.leftKm != null && wk.behindKm > 0 && (
+        <div className="mb-3 flex items-start justify-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
+          <Icon name="TriangleAlert" size={14} className="mt-0.5 shrink-0" />
+          <span><b>Behind target by about {Math.round(wk.behindKm)} km.</b> {Math.round(wk.leftKm)} km still to run this week, so the remaining runs are bigger than a normal split. The long run is capped at 32 km.</span>
+        </div>
+      )}
+      <ul key={start} className="space-y-2 pop">
+        {wk.sessions.map(s0 => ({ ...s0, status: liveStatus(s0, todayIso, A.generated) })).map(se => se.status === 'rest' ? (
+          <li key={se.date} className={`relative flex items-center gap-3 text-left rounded-xl border border-dashed bg-transparent px-3 py-2.5 text-zinc-500 ${se.date === todayIso ? 'border-strava ring-1 ring-strava/60 bg-strava/5' : 'border-line'}`}>
+            {se.date === todayIso && <span className="absolute -top-2 left-3 text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-strava text-white">Today</span>}
+            <div className={`w-11 shrink-0 text-center ${se.date === todayIso ? 'text-strava' : ''}`}><div className="text-[10px] uppercase">{se.day}</div><div className="num font-bold">{new Date(se.date + 'T00:00:00').getDate()}</div></div>
+            <Icon name="Moon" size={16} className="shrink-0" />
+            <div className="flex-1 min-w-0"><span className="text-sm font-semibold text-zinc-400">{se.title}</span><p className="text-xs">{se.detail}</p></div>
+            <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full border border-line">rest</span>
+          </li>
+        ) : (
+          <li key={se.date} className={`relative flex items-start gap-3 text-left rounded-xl border p-3 ${se.date === todayIso ? 'border-strava ring-1 ring-strava/60 bg-strava/5' : 'border-line bg-bg/40'}`}>
+            {se.date === todayIso && <span className="absolute -top-2 left-3 text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-strava text-white">Today</span>}
+            <div className={`w-11 shrink-0 text-center ${se.date === todayIso ? 'text-strava' : ''}`}><div className="text-[10px] uppercase opacity-70">{se.day}</div><div className="num font-bold">{new Date(se.date + 'T00:00:00').getDate()}</div></div>
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-2"><span className="text-sm font-semibold">{se.title}</span><span className="num text-xs text-zinc-400">{se.km} km</span></div>
+              <p className="text-xs text-zinc-400 leading-relaxed">{se.detail}</p>
+            </div>
+            <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full border ${stCls[se.status]}`}>{se.status === 'done' ? `done ${se.doneKm} km` : se.status}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="text-xs text-zinc-500 mt-2"><Icon name="Info" size={11} className="inline -mt-0.5" /> {rp.notes[0]} Wed and Fri are rest days (strength optional).</p>
+      </> : <>
+        {cal && <p className="num text-xs text-zinc-400 mb-2">{cal.phase} · ran {Math.round(runKm)}{cal.km != null && ` of ${Math.round(cal.km)} planned`} km</p>}
+        <WeekActivities start={start} sport={sport} />
+      </>}
+
+      <h3 className="text-sm font-semibold mt-6 mb-2">Weekly running volume</h3>
+      <div className="h-5 mb-1 text-xs num text-zinc-400">
+        {h ? <span key={hov} className="pop"><b className="text-zinc-100">Week of {fmtD(h.start)}</b> · {h.km == null ? 'km not set yet' : h.km + ' km'} · {h.phase} · {TYPE_LABEL[h.type]}{ran[hov] != null && ` · ran ${ran[hov]} km`}</span> : <span>Bars: planned · numbers: km I ran · dashed bars = km not set in my plan yet · recent running {rp.recent4wKm} km/week</span>}
+      </div>
+      <div className="relative">
+        <div className="flex items-end gap-1 h-36" onMouseLeave={() => setHov(null)}>
+          {rp.ramp.map((w, i) => (
+            <button key={w.start} onMouseEnter={() => setHov(i)} onFocus={() => setHov(i)} aria-label={`Week of ${w.start}: ${w.km == null ? 'km not set yet' : w.km + ' km planned'}${ran[i] == null ? '' : `, ${ran[i]} km run`}`} className="flex-1 min-w-0 h-full flex flex-col">
+              <span className="num h-4 text-[10px] text-zinc-300">{ran[i]}</span>
+              <span className="flex-1 w-full flex items-end">
+              <div className={`bar w-full rounded-t ${w.km == null ? 'border border-dashed border-zinc-600' : ''}`} style={{ height: w.km == null ? '12%' : `${(w.km / maxKm) * 100}%`, background: w.km == null ? 'transparent' : undefined, opacity: hov == null || hov === i ? 1 : 0.5,
+                background: i === rampNow ? '#FC4C02' : w.type === 'race' ? '#8B5CF6' : w.type === 'down' ? '#60A5FA' : '#D97757' }} />
+              </span>
+            </button>
+          ))}
+        </div>
+        
+      </div>
+      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 mt-2 text-[11px] text-zinc-400">
+        {[['#FC4C02', 'This week'], ['#D97757', 'Load week'], ['#60A5FA', 'Down week (cut-back, recovery, taper)'], ['#8B5CF6', 'Race week']].map(([c, l]) =>
+          <span key={l} className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm" style={{ background: c }} />{l}</span>)}
+      </div>
+    </Card>
+  );
+};
+
+/* ---------- Past weeks ---------- */
+const addDays = (iso, n) => new Date((dayNum(iso) + n) * 86400000).toISOString().slice(0, 10);
+const mondayIso = iso => addDays(iso, -((new Date(iso + 'T00:00:00Z').getUTCDay() + 6) % 7));
+const sportName = s => s.replace(/([a-z])([A-Z])/g, '$1 $2');
+
+const WeekActivities = ({ start, sport }) => {
+  const end = addDays(start, 6);
+  const list = A.history.filter(a => a.date >= start && a.date <= end && (sport === 'All' || a.group === sport));
+  const sum = k => list.reduce((t, a) => t + a[k], 0);
+  const fmtD = (iso, opts) => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', opts);
+  return (
+    <>
+      <p className="text-xs text-zinc-500 mb-2">{sport === 'All' ? 'All sports' : sport} · what I did</p>
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
+        {[['Activities', list.length], ['Distance', fmtNum(sum('km'), 1) + ' km'], ['Moving time', fmtTime(sum('moving_s') / 60)], ['Elevation', fmtNum(sum('elev')) + ' m'], [A.effortLabel, fmtNum(sum('effort'))]].map(([l, v]) =>
+          <div key={l} className="bg-bg/60 border border-line rounded-xl p-3"><div className="text-xs text-zinc-400">{l}</div><div className="num text-xl font-bold mt-1">{v}</div></div>)}
+      </div>
+      {list.length ? (
+        <ul className="space-y-2">
+          {list.map((a, i) => (
+            <li key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-left rounded-xl border border-line bg-bg/40 px-3 py-2.5">
+              <span className="num text-xs text-zinc-400 w-20">{fmtD(a.date, { weekday: 'short', day: 'numeric' })}</span>
+              <span className="text-sm font-semibold flex-1 min-w-[6rem]">{sportName(a.sport)}</span>
+              <span className="num text-xs text-zinc-300">{a.km ? fmtNum(a.km, 1) + ' km · ' : ''}{fmtTime(a.moving_s / 60)}{a.elev ? ' · ' + fmtNum(a.elev) + ' m' : ''}</span>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="text-sm text-zinc-500">No activities this week.</p>}
+    </>
+  );
+};
+
+/* ---------- All-time personal bests (data/training.js, as on the training page) ---------- */
+const PB_NAMES = [['5K', '5 km'], ['10K', '10 km'], ['Half-Marathon', '21 km (half marathon)'], ['Marathon', '42 km (marathon)']];
+const clock = sec => {
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = String(Math.round(sec % 60)).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+};
+const TrophyIcon = ({ earned }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={'trophy' + (earned ? ' earned' : '')}>
+    {['M7 4h10v3a5 5 0 0 1-10 0V4z', 'M5 4H3v2a4 4 0 0 0 4 4M19 4h2v2a4 4 0 0 1-4 4', 'M10 15h4v3h2v2H8v-2h2z'].map(d => <path key={d} d={d} />)}
+  </svg>
+);
+const PersonalBests = () => {
+  const best = window.TRAINING_DATA?.pbs?.best;
+  if (!best) return null;
+  return (
+    <Card id="pbs" title="All-time personal bests">
+      <div className="trophies">
+        {PB_NAMES.map(([key, label]) => {
+          const b = best.find(x => x && x.name === key);
+          return (
+            <article key={key} className="trophy-card">
+              <div className="trophy-head"><TrophyIcon earned={!!b} /><h3>{label}</h3></div>
+              {b ? <>
+                <p className="trophy-time">{clock(b.seconds)}</p>
+                <p className="trophy-date">{new Date(b.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+              </> : <p className="trophy-date">Not yet</p>}
+            </article>
+          );
+        })}
+      </div>
+    </Card>
+  );
+};
+
+/* ---------- Weekly summary ---------- */
+const Metric = ({ icon, label, value, unit, delta, series, avg, color }) => {
+  const up = delta >= 0;
+  return (
+    <div className="bg-bg/60 border border-line rounded-xl p-4 flex flex-col gap-2 transition-colors hover:border-strava/40">
+      <div className="flex items-center justify-center gap-2 text-xs text-zinc-400 font-medium"><Icon name={icon} size={14} /> {label}</div>
+      <div className="flex items-baseline justify-center gap-1">
+        <span className="num text-2xl font-bold tracking-tight">{value}</span>
+        <span className="text-xs text-zinc-500">{unit}</span>
+      </div>
+      <div className="flex flex-col items-center gap-1">
+        <span className={`num text-xs font-semibold inline-flex items-center gap-0.5 ${up ? 'text-emerald-400' : 'text-rose-400'}`}>
+          <Icon name={up ? 'TrendingUp' : 'TrendingDown'} size={12} />{up ? '+' : ''}{delta.toFixed(1)}%
+        </span>
+        <Sparkline series={series} avg={avg} color={color} />
+      </div>
+    </div>
+  );
+};
+
+const WeeklySummary = ({ sport, range }) => {
+  const d = DATA[range][sport];
+  const pct = (a, b) => b ? ((a - b) / b) * 100 : 0;
+  const dl = k => pct(d.spark[k][3], d.avg[k]);
+  const title = { 'Last 7 Days': 'Weekly Summary', 'Last 30 Days': '30-Day Summary', 'YTD': 'Year to Date' }[range];
+  const cmp = { 'Last 7 Days': 'vs average of the previous 4 weeks', 'Last 30 Days': 'vs average of the previous 4 periods', 'YTD': 'last 4 full months vs monthly average' }[range];
+  return (
+    <Card id="summary" title={title} subtitle={<>{sport === 'All' ? 'All sports' : sport} · {cmp} <span className="text-zinc-600">(dashed line)</span></>}>
+      <div className="flex items-center justify-center gap-1.5 text-xs text-zinc-400 mb-3"><span className="w-2 h-2 rounded-full bg-strava" /> Current</div>
+      <div key={sport + range} className="grid grid-cols-2 xl:grid-cols-4 gap-3 pop">
+        <Metric icon="Route" label="Distance" value={fmtNum(d.dist, d.dist < 100 ? 1 : 0)} unit="km"
+          delta={dl('dist')} series={d.spark.dist} avg={d.avg.dist} color="#FC4C02" />
+        <Metric icon="Mountain" label="Elevation" value={fmtNum(d.elev)} unit="m"
+          delta={dl('elev')} series={d.spark.elev} avg={d.avg.elev} color="#D97757" />
+        <Metric icon="Timer" label="Moving time" value={fmtTime(d.time)} unit=""
+          delta={dl('time')} series={d.spark.time} avg={d.avg.time} color="#FC4C02" />
+        <Metric icon="Flame" label={A.effortLabel} value={fmtNum(d.effort)} unit="pts"
+          delta={dl('effort')} series={d.spark.effort} avg={d.avg.effort} color="#8B5CF6" />
+      </div>
+    </Card>
+  );
+};
+
+/* ---------- Recent activity ---------- */
+const LatestRuns = () => (
+  <Card id="latest-run" icon="Activity" title="Latest runs">
+    <ul className="space-y-2">
+      {A.latestRuns.map(r => (
+        <li key={r.when} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-left rounded-xl border border-line bg-bg/40 px-3 py-2.5">
+          <span className="text-xs text-zinc-400">{r.when}</span>
+          <p className="num text-sm text-zinc-300">{r.dist} km @ {r.pace}/km · {r.time} · avg HR {r.hr} bpm · {r.elev} m gain</p>
+        </li>
+      ))}
+    </ul>
+  </Card>
+);
+
+/* ---------- Training load ---------- */
+const LoadGauge = () => {
+  const { ctl, atl, tsb, ctl_d, atl_d } = A.load;
+  const status = tsb < -30 ? 'High Risk' : tsb < -10 ? 'Overreaching' : tsb <= 5 ? 'Optimal Training Zone' : tsb <= 20 ? 'Fresh' : 'Detraining';
+  const sg = v => (v >= 0 ? '+' : '') + v.toFixed(1);
+  // TSB scale -30..+25, optimal band -10..+5
+  const lo = -30, hi = 25, pos = v => ((v - lo) / (hi - lo)) * 100;
+  return (
+    <Card id="load" title="Training Load & Fatigue">
+      <div className="flex justify-center mb-4">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+          <Icon name="CircleCheck" size={13} /> {status}
+        </span>
+      </div>
+      <div className="grid grid-cols-3 gap-3 mb-6">
+        {[['Fitness', 'CTL', ctl, sg(ctl_d) + ' vs 7d ago', '#FC4C02'], ['Fatigue', 'ATL', atl, sg(atl_d) + ' vs 7d ago', '#D97757'], ['Form', 'TSB', tsb, 'CTL − ATL', '#8B5CF6']].map(([n, k, v, sub, c]) => (
+          <div key={k} className="bg-bg/60 border border-line rounded-xl p-3">
+            <div className="text-xs text-zinc-400 flex items-center justify-center gap-1.5"><span className="w-2 h-2 rounded-full" style={{ background: c }} />{n} <span className="text-zinc-600">({k})</span></div>
+            <div className="num text-2xl font-bold mt-1">{v > 0 && k === 'TSB' ? '+' : ''}{v.toFixed(1)}</div>
+            <div className="num text-[11px] text-zinc-500">{sub}</div>
+          </div>
+        ))}
+      </div>
+      <div className="relative h-3 rounded-full overflow-visible" style={{ background: 'linear-gradient(90deg,#DC2626 0%,#F59E0B 25%,#10B981 45%,#10B981 62%,#60A5FA 80%,#9CA3AF 100%)' }}>
+        <div className="absolute -top-1 -bottom-1 w-1.5 rounded bg-white shadow-[0_0_0_3px_#181B20] transition-all duration-700" style={{ left: `calc(${pos(tsb)}% - 3px)` }} />
+      </div>
+      <div className="flex justify-between text-[10px] text-zinc-500 mt-2 uppercase tracking-wide">
+        <span>High risk</span><span>Optimal</span><span>Fresh</span><span>Detraining</span>
+      </div>
+      <p className="text-xs text-zinc-400 mt-3">Form of <b className="num text-zinc-200">{sg(tsb)}</b>. The productive band is −10 to +5. CTL/ATL are computed here from {A.source === 'Garmin' ? 'effort estimated from Garmin training load' : 'Strava Relative Effort'} (42-day and 7-day averages), not an official {A.source} metric.</p>
+    </Card>
+  );
+};
+
+/* ---------- Recovery (Garmin) ---------- */
+const RECOVERY_DATA = window.ATHLETE_PRIVATE?.recovery || [];
+const RECOVERY = [
+  ['sleep', 'Sleep', 'h', 'Moon', '#60A5FA'],
+  ['hrv', 'HRV', 'ms', 'Activity', '#8B5CF6'],
+  ['rhr', 'Resting HR', 'bpm', 'HeartPulse', '#FC4C02'],
+  ['stress', 'Stress', 'avg', 'Gauge', '#F59E0B'],
+  ['bb', 'Body Battery', 'peak', 'BatteryCharging', '#10B981'],
+];
+const Recovery = () => (
+  <Card id="recovery" title="Recovery" subtitle={`Only on this computer · last ${RECOVERY_DATA.length} days from Garmin · dashed line = average`}>
+    <div className="grid grid-cols-2 xl:grid-cols-5 gap-3">
+      {RECOVERY.map(([key, label, unit, icon, color]) => {
+        const rows = RECOVERY_DATA.filter(d => d[key] != null);
+        const last = rows[rows.length - 1];
+        const avg = rows.length ? rows.reduce((a, d) => a + d[key], 0) / rows.length : 0;
+        return (
+          <div key={key} className="bg-bg/60 border border-line rounded-xl p-3">
+            <div className="flex items-center justify-center gap-1.5 text-xs text-zinc-400 font-medium"><Icon name={icon} size={14} /> {label}</div>
+            {last ? <>
+              <div className="mt-1"><span className="num text-2xl font-bold">{key === 'sleep' ? last[key].toFixed(1) : last[key]}</span> <span className="text-xs text-zinc-500">{unit}</span></div>
+              <div className="num text-[11px] text-zinc-500 mb-1">{new Date(last.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}{key === 'hrv' && last.hrvLow ? ` · range ${last.hrvLow}–${last.hrvHigh}` : ''}{key === 'sleep' && last.sleepScore ? ` · score ${last.sleepScore}` : ''}</div>
+              {rows.length > 1 && <Sparkline series={rows.map(d => d[key])} avg={avg} color={color} />}
+            </> : <div className="text-xs text-zinc-600 mt-2">no data</div>}
+          </div>
+        );
+      })}
+    </div>
+  </Card>
+);
+
+const StaleBanner = () => {
+  const today = useToday();
+  if (A.generated >= today) return null;
+  return (
+    <div role="status" className="max-w-[1400px] mx-auto px-4 sm:px-6 pt-4">
+      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-300 flex items-center gap-2">
+        <Icon name="TriangleAlert" size={14} /> Data as of {A.generated}.
+      </div>
+    </div>
+  );
+};
+
+/* ---------- App ---------- */
+const ICON_SUN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+const ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+function setupThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  const paint = () => {
+    const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    btn.innerHTML = dark ? ICON_SUN : ICON_MOON;
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  };
+  btn.onclick = () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('site-theme', next); } catch (e) { /* storage unavailable */ }
+    if (typeof siteTrack === 'function') siteTrack('click/theme-' + next);
+    paint();
+  };
+  paint();
+}
+
+const App = () => {
+  const sport = 'All', range = 'Last 7 Days';
+  return (
+    <div className="min-h-screen">
+      <StaleBanner />
+      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 py-6">
+        <h1 className="sr-only">My training</h1>
+        <div className="space-y-6 min-w-0">
+          <PersonalBests />
+          <RacePlan sport={sport} />
+          <PhaseCalendar />
+          <WeeklySummary sport={sport} range={range} />
+          {A.latestRuns.length > 0 && <LatestRuns />}
+          <LoadGauge />
+          {RECOVERY_DATA.length > 0 && <Recovery />}
+        </div>
+        <p className="text-xs text-zinc-500 text-center mt-6">Activities from Garmin, personal bests from <a className="underline" href="https://www.strava.com" target="_blank" rel="noopener">Strava</a>. Updates daily · data as of {A.generated}. Routes, locations and activity names are never published.</p>
+      </main>
+    </div>
+  );
+};
+
+setupThemeToggle();
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 </script>
-  <script>
-const T = {
-      "en": {
-        "meta": {
-          "title": "My training | Luis Felipe Henao",
-          "description": "Training dashboard from Strava, covering the last 12 months."
-        },
-        "back": "← Back to home",
-        "note": "Last 12 months",
-        "title": "My training",
-        "lead": "Mostly running, with some strength and swimming, logged on Strava. Updates itself daily.",
-        "how": {
-          "title": "How it works",
-          "steps": [
-            "Once a day (around 21:00 Paris time) and on every site deploy, a GitHub Actions workflow asks the Strava API for new activities.",
-            "A Python script computes totals across all activities (distance, moving time, elevation gain, workouts), personal bests and workouts per week and month, and keeps the ten most recent activities (date, type, distance, time and elevation).",
-            "Routes, locations and activity names are never stored.",
-            "The result is written to a data file on this site, and this page draws the charts with Chart.js."
-          ]
-        },
-        "labels": {
-          "distance": "Distance",
-          "time": "Time",
-          "elevation": "Elevation",
-          "elevation_gain": "Total elevation gain",
-          "distance_total": "Total distance",
-          "time_total": "Total moving time",
-          "workouts_total": "Total workouts",
-          "summary_label": "Totals for the last 12 months",
-          "peak": "peak",
-          "partial": "partial month",
-          "avg4": "4-week average",
-          "sessions": "Workouts",
-          "monthly": "Monthly distance",
-          "weekly": "Workouts per week",
-          "mix": "Activity mix",
-          "recent": "Recent activities",
-          "date": "Date",
-          "type": "Type",
-          "updated": "Last updated",
-          "pbs": "All-time personal bests",
-          "pb_names": {"5K": "5 km", "10K": "10 km", "Half-Marathon": "21 km (half marathon)", "Marathon": "42 km (marathon)"},
-          "pb_none": "Not yet",
-          "pbs_empty": "Personal bests will appear after the first full sync.",
-          "credit": "Data from Strava",
-          "empty": "Training data is not available yet."
-        },
-        "types": {
-          "run": "Run",
-          "ride": "Ride",
-          "strength": "Strength",
-          "swim": "Swim",
-          "other": "Other"
-        },
-        "footer": "Luis Felipe Henao."
-      },
-      "es": {
-        "meta": {
-          "title": "Mi entrenamiento | Luis Felipe Henao",
-          "description": "Panel de entrenamiento desde Strava, de los últimos 12 meses."
-        },
-        "back": "← Volver al inicio",
-        "note": "Últimos 12 meses",
-        "title": "Mi entrenamiento",
-        "lead": "Sobre todo correr, con algo de fuerza y natación, registrado en Strava. Se actualiza solo cada día.",
-        "how": {
-          "title": "Cómo funciona",
-          "steps": [
-            "Una vez al día (hacia las 21:00, hora de París) y en cada publicación del sitio, un flujo de GitHub Actions pide las nuevas actividades a la API de Strava.",
-            "Un script de Python calcula los totales de todas las actividades (distancia, tiempo en movimiento, desnivel positivo, entrenos), las mejores marcas y los entrenos por semana y por mes, y conserva las diez actividades más recientes (fecha, tipo, distancia, tiempo y desnivel).",
-            "No se guardan rutas, ubicaciones ni nombres de actividad.",
-            "El resultado se escribe en un archivo de datos del propio sitio, y esta página dibuja los gráficos con Chart.js."
-          ]
-        },
-        "labels": {
-          "distance": "Distancia",
-          "time": "Tiempo",
-          "elevation": "Desnivel",
-          "elevation_gain": "Desnivel positivo acumulado",
-          "distance_total": "Distancia total",
-          "time_total": "Tiempo total en movimiento",
-          "workouts_total": "Total de entrenos",
-          "summary_label": "Totales de los últimos 12 meses",
-          "peak": "máximo",
-          "partial": "mes parcial",
-          "avg4": "Media de 4 semanas",
-          "sessions": "Entrenos",
-          "monthly": "Distancia mensual",
-          "weekly": "Entrenos por semana",
-          "mix": "Tipo de actividad",
-          "recent": "Actividades recientes",
-          "date": "Fecha",
-          "type": "Tipo",
-          "updated": "Última actualización",
-          "pbs": "Mejores marcas de todos los tiempos",
-          "pb_names": {"5K": "5 km", "10K": "10 km", "Half-Marathon": "21 km (media maratón)", "Marathon": "42 km (maratón)"},
-          "pb_none": "Aún no",
-          "pbs_empty": "Las mejores marcas aparecerán después de la primera sincronización completa.",
-          "credit": "Datos de Strava",
-          "empty": "Los datos de entrenamiento todavía no están disponibles."
-        },
-        "types": {
-          "run": "Carrera",
-          "ride": "Bici",
-          "strength": "Fuerza",
-          "swim": "Natación",
-          "other": "Otros"
-        },
-        "footer": "Luis Felipe Henao."
-      },
-      "fr": {
-        "meta": {
-          "title": "Mon entraînement | Luis Felipe Henao",
-          "description": "Tableau de bord d'entraînement depuis Strava, sur les 12 derniers mois."
-        },
-        "back": "← Retour à l'accueil",
-        "note": "12 derniers mois",
-        "title": "Mon entraînement",
-        "lead": "Surtout de la course à pied, avec un peu de renforcement et de natation, enregistré sur Strava. Mis à jour automatiquement chaque jour.",
-        "how": {
-          "title": "Comment ça marche",
-          "steps": [
-            "Une fois par jour (vers 21 h, heure de Paris) et à chaque déploiement du site, un workflow GitHub Actions demande les nouvelles activités à l'API Strava.",
-            "Un script Python calcule les totaux de toutes les activités (distance, temps en mouvement, dénivelé positif, séances), les records et les séances par semaine et par mois, et conserve les dix activités les plus récentes (date, type, distance, durée et dénivelé).",
-            "Les itinéraires, les lieux et les noms d'activité ne sont jamais enregistrés.",
-            "Le résultat est écrit dans un fichier de données du site, et cette page dessine les graphiques avec Chart.js."
-          ]
-        },
-        "labels": {
-          "distance": "Distance",
-          "time": "Temps",
-          "elevation": "Dénivelé",
-          "elevation_gain": "Dénivelé positif cumulé",
-          "distance_total": "Distance totale",
-          "time_total": "Temps total en mouvement",
-          "workouts_total": "Total des séances",
-          "summary_label": "Totaux des 12 derniers mois",
-          "peak": "pic",
-          "partial": "mois partiel",
-          "avg4": "Moyenne sur 4 semaines",
-          "sessions": "Séances",
-          "monthly": "Distance mensuelle",
-          "weekly": "Séances par semaine",
-          "mix": "Types d'activité",
-          "recent": "Activités récentes",
-          "date": "Date",
-          "type": "Type",
-          "updated": "Dernière mise à jour",
-          "pbs": "Records personnels de tous les temps",
-          "pb_names": {"5K": "5 km", "10K": "10 km", "Half-Marathon": "21 km (semi-marathon)", "Marathon": "42 km (marathon)"},
-          "pb_none": "Pas encore",
-          "pbs_empty": "Les records personnels apparaîtront après la première synchronisation complète.",
-          "credit": "Données Strava",
-          "empty": "Les données d'entraînement ne sont pas encore disponibles."
-        },
-        "types": {
-          "run": "Course",
-          "ride": "Vélo",
-          "strength": "Renforcement",
-          "swim": "Natation",
-          "other": "Autres"
-        },
-        "footer": "Luis Felipe Henao."
-      }
-    };
-
-
-    function el(tag, cls, text) {
-      const node = document.createElement(tag);
-      if (cls) node.className = cls;
-      if (text != null) node.textContent = text;
-      return node;
-    }
-
-    const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const CAN_IO = 'IntersectionObserver' in window;
-    const CAN_ANIMATE = !REDUCED && CAN_IO;
-    if (CAN_ANIMATE) document.documentElement.classList.add('js-reveal');
-    const io = CAN_ANIMATE ? new IntersectionObserver(onIntersect, { threshold: 0.15 }) : null;
-
-    function onIntersect(entries, obs) {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const node = entry.target;
-        obs.unobserve(node);
-        node.classList.add('in');
-        if (node.classList.contains('stat')) countUp(node);
-      });
-    }
-
-    function observe(root) {
-      if (!io) return;
-      root.querySelectorAll('[data-reveal]:not([data-watch]), .stat:not([data-watch])').forEach(node => {
-        node.dataset.watch = '';
-        io.observe(node);
-      });
-    }
-
-    function countUp(stat) {
-      stat.querySelectorAll('.count').forEach(node => {
-        const to = Number(node.dataset.to);
-        const start = performance.now();
-        const dur = 1100;
-        node.textContent = '0';
-        const tick = () => {
-          const p = Math.max(0, Math.min(1, (performance.now() - start) / dur));
-          const eased = 1 - Math.pow(1 - p, 3);
-          node.textContent = p < 1 ? String(Math.round(to * eased)) : node.dataset.to;
-          if (p < 1) setTimeout(tick, 16);
-        };
-        tick();
-      });
-    }
-
-    function switchLang(lang) {
-      if (typeof siteTrack === 'function') siteTrack('click/lang-' + lang);
-      const main = document.querySelector('main');
-      const active = document.activeElement;
-      const refocus = active && active.closest && active.closest('#lang') ? active.getAttribute('aria-label') : null;
-      const apply = () => {
-        render(lang);
-        if (refocus) {
-          const btn = document.querySelector('#lang button[aria-label="' + refocus + '"]');
-          if (btn) btn.focus({ preventScroll: true });
-        }
-      };
-      if (REDUCED) { apply(); return; }
-      main.classList.add('is-swapping');
-      setTimeout(() => {
-        apply();
-        requestAnimationFrame(() => main.classList.remove('is-swapping'));
-      }, 160);
-    }
-
-    const header = document.querySelector('.site-header');
-    function updateHeader() { header.classList.toggle('is-scrolled', window.scrollY > 4); }
-    window.addEventListener('scroll', updateHeader, { passive: true });
-    updateHeader();
-
-    function renderStats(stats) {
-      const wrap = el('div', 'stats');
-      stats.forEach(s => {
-        const box = el('div', 'stat');
-        const value = el('p', 'stat-value');
-        const count = el('span', 'count', s.num);
-        count.dataset.to = s.num;
-        value.appendChild(count);
-        if (s.unit) value.appendChild(el('span', 'unit', s.unit));
-        box.append(value, el('p', 'stat-label', s.label));
-        wrap.appendChild(box);
-      });
-      return wrap;
-    }
-
-    function setText(id, text) {
-      document.getElementById(id).textContent = text;
-    }
-
-    function renderSection(s) {
-      const wrap = document.createElement('div');
-      wrap.dataset.reveal = '';
-      const h = document.createElement('h2');
-      h.textContent = s.heading;
-      wrap.appendChild(h);
-      if (s.text) {
-        const p = document.createElement('p');
-        p.textContent = s.text;
-        wrap.appendChild(p);
-      }
-      if (s.steps) {
-        const cols = s.steps.length <= 4 ? s.steps.length : 3;
-        const ol = document.createElement('ol');
-        ol.className = 'stepper';
-        ol.setAttribute('role', 'list');
-        ol.style.setProperty('--cols', String(cols));
-        s.steps.forEach((step, i) => {
-          const li = document.createElement('li');
-          li.className = 'step';
-          if ((i + 1) % cols === 0) li.classList.add('row-end');
-          const num = document.createElement('span');
-          num.className = 'step-num';
-          num.textContent = String(i + 1);
-          const p = document.createElement('p');
-          p.className = 'step-text';
-          p.textContent = step;
-          li.append(num, p);
-          ol.appendChild(li);
-        });
-        wrap.appendChild(ol);
-      }
-      if (s.items) {
-        const ul = document.createElement('ul');
-        s.items.forEach(item => {
-          const li = document.createElement('li');
-          li.textContent = item;
-          ul.appendChild(li);
-        });
-        wrap.appendChild(ul);
-      }
-      if (s.tags) {
-        const chips = document.createElement('div');
-        chips.className = 'chips';
-        s.tags.forEach(tag => {
-          const span = document.createElement('span');
-          span.className = 'tag';
-          span.textContent = tag;
-          chips.appendChild(span);
-        });
-        wrap.appendChild(chips);
-      }
-      return wrap;
-    }
-
-    // Used for the summary strip only: Spanish does not group 4-digit numbers unless asked to.
-    function grouped(n, lang, d) {
-      return Number(n).toLocaleString(lang, { maximumFractionDigits: d, minimumFractionDigits: d, useGrouping: 'always' });
-    }
-    function renderHow(t) {
-      const box = document.getElementById('how');
-      box.textContent = '';
-      if (!box.dataset.init) {
-        box.open = !window.matchMedia || window.matchMedia('(min-width: 861px)').matches;
-        box.dataset.init = '1';
-      }
-      box.appendChild(el('summary', 'how-title', t.how.title));
-      const list = el('ol', 'how-steps');
-      t.how.steps.forEach(step => list.appendChild(el('li', null, step)));
-      box.appendChild(list);
-    }
-    // Credit with a link back to Strava; the update time is shown in Paris time (the sync is scheduled in UTC for Paris).
-    function renderCredit(lang, t, D) {
-      const box = document.getElementById('credit');
-      box.textContent = '';
-      const parts = t.labels.credit.split('Strava');
-      box.appendChild(document.createTextNode(parts[0]));
-      const link = el('a', null, 'Strava');
-      link.href = 'https://www.strava.com';
-      link.target = '_blank';
-      link.rel = 'noopener';
-      box.appendChild(link);
-      const when = new Date(D.generated_at);
-      const day = when.toLocaleDateString(lang, { dateStyle: 'medium', timeZone: 'Europe/Paris' });
-      const hour = when.toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short', timeZone: 'Europe/Paris' });
-      box.appendChild(document.createTextNode((parts[1] || '') + ' · ' + t.labels.updated + ': ' + day + ', ' + hour));
-    }
-    function renderSummary(lang, t, tot) {
-      const box = document.getElementById('summary-line');
-      box.textContent = '';
-      box.setAttribute('aria-label', t.labels.summary_label);
-      const gap = lang === 'fr' ? '\u202F' : '\u00A0';
-      [
-        [t.labels.distance_total, grouped(tot.km, lang, 0), 'km'],
-        [t.labels.time_total, grouped(tot.hours, lang, 0), 'h'],
-        [t.labels.elevation_gain, grouped(tot.elevation, lang, 0), 'm'],
-        [t.labels.workouts_total, grouped(tot.sessions, lang, 0), null]
-      ].forEach(([label, value, unit]) => {
-        const item = el('div');
-        item.appendChild(el('dt', null, label));
-        const dd = el('dd', null, value);
-        if (unit) dd.appendChild(el('span', 'unit', gap + unit));
-        item.appendChild(dd);
-        box.appendChild(item);
-      });
-    }
-    function num(n, lang, d) {
-      return Number(n).toLocaleString(lang, { maximumFractionDigits: d, minimumFractionDigits: d });
-    }
-    function dateFmt(iso, lang) {
-      return new Date(iso + 'T00:00:00').toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' });
-    }
-    function hm(sec, lang) {
-      const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
-      if (!h) return m + ' min';
-      return h + ' h ' + String(m).padStart(2, '0') + ' min';
-    }
-    const COLORS = { run: 'var(--accent)', ride: 'var(--accent-2)', strength: '#c2410c', swim: '#0891b2', other: 'var(--muted)' };
-    const ORDER = ['run', 'ride', 'strength', 'swim', 'other'];
-
-    function cssVar(name) {
-      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    }
-    function colorOf(key) {
-      const v = COLORS[key];
-      const m = v.match(/^var\((--[\w-]+)\)$/);
-      return m ? cssVar(m[1]) : v;
-    }
-    function reducedMotion() {
-      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    function destroyCharts() {
-      Object.keys(charts).forEach(k => { charts[k].destroy(); delete charts[k]; });
-    }
-    // '#rrggbb' + alpha, used to fade partial periods; other formats are returned unchanged.
-    function fade(color, alpha) {
-      return /^#[0-9a-f]{6}$/i.test(color) ? color + alpha : color;
-    }
-    // Screen-reader equivalent of a chart: a visually hidden table placed inside the chart box.
-    function srTable(box, caption, headers, rows) {
-      const wrap = el('div', 'sr-only');
-      const table = el('table');
-      table.appendChild(el('caption', null, caption));
-      const head = el('tr');
-      headers.forEach(h => { const th = el('th', null, h); th.scope = 'col'; head.appendChild(th); });
-      table.appendChild(head);
-      rows.forEach(r => { const tr = el('tr'); r.forEach(c => tr.appendChild(el('td', null, String(c)))); table.appendChild(tr); });
-      wrap.appendChild(table);
-      box.appendChild(wrap);
-    }
-    function chartCanvas(boxId, label, height) {
-      const box = document.getElementById(boxId);
-      box.textContent = '';
-      box.style.height = height + 'px';
-      const canvas = document.createElement('canvas');
-      canvas.setAttribute('role', 'img');
-      canvas.setAttribute('aria-label', label);
-      box.appendChild(canvas);
-      return canvas;
-    }
-    const valueLabels = {
-      id: 'valueLabels',
-      afterDatasetsDraw(chart, args, opts) {
-        if (!opts || !opts.format) return;
-        const { ctx } = chart;
-        const meta = chart.getDatasetMeta(0);
-        ctx.save();
-        ctx.font = '600 12px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
-        ctx.fillStyle = cssVar('--text');
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        chart.data.datasets[0].data.forEach((v, i) => {
-          if (!v) return;
-          ctx.fillText(opts.format(v), meta.data[i].x, meta.data[i].y - 4);
-        });
-        ctx.restore();
-      }
-    };
-    Chart.register(valueLabels);
-    const charts = {};
-
-    function renderMonthly(lang, t, D) {
-      const fmtMonth = new Intl.DateTimeFormat(lang, { month: 'short' });
-      const fmtLong = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' });
-      const monthDate = m => new Date(m.month + '-01T00:00:00');
-      const peak = D.months.reduce((best, m) => (m.km > best.km ? m : best), D.months[0]);
-      const canvas = chartCanvas('monthly', t.labels.monthly + ': ' + grouped(D.totals.km, lang, 0) + ' km. ' + t.labels.peak + ': ' + fmtLong.format(monthDate(peak)) + ', ' + grouped(peak.km, lang, 0) + ' km', 260);
-      srTable(document.getElementById('monthly'), t.labels.monthly, [t.labels.date, t.labels.distance + ' (km)', t.labels.sessions],
-        D.months.map(m => [fmtLong.format(monthDate(m)), num(m.km, lang, 1), m.sessions]));
-      const muted = cssVar('--muted'), border = cssVar('--border');
-      const last = D.months.length - 1;
-      const base = colorOf('run');
-      // The first and last months of a rolling window are partial: draw them lighter.
-      const colors = D.months.map((m, i) => (i === 0 || i === last ? fade(base, '88') : base));
-      charts.monthly = new Chart(canvas, {
-        type: 'bar',
-        data: {
-          labels: D.months.map((m, i) => {
-            // French 'juin' and 'juil.' would both be cut to 'jui', so French uses its own three-letter forms.
-            const mon = lang === 'fr' ? ['jan', 'fév', 'mar', 'avr', 'mai', 'jun', 'jul', 'aoû', 'sep', 'oct', 'nov', 'déc'][monthDate(m).getMonth()] : fmtMonth.format(monthDate(m)).slice(0, 3);
-            return i === 0 || m.month.endsWith('-01') ? [mon, m.month.slice(0, 4)] : mon;
-          }),
-          datasets: [{ data: D.months.map(m => m.km), backgroundColor: colors, borderRadius: 4 }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          animation: reducedMotion() ? false : { duration: 700 },
-          layout: { padding: { top: 22 } },
-          plugins: {
-            legend: { display: false },
-            valueLabels: { format: v => num(v, lang, 0) },
-            tooltip: {
-              callbacks: {
-                title: items => {
-                  const i = items[0].dataIndex;
-                  return fmtLong.format(monthDate(D.months[i])) + (i === 0 || i === last ? ' (' + t.labels.partial + ')' : '');
-                },
-                label: item => {
-                  const m = D.months[item.dataIndex];
-                  const h = Math.floor(m.hours), mins = Math.round((m.hours - h) * 60);
-                  return [
-                    num(m.km, lang, 1) + ' km',
-                    m.sessions + ' ' + t.labels.sessions.toLowerCase(),
-                    h + ' h ' + String(mins).padStart(2, '0') + ' min',
-                    num(m.elevation, lang, 0) + ' m'
-                  ];
-                }
-              }
-            }
-          },
-          scales: {
-            x: { ticks: { color: muted, autoSkip: false, maxRotation: 0 }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: muted }, grid: { color: border }, title: { display: true, text: 'km', color: muted } }
-          }
-        }
-      });
-    }
-
-    function renderWeekly(lang, t, D) {
-      const phone = window.matchMedia && window.matchMedia('(max-width: 480px)').matches;
-      const counts = D.weeks.map(w => w.sessions);
-      // Trailing 4-week mean over the whole series, then cut to what is shown.
-      const avg = counts.map((_, i) => {
-        const win = counts.slice(Math.max(0, i - 3), i + 1);
-        return Math.round(10 * win.reduce((a, b) => a + b, 0) / win.length) / 10;
-      });
-      const weeks = phone ? D.weeks.slice(-26) : D.weeks;
-      const bars = counts.slice(-weeks.length), line = avg.slice(-weeks.length);
-      const canvas = chartCanvas('weekly', t.labels.weekly, 230);
-      srTable(document.getElementById('weekly'), t.labels.weekly, [t.labels.date, t.labels.sessions, t.labels.avg4],
-        weeks.map((w, i) => [dateFmt(w.week, lang), bars[i], num(line[i], lang, 1)]));
-      const muted = cssVar('--muted'), border = cssVar('--border');
-      const base = colorOf('run');
-      const step = weeks.length > 30 ? 13 : 6;
-      const barColors = bars.map((_, i) => fade(base, i === bars.length - 1 ? '33' : '66'));
-      charts.weekly = new Chart(canvas, {
-        type: 'bar',
-        data: {
-          labels: weeks.map((w, i) => i % step === 0 ? new Date(w.week + 'T00:00:00').toLocaleDateString(lang, { day: 'numeric', month: 'short' }) : ''),
-          datasets: [
-            { type: 'bar', label: t.labels.sessions, data: bars, backgroundColor: barColors, borderRadius: 2, order: 2 },
-            { type: 'line', label: t.labels.avg4, data: line, borderColor: base, backgroundColor: base, borderWidth: 2, pointRadius: 0, pointHoverRadius: 3, tension: 0.3, order: 1 }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          animation: reducedMotion() ? false : { duration: 700 },
-          interaction: { mode: 'index', intersect: false },
-          layout: { padding: { top: 4 } },
-          plugins: {
-            legend: { display: true, position: 'top', align: 'end', labels: { color: muted, boxWidth: 12, boxHeight: 12 } },
-            valueLabels: false,
-            tooltip: {
-              callbacks: {
-                title: items => dateFmt(weeks[items[0].dataIndex].week, lang),
-                label: item => item.dataset.type === 'line'
-                  ? item.dataset.label + ': ' + num(item.raw, lang, 1)
-                  : item.raw + ' ' + t.labels.sessions.toLowerCase()
-              }
-            }
-          },
-          scales: {
-            x: { ticks: { color: muted, autoSkip: false, maxRotation: 0 }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: muted, precision: 0 }, grid: { color: border }, title: { display: true, text: t.labels.sessions, color: muted } }
-          }
-        }
-      });
-    }
-
-    function renderMix(lang, t, D) {
-      const total = Object.values(D.mix).reduce((a, b) => a + b, 0) || 1;
-      const keys = ORDER.filter(k => D.mix[k]);
-      const canvas = chartCanvas('donut', t.labels.mix, 170);
-      charts.mix = new Chart(canvas, {
-        type: 'doughnut',
-        data: {
-          labels: keys.map(k => t.types[k]),
-          datasets: [{ data: keys.map(k => D.mix[k]), backgroundColor: keys.map(colorOf), borderWidth: 0 }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false, cutout: '60%',
-          animation: reducedMotion() ? false : { duration: 700 },
-          plugins: {
-            legend: { display: false },
-            tooltip: { callbacks: { label: item => item.label + ': ' + item.raw } }
-          }
-        }
-      });
-      const legend = document.getElementById('legend');
-      legend.textContent = '';
-      ORDER.forEach(k => {
-        const v = D.mix[k] || 0;
-        if (!v) return;
-        const li = el('li', 'legend-item');
-        const sw = el('span', 'swatch');
-        sw.style.background = COLORS[k];
-        li.append(sw, document.createTextNode(' ' + t.types[k] + ': ' + v + ' (' + (100 * v / total < 1 ? '<1' : Math.round(100 * v / total)) + '%)'));
-        legend.appendChild(li);
-      });
-    }
-
-    function renderRecent(lang, t, D) {
-      const box = document.getElementById('recent');
-      box.textContent = '';
-      const table = el('table', 'recent-table');
-      const head = el('tr');
-      [t.labels.date, t.labels.type, t.labels.distance, t.labels.time, t.labels.elevation].forEach((h, i) => head.appendChild(el('th', i === 4 ? 'hide-sm' : null, h)));
-      const thead = el('thead');
-      thead.appendChild(head);
-      table.appendChild(thead);
-      const body = el('tbody');
-      D.recent.forEach(r => {
-        const tr = el('tr');
-        tr.appendChild(el('td', null, dateFmt(r.date, lang)));
-        const type = el('td');
-        const dot = el('span', 'swatch');
-        dot.style.background = COLORS[r.category] || COLORS.other;
-        dot.setAttribute('aria-hidden', 'true');
-        type.append(dot, document.createTextNode(t.types[r.category] || r.category));
-        tr.appendChild(type);
-        if (!r.km) tr.className = 'no-dist';
-        tr.appendChild(el('td', null, r.km ? num(r.km, lang, 1) + ' km' : '\u2014'));
-        tr.appendChild(el('td', null, hm(r.seconds, lang)));
-        tr.appendChild(el('td', 'hide-sm', num(r.elevation || 0, lang, 0) + ' m'));
-        body.appendChild(tr);
-      });
-      table.appendChild(body);
-      box.appendChild(table);
-    }
-
-    const PB_ORDER = ['5K', '10K', 'Half-Marathon', 'Marathon'];
-
-    function trophyIcon(earned) {
-      const ns = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('class', 'trophy' + (earned ? ' earned' : ''));
-      svg.setAttribute('aria-hidden', 'true');
-      svg.setAttribute('focusable', 'false');
-      ['M7 4h10v3a5 5 0 0 1-10 0V4z', 'M5 4H3v2a4 4 0 0 0 4 4M19 4h2v2a4 4 0 0 1-4 4', 'M10 15h4v3h2v2H8v-2h2z'].forEach(d => {
-        const path = document.createElementNS(ns, 'path');
-        path.setAttribute('d', d);
-        svg.appendChild(path);
-      });
-      return svg;
-    }
-
-    function countPbs(root) {
-      if (reducedMotion() || !('IntersectionObserver' in window)) return;
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          io.unobserve(entry.target);
-          const node = entry.target;
-          const target = Number(node.dataset.seconds);
-          const start = performance.now();
-          const duration = 900;
-          const step = () => {
-            const p = Math.min(1, (performance.now() - start) / duration);
-            const eased = 1 - Math.pow(1 - p, 3);
-            node.textContent = clock(Math.round(target * eased));
-            if (p < 1) setTimeout(step, 16);
-            else node.textContent = clock(target);
-          };
-          node.textContent = clock(0);
-          step();
-        });
-      }, { threshold: 0.5 });
-      root.querySelectorAll('[data-seconds]').forEach(node => io.observe(node));
-    }
-
-    function renderPbs(lang, t, D) {
-      const box = document.getElementById('pbs');
-      box.textContent = '';
-      const pb = D.pbs || { best: [], runs_checked: 0, runs_total: 0, complete: false };
-      setText('h-pbs', t.labels.pbs);
-      const grid = el('div', 'trophies');
-      PB_ORDER.forEach(name => {
-        const b = (pb.best || []).find(x => x && x.name === name);
-        const card = el('article', 'card trophy-card' + (b ? ' earned' : ''));
-        const head = el('div', 'trophy-head');
-        head.appendChild(trophyIcon(!!b));
-        head.appendChild(el('h3', null, t.labels.pb_names[name]));
-        card.appendChild(head);
-        if (b) {
-          const value = el('p', 'stat-value', clock(b.seconds));
-          value.dataset.seconds = String(b.seconds);
-          card.appendChild(value);
-          card.appendChild(el('p', 'meta', dateFmt(b.date, lang)));
-        } else {
-          card.appendChild(el('p', 'meta', t.labels.pb_none));
-        }
-        grid.appendChild(card);
-      });
-      box.appendChild(grid);
-      countPbs(grid);
-    }
-
-    function clock(sec) {
-      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = Math.round(sec % 60);
-      const mm = String(m).padStart(h ? 2 : 1, '0'), ss = String(s).padStart(2, '0');
-      return h ? h + ':' + mm + ':' + ss : mm + ':' + ss;
-    }
-
-    function render(lang) {
-      const t = T[lang];
-      const D = window.TRAINING_DATA;
-      destroyCharts();
-      document.documentElement.lang = lang;
-      document.title = t.meta.title;
-      document.querySelector('meta[name="description"]').setAttribute('content', t.meta.description);
-
-      SiteLang.renderButtons(document.getElementById('lang'), lang, switchLang);
-      renderThemeToggle(lang);
-      setText('back', t.back);
-      setText('note', t.note);
-      setText('title', t.title);
-      setText('lead', t.lead);
-      setText('footer', t.footer + ' © ' + new Date().getFullYear());
-      renderHow(t);
-      setText('h-monthly', t.labels.monthly);
-      setText('h-weekly', t.labels.weekly);
-      setText('h-mix', t.labels.mix);
-      setText('h-recent', t.labels.recent);
-      document.getElementById('empty').hidden = !!D;
-      setText('empty', t.labels.empty);
-      document.getElementById('dashboard').hidden = !D;
-      if (D) {
-        renderCredit(lang, t, D);
-        renderSummary(lang, t, D.totals);
-        renderMonthly(lang, t, D);
-        renderWeekly(lang, t, D);
-        renderMix(lang, t, D);
-        renderRecent(lang, t, D);
-        renderPbs(lang, t, D);
-      }
-      SiteLang.store(lang);
-      if (window.SiteMotion) SiteMotion.initTrainingDashboard();
-    }
-
-    const THEME_LABELS = {
-      en: ['Switch to light theme', 'Switch to dark theme'],
-      es: ['Cambiar a tema claro', 'Cambiar a tema oscuro'],
-      fr: ['Passer au thème clair', 'Passer au thème sombre']
-    };
-    const ICON_SUN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-    const ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-
-    function renderThemeToggle(lang) {
-      const btn = document.getElementById('theme-toggle');
-      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-      btn.innerHTML = isDark ? ICON_SUN : ICON_MOON;
-      const label = THEME_LABELS[lang][isDark ? 0 : 1];
-      btn.setAttribute('aria-label', label);
-      btn.title = label;
-      btn.onclick = () => {
-        const next = isDark ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        try { localStorage.setItem('site-theme', next); } catch (e) { /* storage unavailable */ }
-        if (typeof siteTrack === 'function') siteTrack('click/theme-' + next);
-        render(lang);
-      };
-    }
-
-    render(SiteLang.pick());
-  </script>
   <script>
     (function () {
       var start = Date.now();
