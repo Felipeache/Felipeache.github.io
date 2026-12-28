@@ -425,26 +425,6 @@ a.card.mini .chips { margin-top: auto; padding-top: 12px; }
 .row-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .row-card h3 { margin: 0 0 4px; }
 .row-card p { margin: 0; }
-#race-widgets { margin-bottom: 14px; text-align: center; }
-.race-grid { display: grid; gap: 12px; justify-content: center; grid-template-columns: repeat(auto-fit, 192px); }
-.race-card { display: flex; flex-direction: column; align-items: center; width: 192px; height: 192px; padding: 12px; line-height: 1.2; border-radius: 28px; background: var(--accent-soft); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
-.race-card h3 { margin: 0; color: #855c00; font-size: 0.86rem; line-height: 1.2; }
-:root[data-theme="dark"] .race-card h3 { color: #ffd35c; }
-.race-card p { margin: 0; }
-.race-card .meta { display: block; margin: 0; color: var(--text); font-weight: 500; font-size: 0.8rem; line-height: 1.2; }
-.race-card strong { font-variant-numeric: tabular-nums; }
-.race-card .race-days { margin: auto 0; }
-.race-days strong { display: block; font-size: 2.4rem; line-height: 1; letter-spacing: -0.02em; color: var(--accent); }
-.race-time { align-self: stretch; padding: 3px 8px; border-radius: 16px; background: color-mix(in srgb, var(--surface) 85%, transparent); text-align: center; }
-p.race-time[aria-hidden] { font-size: 1.6rem; line-height: 1.4; }
-.race-time strong { display: block; color: var(--text); font-size: 1.15rem; }
-.race-card { position: relative; overflow: hidden; isolation: isolate; }
-.race-card::before, .race-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16%; z-index: -1; background: var(--accent); opacity: 0.09; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q30 4 60 20T120 20V40H0Z'/%3E%3C/svg%3E") 0 0 / 120px 100% repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q30 4 60 20T120 20V40H0Z'/%3E%3C/svg%3E") 0 0 / 120px 100% repeat-x; animation: race-wave 16s linear infinite; }
-.race-card::after { height: 11%; background: var(--accent-2); animation-duration: 24s; animation-direction: reverse; }
-@keyframes race-wave { to { -webkit-mask-position: 120px 0; mask-position: 120px 0; } }
-@media (prefers-reduced-motion: reduce) { .race-card::before, .race-card::after { animation: none; } }
-.race-card .race-clock { margin-bottom: 4px; color: var(--text); font-size: 1rem; }
-
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; gap: 40px; } }
 .about-text p { font-size: 1.05rem; }
@@ -473,13 +453,12 @@ p.race-time[aria-hidden] { font-size: 1.6rem; line-height: 1.4; }
   color: var(--text);
   opacity: 0.85;
 }
-.hero-langs { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 10px; font-size: 0.85rem; color: var(--muted); text-decoration: none; letter-spacing: 0.01em; }
-.hero-langs:hover { color: var(--accent); }
-.hero-langs-label { display: none; }
-.hero-lang { white-space: nowrap; }
-.hero-lang strong { color: var(--muted); font-weight: 500; }
+.hero-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.88rem; color: var(--text); text-decoration: none; }
+.hero-langs-label { font-weight: 700; color: var(--accent-2); }
+.hero-lang { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); white-space: nowrap; }
+.hero-langs:hover .hero-lang { border-color: var(--accent); }
+.hero-lang svg { width: 18px; height: 12px; border-radius: 2px; }
 .hero-lang-level { color: var(--muted); }
-.hero-lang .sep { margin-left: 8px; color: var(--border); }
 .lang-grid { padding-top: 14px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
 .lang-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; padding: 18px; background: var(--bg); }
 .lang-card h3 { margin: 0; font-size: 1.15rem; }
@@ -507,7 +486,6 @@ p.race-time[aria-hidden] { font-size: 1.6rem; line-height: 1.4; }
 </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a1116ae4-e920-4ce0-a14b-6a8459cb377e"></script>
   <script src="assets/analytics.js"></script>
-  <script src="data/training.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -532,7 +510,7 @@ p.race-time[aria-hidden] { font-size: 1.6rem; line-height: 1.4; }
             <h1>Luis Felipe Henao</h1>
             <p class="role" id="role">Senior Data Engineer</p>
             <p class="stack" id="stack">GCP · BigQuery · Spark · Apache Airflow / Cloud Composer</p>
-            <a class="hero-langs" id="hero-langs" href="#languages" aria-label="Languages"><span class="hero-lang"><strong>ES native</strong><span class="sep">·</span></span><span class="hero-lang"><strong>FR C1</strong><span class="sep">·</span></span><span class="hero-lang"><strong>EN C1</strong><span class="sep">·</span></span><span class="hero-lang"><strong>IT A1</strong></span></a>
+            <a class="hero-langs" id="hero-langs" href="#languages"><span class="hero-langs-label">I speak</span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#AA151B"></rect><rect y="10" width="60" height="20" fill="#F1BF00"></rect></svg><span>Spanish</span><span class="hero-lang-level">· native</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#002395"></rect><rect x="20" width="20" height="40" fill="#fff"></rect><rect x="40" width="20" height="40" fill="#ED2939"></rect></svg><span>French</span><span class="hero-lang-level">· C1</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#012169"></rect><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"></path><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="3"></path><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"></path><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"></path></svg><span>English</span><span class="hero-lang-level">· C1</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#009246"></rect><rect x="20" width="20" height="40" fill="#fff"></rect><rect x="40" width="20" height="40" fill="#CE2B37"></rect></svg><span>Italian</span><span class="hero-lang-level">· A1</span></span></a>
             <p class="badge" id="badge">Google Cloud Certified · Professional Cloud Architect</p>
             <p class="summary" id="summary">Senior Data Engineer at LiveRamp in Paris, building and operating batch data platforms on Google Cloud Platform: BigQuery, Cloud Composer / Apache Airflow, Dataflow, Spark, and Cloud Storage. Redesigned customer file ETL/ELT pipelines to cut end-to-end processing and delivery latency by ~80%, and shipped a multi-agent, human-in-the-loop review flow that compressed a 4-week approval cycle to 2 days. Google Cloud Professional Cloud Architect and Airflow-certified; French and English C1, Spanish native, Italian A1.</p>
           </div>
@@ -561,7 +539,6 @@ p.race-time[aria-hidden] { font-size: 1.6rem; line-height: 1.4; }
     </section><section id="personal">
       <div class="wrap" data-reveal="">
         <p class="eyebrow" id="personal-title">Beyond work</p>
-        <div id="race-widgets"><div class="race-grid"><article class="race-card" data-race="half"><h3>Paris Half Marathon</h3><p class="meta">7 March 2027</p><p class="race-days"><strong data-live="">–</strong><span class="meta">days to go</span></p><p class="race-clock"><strong data-live="">–</strong></p><p class="race-time"><strong data-live="">–</strong><span class="meta">predicted time</span></p></article><article class="race-card" data-race="marathon"><h3>Paris Marathon</h3><p class="meta">4 April 2027</p><p class="race-days"><strong data-live="">–</strong><span class="meta">days to go</span></p><p class="race-clock"><strong data-live="">–</strong></p><p class="race-time"><strong data-live="">–</strong><span class="meta">predicted time</span></p></article><article class="race-card"><h3>My yearly run total</h3><p class="race-days"><strong data-live="">–</strong><span class="meta">km run in 2026</span></p><p class="race-time" aria-hidden="true">🏃💨</p></article></div></div>
         <div id="personal-grid"><div class="row-card"><div><h3>Training dashboard</h3><p class="meta">Personal bests, my road to the Paris Marathon 2027 and week-by-week training, from Garmin and Strava. A small pipeline for my own data.</p></div><a class="btn" href="training.html">Open dashboard<span class="sr-only">: Training dashboard</span></a></div><div class="row-card"><div><h3>PDF Toolkit</h3><p class="meta">A private, offline Android app to merge, split, compress and protect PDFs. Built with Kotlin and Jetpack Compose.</p></div><a class="btn" href="projects/pdf-toolkit.html">View app and download<span class="sr-only">: PDF Toolkit</span></a></div></div>
       </div>
     </section><section id="skills" class="band">
@@ -653,7 +630,7 @@ const SiteLang = (() => {
     });
   }
 
-  return { LANGS, NAMES, pick, store, renderButtons };
+  return { LANGS, NAMES, FLAGS, pick, store, renderButtons };
 })();
 </script>
   <script>
@@ -873,7 +850,6 @@ const SiteLang = (() => {
         },
         "personal": {
           "title": "Beyond work",
-          "races": {"half": "Paris Half Marathon", "halfDate": "7 March 2027", "marathon": "Paris Marathon", "marathonDate": "4 April 2027", "days": "days to go", "day": "day to go", "raceDay": "Race day", "done": "Done", "predicted": "predicted time", "yearTitle": "My yearly run total", "km": "km run in"},
           "link": "Open dashboard",
           "items": [
             {
@@ -918,6 +894,7 @@ const SiteLang = (() => {
         "languages": {
           "title": "Languages",
           "heroLabel": "Languages",
+          "speak": "I speak",
           "items": [
             {
               "code": "es",
@@ -1176,7 +1153,6 @@ const SiteLang = (() => {
         },
         "personal": {
           "title": "Más allá del trabajo",
-          "races": {"half": "Media maratón de París", "halfDate": "7 de marzo de 2027", "marathon": "Maratón de París", "marathonDate": "4 de abril de 2027", "days": "días restantes", "day": "día restante", "raceDay": "Día de carrera", "done": "Terminada", "predicted": "tiempo previsto", "yearTitle": "Mi total anual corriendo", "km": "km corridos en"},
           "link": "Abrir panel",
           "items": [
             {
@@ -1221,6 +1197,7 @@ const SiteLang = (() => {
         "languages": {
           "title": "Idiomas",
           "heroLabel": "Idiomas",
+          "speak": "Hablo",
           "items": [
             {
               "code": "es",
@@ -1479,7 +1456,6 @@ const SiteLang = (() => {
         },
         "personal": {
           "title": "Au-delà du travail",
-          "races": {"half": "Semi-marathon de Paris", "halfDate": "7 mars 2027", "marathon": "Marathon de Paris", "marathonDate": "4 avril 2027", "days": "jours restants", "day": "jour restant", "raceDay": "Jour de course", "done": "Terminé", "predicted": "temps prévu", "yearTitle": "Mon total annuel couru", "km": "km courus en"},
           "link": "Ouvrir le tableau de bord",
           "items": [
             {
@@ -1524,6 +1500,7 @@ const SiteLang = (() => {
         "languages": {
           "title": "Langues",
           "heroLabel": "Langues",
+          "speak": "Je parle",
           "items": [
             {
               "code": "es",
@@ -1797,83 +1774,7 @@ const SiteLang = (() => {
       grid.appendChild(minis);
     }
 
-    const RACES = [
-      { key: 'half', date: '2027-03-07', start: '2027-03-07T08:00:00+01:00' },
-      { key: 'marathon', date: '2027-04-04', start: '2027-04-04T08:00:00+02:00' }
-    ];
-
-    function raceTime(seconds) {
-      if (!seconds) return '–';
-      const pad = n => String(n).padStart(2, '0');
-      return Math.floor(seconds / 3600) + ':' + pad(Math.floor(seconds % 3600 / 60)) + ':' + pad(seconds % 60);
-    }
-
-    function raceFigure(className, value, label) {
-      const box = el('p', className);
-      const number = el('strong', null, value);
-      number.dataset.live = '';
-      box.append(number, el('span', 'meta', label));
-      return box;
-    }
-
-    // Countdown to an 08:00 Paris start: whole days, then hours, minutes and seconds.
-    function tickRaces() {
-      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
-      const pad = n => String(n).padStart(2, '0');
-      document.querySelectorAll('.race-card[data-race]').forEach(card => {
-        const race = RACES.find(r => r.key === card.dataset.race);
-        const labels = card.raceLabels;
-        const left = Math.max(0, Math.floor((Date.parse(race.start) - new Date().getTime()) / 1000));
-        const days = Math.floor(left / 86400);
-        const [number, label] = card.querySelectorAll('.race-days > *');
-        const clock = card.querySelector('.race-clock');
-        number.textContent = left ? String(days) : today === race.date ? '🏁' : '✓';
-        label.textContent = !left ? (today === race.date ? labels.raceDay : labels.done) : days === 1 ? labels.day : labels.days;
-        clock.hidden = !left;
-        clock.firstChild.textContent = pad(Math.floor(left % 86400 / 3600)) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60);
-      });
-    }
-    setInterval(tickRaces, 1000);
-
-    function yearCard(labels) {
-      const data = window.TRAINING_DATA || {};
-      const year = Number(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric' }).format(new Date()));
-      const total = data.year || {};
-      // A new year starts at zero until the first sync of that year.
-      const km = total.year === year ? total.run_km : total.year ? 0 : null;
-      const locale = document.documentElement.lang || 'en';
-      const card = el('article', 'race-card');
-      const runner = el('p', 'race-time', '🏃💨');
-      runner.setAttribute('aria-hidden', 'true');
-      card.append(el('h3', null, labels.yearTitle),
-        raceFigure('race-days', km == null ? '–' : Math.round(km).toLocaleString(locale), labels.km + ' ' + year),
-        runner);
-      return card;
-    }
-
-    function renderRaces(t) {
-      const labels = t.personal.races;
-      const predictions = (window.TRAINING_DATA || {}).predictions || {};
-      const grid = el('div', 'race-grid');
-      RACES.forEach(race => {
-        const card = el('article', 'race-card');
-        card.dataset.race = race.key;
-        card.raceLabels = labels;
-        const clock = el('p', 'race-clock');
-        const digits = el('strong');
-        digits.dataset.live = '';
-        clock.appendChild(digits);
-        card.append(el('h3', null, labels[race.key]), el('p', 'meta', labels[race.key + 'Date']), raceFigure('race-days', '', ''), clock,
-          raceFigure('race-time', raceTime(predictions[race.key]), labels.predicted));
-        grid.appendChild(card);
-      });
-      grid.appendChild(yearCard(labels));
-      document.getElementById('race-widgets').replaceChildren(grid);
-      tickRaces();
-    }
-
     function renderPersonal(t) {
-      renderRaces(t);
       const grid = document.getElementById('personal-grid');
       grid.textContent = '';
       t.personal.items.forEach(item => {
@@ -1911,19 +1812,19 @@ const SiteLang = (() => {
       return item.cefr ? word + ' · ' + item.cefr : word;
     }
 
+    const ITALIAN_FLAG = '<svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#CE2B37"/></svg>';
+
     function renderHeroLangs(t) {
       const row = document.getElementById('hero-langs');
       row.textContent = '';
-      row.setAttribute('aria-label', t.languages.heroLabel);
-      const shown = t.languages.items.filter(item => item.hero);
-      shown.forEach((item, i) => {
-        const span = el('span', 'hero-lang');
-        const short = item.cefr
-          ? item.code.toUpperCase() + ' ' + item.cefr
-          : item.code.toUpperCase() + ' ' + item.level.toLowerCase();
-        span.appendChild(el('strong', null, short));
-        if (i < shown.length - 1) span.appendChild(el('span', 'sep', '·'));
-        row.appendChild(span);
+      // The visible text is the link's name, so screen readers hear the languages too.
+      row.removeAttribute('aria-label');
+      row.appendChild(el('span', 'hero-langs-label', t.languages.speak));
+      t.languages.items.filter(item => item.hero).forEach(item => {
+        const pill = el('span', 'hero-lang');
+        pill.innerHTML = item.code === 'it' ? ITALIAN_FLAG : SiteLang.FLAGS[item.code];
+        pill.append(el('span', null, item.name), el('span', 'hero-lang-level', '· ' + (item.cefr || item.level.toLowerCase())));
+        row.appendChild(pill);
       });
     }
 
