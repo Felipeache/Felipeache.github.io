@@ -147,6 +147,23 @@ footer { padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; border-to
 .detail .tag { margin-bottom: 12px; }
 .detail { padding: 32px 0 40px; border-top: none; }
 .detail h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); }
+.shot { margin: 24px 0; text-align: center; }
+.shot img { display: block; width: 270px; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--border); border-radius: 24px; }
+.shot figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 40px; align-items: start; }
+.intro .shot { margin: 0; }
+@media (max-width: 720px) { .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 20px; }
+.badges li { margin: 0; padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 0.85rem; color: var(--accent-2); }
+.badges li::before { content: "✓ "; }
+.verify summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.verify summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.copy-row { display: flex; align-items: flex-start; gap: 8px; }
+.copy-row code { flex: 1; min-width: 0; }
+.copy { flex: 0 0 auto; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--accent); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; list-style: none; padding: 0; }
+.features li { margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .detail .lead { font-size: 1.1rem; color: var(--muted); max-width: 680px; }
 .detail h2 { font-size: 1.25rem; margin-top: 32px; }
 .detail ol { padding-left: 1.4rem; }
@@ -268,10 +285,19 @@ h2 { color: var(--accent); }
     <section class="detail">
       <div class="wrap">
         <a class="back" id="back" href="../index.html#personal"></a>
-        <span class="tag" id="note"></span>
-        <h1 id="title"></h1>
-        <p class="lead" id="lead"></p>
-        <div id="download"></div>
+        <div class="intro">
+          <div class="intro-text">
+            <span class="tag" id="note"></span>
+            <h1 id="title"></h1>
+            <p class="lead" id="lead"></p>
+            <ul class="badges" id="badges"></ul>
+            <div id="download"></div>
+          </div>
+          <figure class="shot">
+            <img id="shot" src="../assets/pdf-toolkit-home.png" width="270" height="600" alt="">
+            <figcaption id="shot-caption"></figcaption>
+          </figure>
+        </div>
         <div id="sections"></div>
         <div id="impact"></div>
         <p class="note" id="private-note"></p>
@@ -340,8 +366,12 @@ const SiteLang = (() => {
     "back": "← Back to home",
     "note": "Personal project",
     "title": "PDF Toolkit",
-    "lead": "An Android app with the everyday PDF tools. It works offline: your files never leave the phone.",
+    "lead": "An Android app with the everyday PDF tools. It works offline and collects no information about you: your files stay on your phone.",
+    "badges": ["Works offline", "No permissions", "No account", "Android 8.0+"],
+    "screenshot": {"alt": "PDF Toolkit home screen with the Merge, Split and Organize pages tools", "caption": "Home screen, version 1.3"},
     "download": {
+      "copy": "Copy",
+      "copied": "Copied",
       "button": "Download APK (version 1.3)",
       "size": "About 20 MB · Android 8.0 or newer",
       "verifyHeading": "Verify the download",
@@ -368,7 +398,7 @@ const SiteLang = (() => {
     "sections": [
       {
         "heading": "Why offline",
-        "text": "Many PDF tools ask you to upload your documents to a website. This app does the work on the phone itself and does not ask for internet permission."
+        "text": "Many PDF tools ask you to upload your documents to a website. This app does the work on the phone itself. It does not ask for internet permission, so it cannot send anything anywhere: no account, no tracking, and your files and results stay on your device."
       },
       {
         "heading": "What it does",
@@ -409,8 +439,12 @@ const SiteLang = (() => {
     "back": "← Volver al inicio",
     "note": "Proyecto personal",
     "title": "PDF Toolkit",
-    "lead": "Una app Android con las herramientas PDF del día a día. Funciona sin conexión: tus archivos no salen del teléfono.",
+    "lead": "Una app Android con las herramientas PDF del día a día. Funciona sin conexión y no recoge ninguna información sobre ti: tus archivos se quedan en tu teléfono.",
+    "badges": ["Funciona sin conexión", "Sin permisos", "Sin cuenta", "Android 8.0+"],
+    "screenshot": {"alt": "Pantalla de inicio de PDF Toolkit con las herramientas para unir, dividir y organizar páginas", "caption": "Pantalla de inicio, versión 1.3 (app en inglés)"},
     "download": {
+      "copy": "Copiar",
+      "copied": "Copiado",
       "button": "Descargar APK (versión 1.3)",
       "size": "Unos 20 MB · Android 8.0 o superior",
       "verifyHeading": "Verifica la descarga",
@@ -437,7 +471,7 @@ const SiteLang = (() => {
     "sections": [
       {
         "heading": "Por qué sin conexión",
-        "text": "Muchas herramientas PDF piden subir tus documentos a un sitio web. Esta app hace el trabajo en el propio teléfono y no pide permiso de internet."
+        "text": "Muchas herramientas PDF te piden subir tus documentos a una web. Esta app hace el trabajo en el propio teléfono. No pide permiso de internet, así que no puede enviar nada: sin cuenta, sin seguimiento, y tus archivos y resultados se quedan en tu dispositivo."
       },
       {
         "heading": "Qué hace",
@@ -478,8 +512,12 @@ const SiteLang = (() => {
     "back": "← Retour à l'accueil",
     "note": "Projet personnel",
     "title": "PDF Toolkit",
-    "lead": "Une application Android avec les outils PDF du quotidien. Elle fonctionne hors ligne : vos fichiers ne quittent jamais le téléphone.",
+    "lead": "Une application Android avec les outils PDF du quotidien. Elle fonctionne hors ligne et ne collecte aucune information sur vous : vos fichiers restent sur votre téléphone.",
+    "badges": ["Fonctionne hors ligne", "Aucune autorisation", "Sans compte", "Android 8.0+"],
+    "screenshot": {"alt": "Écran d'accueil de PDF Toolkit avec les outils pour fusionner, diviser et organiser les pages", "caption": "Écran d'accueil, version 1.3 (application en anglais)"},
     "download": {
+      "copy": "Copier",
+      "copied": "Copié",
       "button": "Télécharger l'APK (version 1.3)",
       "size": "Environ 20 Mo · Android 8.0 ou plus récent",
       "verifyHeading": "Vérifier le téléchargement",
@@ -506,7 +544,7 @@ const SiteLang = (() => {
     "sections": [
       {
         "heading": "Pourquoi hors ligne",
-        "text": "Beaucoup d'outils PDF demandent d'envoyer vos documents sur un site web. Cette application fait le travail sur le téléphone et ne demande pas l'accès à internet."
+        "text": "Beaucoup d'outils PDF demandent d'envoyer vos documents vers un site web. Cette application fait le travail sur le téléphone. Elle ne demande pas l'accès à Internet, elle ne peut donc rien envoyer : pas de compte, pas de suivi, et vos fichiers et résultats restent sur votre appareil."
       },
       {
         "heading": "Ce qu'elle fait",
@@ -668,6 +706,7 @@ const SiteLang = (() => {
       }
       if (s.items) {
         const ul = document.createElement('ul');
+        ul.className = 'features';
         s.items.forEach(item => {
           const li = document.createElement('li');
           li.textContent = item;
@@ -695,10 +734,29 @@ const SiteLang = (() => {
       const button = el('a', 'btn', d.button);
       button.href = '../assets/PdfToolkit-1.3.apk';
       button.setAttribute('download', '');
-      const card = el('div', 'card md5-box');
-      card.append(el('h2', null, d.verifyHeading), el('p', null, d.verify));
-      card.append(el('p', 'meta', d.expected), el('code', null, d.md5), el('p', 'meta', d.expectedSha), el('code', null, d.sha256));
-      d.commands.forEach(([os, command]) => card.append(el('p', 'meta', os), el('code', null, command)));
+      const card = el('details', 'card md5-box verify');
+      card.append(el('summary', null, d.verifyHeading), el('p', null, d.verify));
+      const copyable = (label, text) => {
+        const row = el('div', 'copy-row');
+        const copy = el('button', 'copy', d.copy);
+        copy.type = 'button';
+        copy.setAttribute('aria-label', d.copy + ': ' + label);
+        const code = el('code', null, text);
+        copy.addEventListener('click', () => {
+          // Clipboard access can be refused; then select the text so it can be copied by hand.
+          const select = () => window.getSelection().selectAllChildren(code);
+          if (!navigator.clipboard) { select(); return; }
+          navigator.clipboard.writeText(text).then(() => {
+            copy.textContent = d.copied;
+            setTimeout(() => { copy.textContent = d.copy; }, 1500);
+          }, select);
+        });
+        row.append(code, copy);
+        card.append(el('p', 'meta', label), row);
+      };
+      copyable(d.expected, d.md5);
+      copyable(d.expectedSha, d.sha256);
+      d.commands.forEach(([os, command]) => copyable(os, command));
       box.append(button, el('p', 'meta', d.size), card);
     }
 
@@ -714,11 +772,15 @@ const SiteLang = (() => {
       setText('note', t.note);
       setText('title', t.title);
       setText('lead', t.lead);
+      document.getElementById('badges').replaceChildren(...t.badges.map(text => el('li', null, text)));
+      document.getElementById('shot').alt = t.screenshot.alt;
+      setText('shot-caption', t.screenshot.caption);
       renderDownload(t.download);
 
       const sections = document.getElementById('sections');
       sections.textContent = '';
-      t.sections.forEach(s => sections.appendChild(renderSection(s)));
+      // The section with the feature list goes first.
+      [...t.sections].sort((a, b) => !!b.items - !!a.items).forEach(s => sections.appendChild(renderSection(s)));
 
       const impact = document.getElementById('impact');
       impact.textContent = '';

@@ -79,7 +79,7 @@ How it works:
 - Recovery data (sleep, HRV, resting heart rate, stress) goes only to `athlete-private.js`, which is gitignored. The Recovery card appears only where that file exists. The snapshot `athlete-activities.json` is gitignored too: never commit it.
 - `.github/workflows/athlete-sync.yml` runs daily at 20:30 UTC and commits `data/athlete.js`. It needs the `GARMIN_API_KEY` secret (a Garmin Connect personal API key).
 - On your own computer, `athlete.command` refreshes both files and opens the page. The key is read from `~/.config/garmin/connect-personal-api-key`.
-- `scripts/sync_strava.py` still writes `data/training.js`, for the personal bests here and the widgets on the home page. Routes, maps, coordinates and activity names are never saved.
+- `scripts/sync_strava.py` still writes `data/training.js`, for the personal bests on `training.html`. Routes, maps, coordinates and activity names are never saved.
 - `.github/workflows/strava-sync.yml` runs it once a day at 20:00 UTC.
 
 One-time setup:
@@ -120,7 +120,7 @@ python3 scripts/prerender.py   # needs Google Chrome; set CHROME to override the
 
 ## Languages
 
-Spoken languages appear twice: a short row in the hero (the three strong languages, linking down) and a Languages section (all four, one card each with a level pill and a decorative five-segment indicator). Both are rendered from `T.*.languages` in `index.html`: each item has its own-language name, the page-language name, a level word, an optional CEFR code (`cefr`), the indicator value (`bar`) and whether it shows in the hero (`hero`). Order is fixed (Spanish, French, English, Italian), the same as the CVs. Levels are self-assessed, so keep the site, the CVs and LinkedIn wording the same. Hovering (or tapping) a card shows a greeting bubble in that card's language, from `hello`.
+Spoken languages appear twice: a row of flag pills in the hero under "I speak" (the languages with `hero: true`, linking down) and a Languages section (all four, one card each with a level pill and a decorative five-segment indicator). Both are rendered from `T.*.languages` in `index.html`: each item has its own-language name, the page-language name, a level word, an optional CEFR code (`cefr`), the indicator value (`bar`) and whether it shows in the hero (`hero`). Order is fixed (Spanish, French, English, Italian), the same as the CVs. Levels are self-assessed, so keep the site, the CVs and LinkedIn wording the same. Hovering (or tapping) a card shows a greeting bubble in that card's language, from `hello`.
 
 ## CV downloads
 
