@@ -2881,6 +2881,16 @@
       "tags": [
         "Actualité"
       ]
+    },
+    "598061ac-da1b-4677-ad2d-a6ff881f8c06": {
+      "line": "7",
+      "first_seen": "2026-12-28",
+      "severity": "perturbed",
+      "title": "Métro 7 : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation  .",
+      "tags": [
+        "Actualité"
+      ]
     }
   }
 }
