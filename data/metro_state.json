@@ -2049,6 +2049,56 @@
       "14": {
         "disrupted": false
       }
+    },
+    "2026-12-29": {
+      "1": {
+        "disrupted": false
+      },
+      "2": {
+        "disrupted": false
+      },
+      "3": {
+        "disrupted": false
+      },
+      "3bis": {
+        "disrupted": false
+      },
+      "4": {
+        "disrupted": false
+      },
+      "5": {
+        "disrupted": false
+      },
+      "6": {
+        "disrupted": false
+      },
+      "7": {
+        "disrupted": false
+      },
+      "7bis": {
+        "disrupted": false
+      },
+      "8": {
+        "disrupted": false
+      },
+      "9": {
+        "disrupted": false
+      },
+      "10": {
+        "disrupted": false
+      },
+      "11": {
+        "disrupted": false
+      },
+      "12": {
+        "disrupted": true
+      },
+      "13": {
+        "disrupted": false
+      },
+      "14": {
+        "disrupted": false
+      }
     }
   },
   "disruptions": {
@@ -2888,6 +2938,16 @@
       "severity": "perturbed",
       "title": "Métro 7 : Incident d'exploitation - Trafic perturbé",
       "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "929bc86a-1403-4cfc-91dd-2a6690f4ae26": {
+      "line": "12",
+      "first_seen": "2026-12-29",
+      "severity": "blocked",
+      "title": "Métro 12 : Métro en panne - Trafic interrompu",
+      "body": "Le trafic est interrompu entre Jules Joffrin et Porte de La Chapelle et perturbé sur le reste de la ligne en raison d'un métro en panne à Porte de La Chapelle.\nReprise estimée : 14:30.\nVeuillez emprunter des itinéraires alternatifs et vous rapprocher des agents RATP.",
       "tags": [
         "Actualité"
       ]
