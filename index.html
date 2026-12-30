@@ -411,7 +411,10 @@ nav.main-nav a { white-space: nowrap; }
 main:focus { outline: none; }
 .intro { font-size: 1.2rem; max-width: 640px; }
 .life { max-width: 640px; color: var(--muted); }
-.hero .role { margin: 16px 0 0; font-size: 0.95rem; }
+.hero .role { margin: 16px 0 8px; font-size: 0.95rem; }
+.hero-certs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 0.88rem; }
+.hero-certs-label { color: var(--muted); }
+.hero-tick { color: var(--accent-2); font-weight: 700; }
 .now { margin-top: 32px; padding: 14px 18px; border-left: 3px solid var(--accent-2); background: var(--surface); border-radius: var(--radius); }
 .now p { margin: 0; }
 .now .eyebrow { margin-bottom: 4px; }
@@ -462,7 +465,8 @@ main:focus { outline: none; }
             <p class="intro" id="intro">A data engineer in Paris. I build pipelines and tools that make operations easier for the people who rely on them.</p>
             <p class="life" id="life">Away from the keyboard you'll find me running, riding, lifting or swimming, and these days training for my second marathon: Paris 2027. Come say hola.</p>
             <p class="hero-langs" id="hero-langs"><span class="hero-langs-label">I speak</span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#AA151B"></rect><rect y="10" width="60" height="20" fill="#F1BF00"></rect></svg><span>Spanish</span><span class="hero-lang-level">· native</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#002395"></rect><rect x="20" width="20" height="40" fill="#fff"></rect><rect x="40" width="20" height="40" fill="#ED2939"></rect></svg><span>French</span><span class="hero-lang-level">· C1</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#012169"></rect><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"></path><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="3"></path><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"></path><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"></path></svg><span>English</span><span class="hero-lang-level">· C1</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#009246"></rect><rect x="20" width="20" height="40" fill="#fff"></rect><rect x="40" width="20" height="40" fill="#CE2B37"></rect></svg><span>Italian</span><span class="hero-lang-level">· A1</span></span></p>
-            <p class="role" id="role">Senior Data Engineer at LiveRamp · Google Cloud Professional Cloud Architect</p>
+            <p class="role" id="role">Senior Data Engineer at LiveRamp</p>
+            <p class="hero-certs" id="hero-certs"><span class="hero-certs-label">Google Cloud certified:</span><span class="hero-lang"><span class="hero-tick" aria-hidden="true">✓</span><span>Cloud Architect</span></span><span class="hero-lang"><span class="hero-tick" aria-hidden="true">✓</span><span>Generative AI Leader</span></span></p>
           </div>
           <img class="avatar" src="assets/photo.jpg" width="168" height="168" alt="Portrait of Luis Felipe Henao">
         </div>
@@ -563,7 +567,12 @@ const SiteLang = (() => {
           "greeting": "Hola, I'm Felipe.",
           "intro": "A data engineer in Paris. I build pipelines and tools that make operations easier for the people who rely on them.",
           "life": "Away from the keyboard you'll find me running, riding, lifting or swimming, and these days training for my second marathon: Paris 2027. Come say hola.",
-          "role": "Senior Data Engineer at LiveRamp · Google Cloud Professional Cloud Architect"
+          "role": "Senior Data Engineer at LiveRamp",
+          "certifiedLabel": "Google Cloud certified:",
+          "certs": [
+            "Cloud Architect",
+            "Generative AI Leader"
+          ]
         },
         "now": {
           "title": "Now · December 2026",
@@ -737,7 +746,12 @@ const SiteLang = (() => {
           "greeting": "Hola, soy Felipe.",
           "intro": "Ingeniero de datos en París. Construyo pipelines y herramientas que facilitan las operaciones a quienes dependen de ellas.",
           "life": "Lejos del teclado me encontrarás corriendo, pedaleando, levantando pesas o nadando, y estos días preparando mi segundo maratón: París 2027. Ven a decir hola.",
-          "role": "Ingeniero de Datos Senior en LiveRamp · Google Cloud Professional Cloud Architect"
+          "role": "Ingeniero de Datos Senior en LiveRamp",
+          "certifiedLabel": "Certificaciones Google Cloud:",
+          "certs": [
+            "Cloud Architect",
+            "Generative AI Leader"
+          ]
         },
         "now": {
           "title": "Ahora · diciembre de 2026",
@@ -911,7 +925,12 @@ const SiteLang = (() => {
           "greeting": "Hola, moi c'est Felipe.",
           "intro": "Ingénieur data à Paris. Je construis des pipelines et des outils qui simplifient les opérations pour celles et ceux qui en dépendent.",
           "life": "Loin du clavier, je cours, je roule, je soulève de la fonte ou je nage, et en ce moment je prépare mon deuxième marathon : Paris 2027. Venez dire hola.",
-          "role": "Ingénieur Data Senior chez LiveRamp · Google Cloud Professional Cloud Architect"
+          "role": "Ingénieur Data Senior chez LiveRamp",
+          "certifiedLabel": "Certifié Google Cloud :",
+          "certs": [
+            "Cloud Architect",
+            "Generative AI Leader"
+          ]
         },
         "now": {
           "title": "En ce moment · décembre 2026",
@@ -1167,6 +1186,19 @@ const SiteLang = (() => {
       return box;
     }
 
+    function renderHeroCerts(t) {
+      const row = document.getElementById('hero-certs');
+      row.textContent = '';
+      row.appendChild(el('span', 'hero-certs-label', t.hero.certifiedLabel));
+      t.hero.certs.forEach(name => {
+        const pill = el('span', 'hero-lang');
+        const tick = el('span', 'hero-tick', '✓');
+        tick.setAttribute('aria-hidden', 'true');
+        pill.append(tick, el('span', null, name));
+        row.appendChild(pill);
+      });
+    }
+
     function renderWork(t) {
       setText('work-title', t.work.title);
       setText('work-note', t.work.note);
@@ -1237,6 +1269,7 @@ const SiteLang = (() => {
       setText('skip-link', t.skip);
       ['greeting', 'intro', 'life', 'role'].forEach(key => setText(key, t.hero[key]));
       renderHeroLangs(t);
+      renderHeroCerts(t);
       setText('now-title', t.now.title);
       setText('now-text', t.now.text);
       renderWork(t);
