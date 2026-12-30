@@ -2111,7 +2111,7 @@
         "disrupted": false
       },
       "3bis": {
-        "disrupted": false
+        "disrupted": true
       },
       "4": {
         "disrupted": false
@@ -2123,7 +2123,7 @@
         "disrupted": false
       },
       "7": {
-        "disrupted": false
+        "disrupted": true
       },
       "7bis": {
         "disrupted": false
@@ -2144,7 +2144,7 @@
         "disrupted": false
       },
       "13": {
-        "disrupted": false
+        "disrupted": true
       },
       "14": {
         "disrupted": false
@@ -2998,6 +2998,36 @@
       "severity": "blocked",
       "title": "Métro 12 : Métro en panne - Trafic interrompu",
       "body": "Le trafic est interrompu entre Jules Joffrin et Porte de La Chapelle et perturbé sur le reste de la ligne en raison d'un métro en panne à Porte de La Chapelle.\nReprise estimée : 14:30.\nVeuillez emprunter des itinéraires alternatifs et vous rapprocher des agents RATP.",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "6678be21-3257-4e16-b6d9-49788296e93b": {
+      "line": "3bis",
+      "first_seen": "2026-12-30",
+      "severity": "perturbed",
+      "title": "Métro 3B : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison d'un incident d'exploitation  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "20e32c15-5a75-45b3-9893-1cf3a9546949": {
+      "line": "7",
+      "first_seen": "2026-12-30",
+      "severity": "perturbed",
+      "title": "Métro 7 : Incident d'exploitation - Trafic perturbé",
+      "body": "Le trafic est perturbé entre La Courneuve - 8 Mai 1945 et Mairie d'Ivry vers Mairie d'Ivry et Villejuif - Louis Aragon en raison d'un incident d'exploitation  .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "36ebc6e4-0d0c-46b6-a8f9-83da192ef9a5": {
+      "line": "13",
+      "first_seen": "2026-12-30",
+      "severity": "perturbed",
+      "title": "Métro 13 : Ajustement de l'intervalle entre les trains - Trains stationnent",
+      "body": "Des trains stationnent entre Brochant et La Fourche vers Châtillon - Montrouge en raison d'un ajustement de l'intervalle entre les trains à La Fourche .",
       "tags": [
         "Actualité"
       ]
