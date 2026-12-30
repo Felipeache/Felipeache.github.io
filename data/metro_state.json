@@ -2108,7 +2108,7 @@
         "disrupted": false
       },
       "3": {
-        "disrupted": false
+        "disrupted": true
       },
       "3bis": {
         "disrupted": true
@@ -3028,6 +3028,16 @@
       "severity": "perturbed",
       "title": "Métro 13 : Ajustement de l'intervalle entre les trains - Trains stationnent",
       "body": "Des trains stationnent entre Brochant et La Fourche vers Châtillon - Montrouge en raison d'un ajustement de l'intervalle entre les trains à La Fourche .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "4fd70a92-8f9b-4b08-b03b-a19144d6e2da": {
+      "line": "3",
+      "first_seen": "2026-12-30",
+      "severity": "perturbed",
+      "title": "Métro 3 : Ajustement de l'intervalle entre les trains - Trafic perturbé",
+      "body": "Le trafic est perturbé entre Pereire et Pont de Levallois – Bécon vers Pont de Levallois – Bécon en raison d'un ajustement de l'intervalle entre les trains entre Pereire et Pont de Levallois – Bécon .",
       "tags": [
         "Actualité"
       ]
