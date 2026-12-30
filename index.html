@@ -120,10 +120,10 @@ nav.main-nav a:hover { color: var(--accent); }
 .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .hero { padding: 64px 0 48px; border-top: none; }
-.hero .location { color: var(--muted); font-size: 0.95rem; }
+
 .hero h1 { font-size: clamp(2rem, 6vw, 3rem); }
 .role { font-size: 1.25rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
-.summary { max-width: 640px; font-size: 1.05rem; color: var(--muted); }
+
 .links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
 .btn {
   display: inline-block; padding: 10px 18px; border-radius: var(--radius);
@@ -136,9 +136,9 @@ nav.main-nav a:hover { color: var(--accent); }
   border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px;
   border-left: 3px solid var(--accent-2);
 }
-.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.grid > .card { margin-bottom: 0; display: flex; flex-direction: column; }
-.grid > .card > a { margin-top: auto; align-self: flex-start; }
+
+
+
 .card a.btn { padding: 10px 18px; }
 .card a.btn:hover { filter: brightness(1.08); }
 .card a { display: inline-block; padding: 8px 0; font-weight: 600; }
@@ -151,15 +151,15 @@ nav.main-nav a:hover { color: var(--accent); }
   display: inline-block; font-size: 0.78rem; padding: 2px 8px; margin-bottom: 8px;
   border-radius: 999px; background: var(--accent-soft); color: var(--accent-2);
 }
-.sub-title { margin-top: 20px; }
+
 footer { padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
 
-.back { display: block; margin: 24px 0 16px; font-size: 0.95rem; }
-.detail .tag { margin-bottom: 12px; }
-.detail { padding: 32px 0 40px; border-top: none; }
-.detail h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); }
-.detail .lead { font-size: 1.1rem; color: var(--muted); max-width: 680px; }
-.detail .note { font-size: 0.9rem; color: var(--muted); border-left: 3px solid var(--border); padding-left: 12px; margin-top: 24px; }
+
+
+
+
+
+
 
 @media (max-width: 480px) {
   .wrap { padding: 0 16px; }
@@ -178,56 +178,38 @@ main.is-swapping { opacity: 0; }
 
 .site-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12); }
 
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0 8px; }
-.stat {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 14px 16px;
-}
-.stat-value {
-  margin: 0; font-size: clamp(1.9rem, 5vw, 2.4rem); font-weight: 700; line-height: 1.1;
-  color: var(--accent); font-variant-numeric: tabular-nums;
-}
-.stat-value .unit { font-size: 0.6em; margin-left: 2px; }
-.stat-label { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+
+
+
+
 
 .card.lift { transition: transform 0.2s ease, border-color 0.2s ease; }
 .card.lift:hover { transform: translateY(-2px); border-color: var(--accent); }
 
-.timeline { position: relative; padding-left: 22px; border-left: 2px solid var(--border); margin: 8px 0 0 6px; }
-.tl-item { position: relative; padding-bottom: 18px; }
-.tl-item::before {
-  content: ""; position: absolute; left: -29px; top: 6px;
-  width: 12px; height: 12px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 3px var(--bg);
-}
-.tl-date { margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 
-.skill-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.skill { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; }
-.pill-level { text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.72rem; }
+
+
+
+
+
+
+
 .pill {
   display: inline-block; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
   border: 1px solid var(--border); background: var(--accent-soft); color: var(--accent-2); white-space: nowrap;
 }
 
-.stepper { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 16px; }
-.step { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; margin: 0; }
-.step-num {
-  width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--surface);
-  display: flex; align-items: center; justify-content: center; font-weight: 700;
-}
-.step-text { margin: 6px 0 0; }
 
-@media (min-width: 720px) {
-  .stepper { grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .stepper:has(.step:nth-child(6)) { grid-template-columns: repeat(3, 1fr); }
-  .step { grid-template-columns: 1fr; }
-}
 
-.js-reveal [data-reveal]:not(.in),
-.js-reveal .stat:not(.in) { opacity: 0; transform: translateY(16px); }
-[data-reveal], .stat { transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-[data-reveal].in, .stat.in { opacity: 1; transform: none; }
+
+
+
+
+
+.js-reveal [data-reveal]:not(.in) { opacity: 0; transform: translateY(16px); }
+[data-reveal] { transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+[data-reveal].in { opacity: 1; transform: none; }
 
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(18px); }
@@ -253,68 +235,32 @@ main.is-swapping { opacity: 0; }
   .js-reveal .hero.is-ready .links > *:nth-child(2) { animation-delay: 0.54s; }
   .js-reveal .hero.is-ready .links > *:nth-child(3) { animation-delay: 0.6s; }
   .js-reveal .hero.is-ready .links > *:nth-child(4) { animation-delay: 0.66s; }
-  .js-reveal .hero.is-ready .scroll-hint {
-    opacity: 0;
-    animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
-  }
+
 
   .js-reveal [data-reveal].in > h2,
-  .js-reveal [data-reveal].in > .eyebrow,
-  .js-reveal [data-reveal].in > .meta,
-  .js-reveal [data-reveal].in #about > h2,
-  .js-reveal [data-reveal].in #skills-title,
-  .js-reveal [data-reveal].in #certs-title,
-  .js-reveal [data-reveal].in .xp,
-  .js-reveal [data-reveal].in .feature,
-  .js-reveal [data-reveal].in .mini,
-  .js-reveal [data-reveal].in .skill-row,
-  .js-reveal [data-reveal].in .about-text > *,
-  .js-reveal [data-reveal].in .edu-row,
-  .js-reveal [data-reveal].in .lang-card,
-  .js-reveal [data-reveal].in .row-card,
-  .js-reveal [data-reveal].in .contact-mail,
-  .js-reveal [data-reveal].in .badges li {
+.js-reveal [data-reveal].in > .eyebrow,
+.js-reveal [data-reveal].in > .meta,
+.js-reveal [data-reveal].in .row-card,
+.js-reveal [data-reveal].in .contact-mail {
     opacity: 0;
     animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .js-reveal [data-reveal].in > h2,
-  .js-reveal [data-reveal].in > .eyebrow,
-  .js-reveal [data-reveal].in #about > h2,
-  .js-reveal [data-reveal].in #skills-title,
-  .js-reveal [data-reveal].in #certs-title { animation-delay: 0.02s; }
+.js-reveal [data-reveal].in > .eyebrow { animation-delay: 0.02s; }
   .js-reveal [data-reveal].in > .meta { animation-delay: 0.08s; }
-  .js-reveal [data-reveal].in .xp:nth-child(1),
-  .js-reveal [data-reveal].in .feature,
-  .js-reveal [data-reveal].in .skill-row:nth-child(1),
-  .js-reveal [data-reveal].in .about-text > *:nth-child(1),
-  .js-reveal [data-reveal].in .edu-row:nth-child(1),
-  .js-reveal [data-reveal].in .lang-card:nth-child(1),
   .js-reveal [data-reveal].in .row-card { animation-delay: 0.1s; }
-  .js-reveal [data-reveal].in .xp:nth-child(2),
-  .js-reveal [data-reveal].in .mini:nth-child(1),
-  .js-reveal [data-reveal].in .skill-row:nth-child(2),
-  .js-reveal [data-reveal].in .about-text > *:nth-child(2),
-  .js-reveal [data-reveal].in .edu-row:nth-child(2),
-  .js-reveal [data-reveal].in .lang-card:nth-child(2) { animation-delay: 0.16s; }
-  .js-reveal [data-reveal].in .mini:nth-child(2),
-  .js-reveal [data-reveal].in .skill-row:nth-child(3),
-  .js-reveal [data-reveal].in .edu-row:nth-child(3),
-  .js-reveal [data-reveal].in .lang-card:nth-child(3),
-  .js-reveal [data-reveal].in .badges li:nth-child(1) { animation-delay: 0.22s; }
-  .js-reveal [data-reveal].in .mini:nth-child(3),
-  .js-reveal [data-reveal].in .skill-row:nth-child(4),
-  .js-reveal [data-reveal].in .lang-card:nth-child(4),
-  .js-reveal [data-reveal].in .badges li:nth-child(2) { animation-delay: 0.28s; }
-  .js-reveal [data-reveal].in .skill-row:nth-child(5) { animation-delay: 0.34s; }
-  .js-reveal [data-reveal].in .skill-row:nth-child(6) { animation-delay: 0.4s; }
+
+
+
+
+
   .js-reveal [data-reveal].in .contact-mail { animation-delay: 0.12s; }
   .js-reveal [data-reveal].in .links { animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .js-reveal [data-reveal]:not(.in),
-  .js-reveal .stat:not(.in) { opacity: 1; transform: none; }
+  .js-reveal [data-reveal]:not(.in) { opacity: 1; transform: none; }
   .card.lift:hover { transform: none; }
 }
 
@@ -338,25 +284,25 @@ main.is-swapping { opacity: 0; }
 h2 { color: var(--accent); }
 .tag, .pill { color: var(--accent-2); }
 /* ---- Certifications block ---- */
-.certs { margin-top: 28px; border-left: 3px solid var(--accent-2); }
-.certs .sub-title { margin: 0 0 8px; }
-.certs li::marker { color: var(--accent-2); }
 
-.about-text p { margin: 0 0 12px; }
-.about-text .about-tags { margin-top: 14px; }
-.about-text .about-tags .tag { margin-bottom: 0; }
+
+
+
+
+
+
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.how { margin-top: 10px; }
+
 
 /* ---- Hero with photo, CV button, featured project ---- */
 .hero-top { display: flex; align-items: center; gap: 28px; justify-content: space-between; }
 .hero-text { min-width: 0; }
 .avatar { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-2); flex: none; }
-.hero .stats { margin-top: 28px; }
+
 .btn.secondary { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
-.grid > .card.featured { grid-column: 1 / -1; border-left-width: 5px; padding: 22px 24px; }
-.card.featured h3 { font-size: 1.3rem; }
-.card.featured .tag { margin-bottom: 10px; }
+
+
+
 @media (max-width: 600px) {
   .hero-top { flex-direction: column-reverse; align-items: flex-start; }
   .avatar { width: 112px; height: 112px; }
@@ -374,7 +320,7 @@ h2::after { content: ""; display: block; width: 40px; height: 3px; margin-top: 1
 .card { border-left: 1px solid var(--border); }
 .tag, .pill { font-size: 0.85rem; }
 .chips .tag { margin-bottom: 0; }
-.js-reveal [data-reveal]:not(.in), .js-reveal .stat:not(.in) { transform: translateY(6px); }
+.js-reveal [data-reveal]:not(.in) { transform: translateY(6px); }
 
 .site-header .wrap { flex-wrap: nowrap; min-height: 56px; padding-top: 0; padding-bottom: 0; gap: 16px; }
 nav.main-nav { flex: 1; gap: 18px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
@@ -386,108 +332,117 @@ nav.main-nav a { white-space: nowrap; }
 }
 
 .hero h1 { background: none; -webkit-text-fill-color: currentColor; color: var(--text); }
-.stack { margin: 0 0 12px; font-weight: 600; color: var(--muted); }
-.badge { display: inline-block; margin: 0 0 16px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--accent-2); color: var(--accent-2); font-size: 0.85rem; }
-.hero .stats { display: flex; gap: 0; margin: 32px 0 8px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.hero .stat { flex: 1; background: none; border: 0; border-left: 1px solid var(--border); border-radius: 0; padding: 16px 24px; }
-.hero .stat:first-child { border-left: 0; }
-.hero .stat-value, .hero .stat-label { text-align: center; }
-@media (max-width: 600px) {
-  .hero .stat { padding: 12px 10px; }
-  .hero .stat-value { font-size: 1.5rem; }
-  .hero .stat-label { font-size: 0.78rem; }
-}
 
-.xp { display: grid; grid-template-columns: 170px 1fr; gap: 8px 32px; padding: 0 0 32px; }
-.xp-date { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-.xp-body h3 { font-size: 1.25rem; }
-.xp-body ul { margin-top: 8px; }
-.xp-earlier { border-top: 1px solid var(--border); padding: 24px 0 0; }
-.xp-earlier p { margin: 0 0 10px; color: var(--muted); }
-.xp-earlier .xp-date { color: var(--accent-2); font-weight: 600; margin: 0; }
-.xp-earlier strong { color: var(--text); }
-@media (max-width: 640px) { .xp { grid-template-columns: 1fr; gap: 4px; } }
 
-.feature { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: center; background: var(--bg); border: 1px solid var(--border); border-left: 5px solid var(--accent-2); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .metric { margin: 0; font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; line-height: 1.15; color: var(--accent); }
-.feature-body h3 { font-size: 1.4rem; }
-.feature-body .chips { margin: 12px 0 16px; }
-.mini-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-a.card.mini { display: flex; flex-direction: column; gap: 4px; color: var(--text); text-decoration: none; padding: 20px; margin: 0; background: var(--bg); }
-a.card.mini h3 { color: var(--text); }
-a.card.mini p { margin: 0; color: var(--muted); }
-a.card.mini .chips { margin-top: auto; padding-top: 12px; }
-.mini-link { margin-top: 12px; color: var(--accent); font-weight: 600; }
-@media (max-width: 720px) { .feature { grid-template-columns: 1fr; padding: 20px; gap: 16px; } }
 
-#personal { padding: 40px 0; }
-#personal-grid { display: grid; gap: 14px; }
+
+
+
+
+
+
+.mini-link { margin-top: 12px; color: var(--accent); font-weight: 600; }
+
+
+
+
 .row-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .row-card h3 { margin: 0 0 4px; }
 .row-card p { margin: 0; }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-@media (max-width: 800px) { .two-col { grid-template-columns: 1fr; gap: 40px; } }
-.about-text p { font-size: 1.05rem; }
-.skill-row { margin-bottom: 18px; }
-.skill-row h3 { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
 
-.edu-row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; margin-bottom: 14px; }
-.edu-row .xp-date { margin: 2px 0 0; }
-.edu-row h3 { font-size: 1rem; margin: 0; }
-.edu-row p { margin: 0; }
-#certs-title { margin-bottom: 12px; }
-.badges { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-.badges li { margin: 0; padding: 6px 12px; border: 1px solid var(--accent-2); color: var(--accent-2); border-radius: 999px; font-size: 0.88rem; }
+
+
+
+
+
+
+
+
+
+
+
+
 
 .contact-mail { display: inline-block; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; margin-bottom: 12px; }
 
 /* ---- Languages: hero row and section ---- */
-.scroll-hint {
-  margin: 18px 0 0;
-  font-size: 0.85rem;
-  color: var(--muted);
-  letter-spacing: 0.01em;
-}
-.scroll-hint kbd {
-  font: inherit;
-  color: var(--text);
-  opacity: 0.85;
-}
+
+
 .hero-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.88rem; color: var(--text); text-decoration: none; }
 .hero-langs-label { font-weight: 700; color: var(--accent-2); }
 .hero-lang { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); white-space: nowrap; }
 .hero-langs:hover .hero-lang { border-color: var(--accent); }
 .hero-lang svg { width: 18px; height: 12px; border-radius: 2px; }
 .hero-lang-level { color: var(--muted); }
-.lang-grid { padding-top: 14px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-.lang-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; padding: 18px; background: var(--bg); }
-.lang-card h3 { margin: 0; font-size: 1.15rem; }
-.lang-card .meta { margin: 0; }
-.lang-card .lang-level { margin-top: auto; }
-.lang-bar { display: flex; gap: 3px; margin-top: 2px; }
-.lang-bar i { display: block; width: 14px; height: 5px; border-radius: 2px; background: var(--border); }
-.lang-bar i.on { background: var(--accent-2); }
-.lang-hello {
-  position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 3;
-  padding: 6px 12px; border-radius: 999px;
-  background: var(--accent-2); color: var(--bg);
-  font: 600 0.9rem/1.3 system-ui, -apple-system, "Segoe UI", Roboto, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  white-space: nowrap; pointer-events: none;
-  opacity: 0; transform: translate(-50%, 6px);
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---- Personal home page ---- */
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 8px 14px; border-radius: var(--radius); background: var(--accent); color: var(--surface); }
+.skip-link:focus { left: 8px; }
+main:focus { outline: none; }
+.intro { font-size: 1.2rem; max-width: 640px; }
+.life { max-width: 640px; color: var(--muted); }
+.hero .role { margin: 16px 0 8px; font-size: 0.95rem; }
+.hero-certs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 0.88rem; }
+.hero-certs-label { color: var(--muted); }
+.hero-tick { color: var(--accent-2); font-weight: 700; }
+.now { margin-top: 32px; padding: 14px 18px; border-left: 3px solid var(--accent-2); background: var(--surface); border-radius: var(--radius); }
+.now p { margin: 0; }
+.now .eyebrow { margin-bottom: 4px; }
+#work-list { display: grid; gap: 14px; margin-top: 16px; }
+.work-card { align-items: center; flex-wrap: nowrap; background: var(--bg); }
+.work-body { flex: 1; min-width: 0; }
+.work-body .chips { margin-top: 10px; }
+.work-body .mini-link { display: inline-block; }
+.work-shot { width: 92px; height: 164px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--border); flex: none; }
+.work-icon { display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); }
+.work-icon svg { width: 44px; height: 44px; }
+.work-card .metric { flex: none; white-space: nowrap; text-align: right; font-size: 1.4rem; }
+@media (max-width: 640px) {
+  .work-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .work-card .metric { order: -1; width: auto; text-align: left; }
+  .work-shot { width: 64px; height: 64px; order: -2; }
+  .work-icon svg { width: 32px; height: 32px; }
 }
-.lang-hello::after {
-  content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px;
-  border: 6px solid transparent; border-top-color: var(--accent-2); border-bottom: 0;
-}
-.lang-card:hover .lang-hello, .lang-card:focus-within .lang-hello { opacity: 1; transform: translate(-50%, 0); }
-@media (prefers-reduced-motion: no-preference) {
-  .lang-hello { transition: opacity 0.18s ease, transform 0.18s ease; }
-}
+.how-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.how-card { padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.how-card p { margin: 0; color: var(--muted); }
+.links { align-items: center; }
 </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a1116ae4-e920-4ce0-a14b-6a8459cb377e"></script>
   <script src="assets/analytics.js"></script>
 </head>
 <body>
+  <a class="skip-link" id="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#top">LFH</a>
@@ -497,76 +452,36 @@ a.card.mini .chips { margin-top: auto; padding-top: 12px; }
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <noscript>
-      <div class="wrap"><h1>Luis Felipe Henao</h1><p>Senior Data Engineer in Paris (LiveRamp). Google Cloud Platform, BigQuery, Cloud Composer / Apache Airflow, Spark. Cut customer file delivery latency by ~80%. <a href="assets/CV_Luis_Felipe_Henao_EN.pdf">CV (PDF)</a>, <a href="mailto:felipe@henao.me">felipe@henao.me</a>, <a href="https://www.linkedin.com/in/lf-henao/">LinkedIn</a>, <a href="https://github.com/felipe-henao">GitHub</a>.</p></div>
+      <div class="wrap"><h1>Luis Felipe Henao</h1><p>Hola, I'm Felipe, a senior data engineer in Paris (LiveRamp). I build pipelines and tools with Google Cloud, BigQuery, Airflow and Spark. <a href="assets/CV_Luis_Felipe_Henao_EN.pdf">CV (PDF)</a>, <a href="mailto:felipe@henao.me">felipe@henao.me</a>, <a href="https://www.linkedin.com/in/lf-henao/">LinkedIn</a>, <a href="https://github.com/felipe-henao">GitHub</a>.</p></div>
     </noscript>
     <!-- prerender:start -->
 <section id="top" class="hero is-ready">
       <div class="wrap">
         <div class="hero-top">
           <div class="hero-text">
-            <p class="location" id="location">Paris, France</p>
-            <h1>Luis Felipe Henao</h1>
-            <p class="role" id="role">Senior Data Engineer</p>
-            <p class="stack" id="stack">GCP · BigQuery · Spark · Apache Airflow / Cloud Composer</p>
-            <a class="hero-langs" id="hero-langs" href="#languages"><span class="hero-langs-label">I speak</span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#AA151B"></rect><rect y="10" width="60" height="20" fill="#F1BF00"></rect></svg><span>Spanish</span><span class="hero-lang-level">· native</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#002395"></rect><rect x="20" width="20" height="40" fill="#fff"></rect><rect x="40" width="20" height="40" fill="#ED2939"></rect></svg><span>French</span><span class="hero-lang-level">· C1</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#012169"></rect><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"></path><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="3"></path><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"></path><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"></path></svg><span>English</span><span class="hero-lang-level">· C1</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#009246"></rect><rect x="20" width="20" height="40" fill="#fff"></rect><rect x="40" width="20" height="40" fill="#CE2B37"></rect></svg><span>Italian</span><span class="hero-lang-level">· A1</span></span></a>
-            <p class="badge" id="badge">Google Cloud Certified · Professional Cloud Architect</p>
-            <p class="summary" id="summary">Senior Data Engineer at LiveRamp in Paris, building and operating batch data platforms on Google Cloud Platform: BigQuery, Cloud Composer / Apache Airflow, Dataflow, Spark, and Cloud Storage. Redesigned customer file ETL/ELT pipelines to cut end-to-end processing and delivery latency by ~80%, and shipped a multi-agent, human-in-the-loop review flow that compressed a 4-week approval cycle to 2 days. Google Cloud Professional Cloud Architect and Airflow-certified; French and English C1, Spanish native, Italian A1.</p>
+            <h1 id="greeting">Hola, I'm Felipe.</h1>
+            <p class="intro" id="intro">A data engineer in Paris. I build pipelines and tools that make operations easier for the people who rely on them.</p>
+            <p class="life" id="life">Away from the keyboard you'll find me running, riding, lifting or swimming, and these days training for my second marathon: Paris 2027. Come say hola.</p>
+            <p class="hero-langs" id="hero-langs"><span class="hero-langs-label">I speak</span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#AA151B"></rect><rect y="10" width="60" height="20" fill="#F1BF00"></rect></svg><span>Spanish</span><span class="hero-lang-level">· native</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#002395"></rect><rect x="20" width="20" height="40" fill="#fff"></rect><rect x="40" width="20" height="40" fill="#ED2939"></rect></svg><span>French</span><span class="hero-lang-level">· C1</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#012169"></rect><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"></path><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="3"></path><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"></path><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"></path></svg><span>English</span><span class="hero-lang-level">· C1</span></span><span class="hero-lang"><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#009246"></rect><rect x="20" width="20" height="40" fill="#fff"></rect><rect x="40" width="20" height="40" fill="#CE2B37"></rect></svg><span>Italian</span><span class="hero-lang-level">· A1</span></span></p>
+            <p class="role" id="role">Senior Data Engineer at LiveRamp</p>
+            <p class="hero-certs" id="hero-certs"><span class="hero-certs-label">Google Cloud certified:</span><span class="hero-lang"><span class="hero-tick" aria-hidden="true">✓</span><span>Cloud Architect</span></span><span class="hero-lang"><span class="hero-tick" aria-hidden="true">✓</span><span>Generative AI Leader</span></span></p>
           </div>
           <img class="avatar" src="assets/photo.jpg" width="168" height="168" alt="Portrait of Luis Felipe Henao">
         </div>
-        <div id="hero-stats"><div class="stats"><div class="stat"><p class="stat-value"><span class="count" data-to="80">80</span><span class="unit">%</span></p><p class="stat-label">less file processing and delivery time</p></div><div class="stat"><p class="stat-value"><span class="count" data-to="2">2</span><span class="unit"> days</span></p><p class="stat-label">approval cycle, down from 4 weeks</p></div><div class="stat"><p class="stat-value"><span class="count" data-to="6">6</span><span class="unit">+</span></p><p class="stat-label">years in data engineering</p></div></div></div>
-        <div class="links">
-          <a class="btn" href="assets/CV_Luis_Felipe_Henao_EN.pdf" id="cv" download="">Download CV (PDF)</a>
-          <a class="plain" href="mailto:felipe@henao.me">felipe@henao.me</a>
-          <a class="plain" href="https://www.linkedin.com/in/lf-henao/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="plain" href="https://github.com/felipe-henao" target="_blank" rel="noopener">GitHub</a>
-        </div>
-        <p class="scroll-hint" id="scroll-hint">Press ↓ or ↑ to move between sections</p>
+        <aside class="now"><p class="eyebrow" id="now-title">Now · December 2026</p><p id="now-text">Training for the Paris Marathon 2027 and building my own training dashboard.</p></aside>
       </div>
-    </section><section id="experience">
+    </section><section id="work" class="band">
       <div class="wrap" data-reveal="">
-        <h2 id="experience-title">Experience</h2>
-        <div id="experience-list"><article class="xp"><p class="xp-date">Sept. 2020 – Present</p><div class="xp-body"><h3>Senior Data Engineer</h3><p class="meta">LiveRamp · Paris</p><ul><li class="point"><strong>Pipeline performance: </strong>Cut end-to-end customer file processing and delivery latency by ~80% by redesigning ETL/ELT pipelines on Apache Airflow / Cloud Composer with Dataflow (Apache Beam), Spark and Cloud Storage (GCS).</li><li class="point"><strong>Data platform: </strong>Design and operate reliable batch pipelines and BigQuery data warehouse workloads on Google Cloud Platform using Pub/Sub, Cloud Storage and Cloud Composer for ingestion, transformation and delivery.</li><li class="point"><strong>Quality and observability: </strong>Add data quality checks, pipeline monitoring and alerting to strengthen production reliability on critical customer delivery paths.</li><li class="point"><strong>Data Ethics automation: </strong>Built a multi-agent, human-in-the-loop application that automates privacy-aware publisher ethics reviews, shortening the approval cycle from four weeks to two days.</li><li class="point"><strong>Engineering practice: </strong>Own key technical decisions and lead code reviews with product and business stakeholders on production data services.</li></ul></div></article><div class="xp xp-earlier"><p class="xp-date">Earlier</p><div class="xp-body"><p><strong>July 2020 · </strong>Web Developer, Blorgania (Gennevilliers). Fixed an unreported mobile checkout bug that blocked purchases, enabling mobile orders and increasing sales.</p><p><strong>2012 – 2019 · </strong>Technology and operations in Paris: network support for the international press at UEFA EURO 2016, and team leadership in high-pressure hotel operations. In 2020 I changed careers into software and data engineering.</p></div></div></div>
+        <h2 id="work-title">Things I've built</h2>
+        <p class="meta" id="work-note">Selected work; details limited for privacy</p>
+        <div id="work-list"><article class="row-card work-card"><span class="work-shot work-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M15 11l2.5 2.5L22 9"></path></svg></span><div class="work-body"><span class="tag">At work</span><h3>Multi-agent publisher review</h3><p class="meta">Multi-agent, human-in-the-loop application that automates privacy-aware publisher ethics reviews and cut the approval cycle from 4 weeks to 2 days.</p><div class="chips"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Playwright</span><span class="tag">Google ADK</span><span class="tag">Vertex AI</span><span class="tag">React</span></div><a class="mini-link" href="projects/validation.html">View project description →<span class="sr-only">: Multi-agent publisher review</span></a></div><p class="metric">4 weeks → 2 days</p></article><article class="row-card work-card"><img class="work-shot" src="assets/pdf-toolkit-home.png" alt="" loading="lazy"><div class="work-body"><span class="tag">On my own</span><h3>PDF Toolkit</h3><p class="meta">A private, offline Android app to merge, split, compress and protect PDFs. Built with Kotlin and Jetpack Compose.</p><div class="chips"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Android</span></div><a class="mini-link" href="projects/pdf-toolkit.html">View app and download →<span class="sr-only">: PDF Toolkit</span></a></div></article><article class="row-card work-card"><span class="work-shot work-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"></path></svg></span><div class="work-body"><span class="tag">At work</span><h3>Deduplication pipeline</h3><p class="meta">ETL/ELT pipeline on Cloud Composer and Dataflow that cut file processing time from one week to 10 minutes.</p><div class="chips"><span class="tag">Apache Airflow</span><span class="tag">Cloud Composer</span><span class="tag">Dataflow</span><span class="tag">Apache Beam</span><span class="tag">BigQuery</span><span class="tag">Cloud Storage</span><span class="tag">Python</span></div><a class="mini-link" href="projects/deduplication.html">View project description →<span class="sr-only">: Deduplication pipeline</span></a></div><p class="metric">1 week → 10 min</p></article><article class="row-card work-card"><img class="work-shot" src="assets/training-home.png" alt="" loading="lazy"><div class="work-body"><span class="tag">On my own</span><h3>Training dashboard</h3><p class="meta">Personal bests, my road to the Paris Marathon 2027 and week-by-week training, from Garmin and Strava. A small pipeline for my own data.</p><div class="chips"><span class="tag">Python</span><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">GitHub Actions</span><span class="tag">Garmin</span><span class="tag">Strava</span></div><a class="mini-link" href="training.html">Open dashboard →<span class="sr-only">: Training dashboard</span></a></div></article><article class="row-card work-card"><span class="work-shot work-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 14h4"></path></svg></span><div class="work-body"><span class="tag">At work</span><h3>Customer identity delivery pipeline</h3><p class="meta">Privacy-aware pipeline that matches customer files, exports hashed identifiers, and delivers results to cloud storage, with a match-rate safety check.</p><div class="chips"><span class="tag">Python</span><span class="tag">Apache Airflow</span><span class="tag">BigQuery</span><span class="tag">Cloud Storage</span></div><a class="mini-link" href="projects/customer-identity-delivery.html">View project description →<span class="sr-only">: Customer identity delivery pipeline</span></a></div></article><article class="row-card work-card"><span class="work-shot work-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 10V6a3 3 0 0 1 6 0v4"></path></svg></span><div class="work-body"><span class="tag">At work</span><h3>Retail point-of-sale ingestion pipeline</h3><p class="meta">Scheduled pipeline that lands multi-brand retail data in the EU analytics region on BigQuery, with per-table write strategies and load metrics.</p><div class="chips"><span class="tag">Python</span><span class="tag">Apache Airflow</span><span class="tag">BigQuery</span><span class="tag">Cloud Storage</span><span class="tag">SQL</span></div><a class="mini-link" href="projects/retail-pos-ingestion.html">View project description →<span class="sr-only">: Retail point-of-sale ingestion pipeline</span></a></div></article></div>
       </div>
-    </section><section id="projects" class="band">
+    </section><section id="how">
       <div class="wrap" data-reveal="">
-        <h2 id="projects-title">Professional projects</h2>
-        <p class="meta" id="projects-note">Selected work; details limited for privacy</p>
-        <div id="projects-grid"><article class="feature"><div class="feature-metric"><p class="metric">1 week → 10 min</p><p class="meta">file processing time</p></div><div class="feature-body"><span class="tag">Featured</span><h3>Deduplication pipeline</h3><p>ETL/ELT pipeline on Cloud Composer and Dataflow that cut file processing time from one week to 10 minutes.</p><div class="chips"><span class="tag">Apache Airflow</span><span class="tag">Cloud Composer</span><span class="tag">Dataflow</span><span class="tag">Apache Beam</span><span class="tag">BigQuery</span><span class="tag">Cloud Storage</span><span class="tag">Python</span></div><a class="btn" href="projects/deduplication.html">Read the case study<span class="sr-only">: Deduplication pipeline</span></a></div></article><div class="mini-grid"><a class="card mini lift" href="projects/validation.html"><h3>Multi-agent publisher review</h3><p>Multi-agent, human-in-the-loop application that automates privacy-aware publisher ethics reviews and cut the approval cycle from 4 weeks to 2 days.</p><div class="chips"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Playwright</span><span class="tag">Google ADK</span><span class="tag">Vertex AI</span><span class="tag">React</span></div><span class="mini-link">View project description →</span></a><a class="card mini lift" href="projects/customer-identity-delivery.html"><h3>Customer identity delivery pipeline</h3><p>Privacy-aware pipeline that matches customer files, exports hashed identifiers, and delivers results to cloud storage, with a match-rate safety check.</p><div class="chips"><span class="tag">Python</span><span class="tag">Apache Airflow</span><span class="tag">BigQuery</span><span class="tag">Cloud Storage</span></div><span class="mini-link">View project description →</span></a><a class="card mini lift" href="projects/retail-pos-ingestion.html"><h3>Retail point-of-sale ingestion pipeline</h3><p>Scheduled pipeline that lands multi-brand retail data in the EU analytics region on BigQuery, with per-table write strategies and load metrics.</p><div class="chips"><span class="tag">Python</span><span class="tag">Apache Airflow</span><span class="tag">BigQuery</span><span class="tag">Cloud Storage</span><span class="tag">SQL</span></div><span class="mini-link">View project description →</span></a></div></div>
-      </div>
-    </section><section id="personal">
-      <div class="wrap" data-reveal="">
-        <p class="eyebrow" id="personal-title">Beyond work</p>
-        <div id="personal-grid"><div class="row-card"><div><h3>Training dashboard</h3><p class="meta">Personal bests, my road to the Paris Marathon 2027 and week-by-week training, from Garmin and Strava. A small pipeline for my own data.</p></div><a class="btn" href="training.html">Open dashboard<span class="sr-only">: Training dashboard</span></a></div><div class="row-card"><div><h3>PDF Toolkit</h3><p class="meta">A private, offline Android app to merge, split, compress and protect PDFs. Built with Kotlin and Jetpack Compose.</p></div><a class="btn" href="projects/pdf-toolkit.html">View app and download<span class="sr-only">: PDF Toolkit</span></a></div></div>
-      </div>
-    </section><section id="skills" class="band">
-      <div class="wrap two-col" data-reveal="">
-        <div id="about">
-          <h2 id="about-title">About</h2>
-          <div id="about-text" class="about-text"><p>Hola, I'm Felipe, based in Paris. I care about clear systems, careful delivery, and tools that make operations easier for the people who rely on them.</p><p>Outside work you'll find me training (running, cycling, strength, and swimming) and switching between Spanish, French, and English without thinking twice. Spanish is my first language, but I still carry an accent and sometimes mix the words. Italian is A1: enough for a ciao, a coffee, and getting happily lost.</p></div>
-        </div>
-        <div>
-          <h2 id="skills-title">Skills</h2>
-          <div id="skills-grid"><div class="skill-row"><h3>Cloud data platform</h3><div class="chips"><span class="tag">Google Cloud Platform (GCP)</span><span class="tag">BigQuery</span><span class="tag">Cloud Storage (GCS)</span><span class="tag">Dataflow (Apache Beam)</span><span class="tag">Pub/Sub</span><span class="tag">Cloud Composer</span></div></div><div class="skill-row"><h3>Processing and modeling</h3><div class="chips"><span class="tag">Apache Spark</span><span class="tag">ETL/ELT</span><span class="tag">Batch ingestion and delivery</span><span class="tag">SQL</span><span class="tag">Data modeling</span></div></div><div class="skill-row"><h3>Orchestration</h3><div class="chips"><span class="tag">Apache Airflow / Cloud Composer (certified)</span></div></div><div class="skill-row"><h3>Quality and ops</h3><div class="chips"><span class="tag">Data quality checks</span><span class="tag">Monitoring and alerting</span><span class="tag">Observability</span><span class="tag">Production reliability</span></div></div><div class="skill-row"><h3>Engineering</h3><div class="chips"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">CI/CD (Jenkins, Git)</span><span class="tag">Code review</span></div></div><div class="skill-row"><h3>Adjacent</h3><div class="chips"><span class="tag">Multi-agent systems</span><span class="tag">Human-in-the-loop validation</span><span class="tag">Privacy-aware identity delivery</span></div></div></div>
-        </div>
-      </div>
-    </section><section id="education">
-      <div class="wrap" data-reveal="">
-        <h2 id="education-title">Education</h2>
-        <div class="two-col">
-          <div id="education-list"><div class="edu-row"><p class="xp-date">2020 – 2021</p><div><h3>Bac +3 Application Developer (Concepteur Développeur d'Applications)</h3><p class="meta">Simplon, Paris</p></div></div><div class="edu-row"><p class="xp-date">2014 – 2016</p><div><h3>Bac +2 Sports Management</h3><p class="meta">Université de Lyon / INSEP</p></div></div><div class="edu-row"><p class="xp-date">2004 – 2008</p><div><h3>Bac +3 Computer Engineering</h3><p class="meta">Universidad Autónoma de Occidente, Colombia</p></div></div></div>
-          <div>
-            <h3 id="certs-title">Certifications &amp; complementary training</h3>
-            <ul id="certs-list" class="badges"><li>Google Cloud Certified: Professional Cloud Architect</li><li>DAG Authoring for Apache Airflow 2 (Astronomer)</li></ul>
-          </div>
-        </div>
-      </div>
-    </section><section id="languages" class="band">
-      <div class="wrap" data-reveal="">
-        <h2 id="languages-title">Languages</h2>
-        <div class="lang-grid" id="languages-grid"><article class="card lang-card"><h3 lang="es">Español</h3><p class="meta">Spanish</p><span class="pill lang-level">Native</span><span class="lang-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lang-hello" lang="es" aria-hidden="true">👋 ¡Hola!</span></article><article class="card lang-card"><h3 lang="fr">Français</h3><p class="meta">French</p><span class="pill lang-level">Fluent · C1</span><span class="lang-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="lang-hello" lang="fr" aria-hidden="true">👋 Bonjour !</span></article><article class="card lang-card"><h3 lang="en">English</h3><span class="pill lang-level">Fluent · C1</span><span class="lang-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="lang-hello" lang="en" aria-hidden="true">👋 Hello!</span></article><article class="card lang-card"><h3 lang="it">Italiano</h3><p class="meta">Italian</p><span class="pill lang-level">Basic · A1</span><span class="lang-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="lang-hello" lang="it" aria-hidden="true">👋 Ciao!</span></article></div>
+        <h2 id="how-title">How I work</h2>
+        <div class="how-grid" id="how-grid"><div class="how-card"><h3>Clear systems</h3><p>The people who run a tool should be able to understand it.</p></div><div class="how-card"><h3>Careful delivery</h3><p>Quality checks, monitoring and alerts on the paths customers depend on.</p></div><div class="how-card"><h3>People make the call</h3><p>In the publisher review, AI agents do the work and a human stays in the loop.</p></div></div>
       </div>
     </section><section id="contact" class="contact-band">
       <div class="wrap" data-reveal="">
@@ -576,6 +491,7 @@ a.card.mini .chips { margin-top: auto; padding-top: 12px; }
           <a class="plain" href="https://www.linkedin.com/in/lf-henao/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="plain" href="https://github.com/felipe-henao" target="_blank" rel="noopener">GitHub</a>
           <a class="plain" href="https://www.strava.com/athletes/77285776" target="_blank" rel="noopener">Strava</a>
+          <a class="btn" id="cv-contact" href="assets/CV_Luis_Felipe_Henao_EN.pdf" download="">Download CV (PDF)</a>
         </div>
       </div>
     </section>
@@ -638,174 +554,38 @@ const SiteLang = (() => {
       "en": {
         "meta": {
           "title": "Luis Felipe Henao | Senior Data Engineer",
-          "description": "Senior Data Engineer in Paris. Google Cloud Platform, BigQuery, Cloud Composer / Apache Airflow, Spark. Cut customer file delivery latency by ~80%."
+          "description": "Hola, I'm Felipe: a senior data engineer in Paris building pipelines and tools with Google Cloud, BigQuery, Airflow and Spark. Work, side projects and running."
         },
         "nav": {
-          "about": "About",
-          "skills": "Skills",
-          "experience": "Experience",
-          "projects": "Projects",
-          "education": "Education",
+          "work": "Work",
+          "training": "Training",
           "contact": "Contact",
-          "training": "Training"
+          "cv": "CV"
         },
+        "skip": "Skip to content",
         "hero": {
-          "location": "Paris, France",
-          "role": "Senior Data Engineer",
-          "summary": "Senior Data Engineer at LiveRamp in Paris, building and operating batch data platforms on Google Cloud Platform: BigQuery, Cloud Composer / Apache Airflow, Dataflow, Spark, and Cloud Storage. Redesigned customer file ETL/ELT pipelines to cut end-to-end processing and delivery latency by ~80%, and shipped a multi-agent, human-in-the-loop review flow that compressed a 4-week approval cycle to 2 days. Google Cloud Professional Cloud Architect and Airflow-certified; French and English C1, Spanish native, Italian A1.",
-          "scrollHint": "Press ↓ or ↑ to move between sections",
-          "cv": "Download CV (PDF)",
-          "stats": [
-            {
-              "num": "80",
-              "unit": "%",
-              "label": "less file processing and delivery time"
-            },
-            {
-              "num": "2",
-              "unit": " days",
-              "label": "approval cycle, down from 4 weeks"
-            },
-            {
-              "num": "6",
-              "unit": "+",
-              "label": "years in data engineering"
-            }
-          ],
-          "stack": "GCP · BigQuery · Spark · Apache Airflow / Cloud Composer",
-          "badge": "Google Cloud Certified · Professional Cloud Architect"
-        },
-        "about": {
-          "title": "About",
-          "text": "Hola, I'm Felipe, based in Paris. I care about clear systems, careful delivery, and tools that make operations easier for the people who rely on them.\n\nOutside work you'll find me training (running, cycling, strength, and swimming) and switching between Spanish, French, and English without thinking twice. Spanish is my first language, but I still carry an accent and sometimes mix the words. Italian is A1: enough for a ciao, a coffee, and getting happily lost."
-        },
-        "skills": {
-          "title": "Skills",
-          "groups": [
-            {
-              "name": "Cloud data platform",
-              "items": [
-                "Google Cloud Platform (GCP)",
-                "BigQuery",
-                "Cloud Storage (GCS)",
-                "Dataflow (Apache Beam)",
-                "Pub/Sub",
-                "Cloud Composer"
-              ]
-            },
-            {
-              "name": "Processing and modeling",
-              "items": [
-                "Apache Spark",
-                "ETL/ELT",
-                "Batch ingestion and delivery",
-                "SQL",
-                "Data modeling"
-              ]
-            },
-            {
-              "name": "Orchestration",
-              "items": [
-                "Apache Airflow / Cloud Composer (certified)"
-              ]
-            },
-            {
-              "name": "Quality and ops",
-              "items": [
-                "Data quality checks",
-                "Monitoring and alerting",
-                "Observability",
-                "Production reliability"
-              ]
-            },
-            {
-              "name": "Engineering",
-              "items": [
-                "Python",
-                "SQL",
-                "JavaScript",
-                "CI/CD (Jenkins, Git)",
-                "Code review"
-              ]
-            },
-            {
-              "name": "Adjacent",
-              "items": [
-                "Multi-agent systems",
-                "Human-in-the-loop validation",
-                "Privacy-aware identity delivery"
-              ]
-            }
+          "greeting": "Hola, I'm Felipe.",
+          "intro": "A data engineer in Paris. I build pipelines and tools that make operations easier for the people who rely on them.",
+          "life": "Away from the keyboard you'll find me running, riding, lifting or swimming, and these days training for my second marathon: Paris 2027. Come say hola.",
+          "role": "Senior Data Engineer at LiveRamp",
+          "certifiedLabel": "Google Cloud certified:",
+          "certs": [
+            "Cloud Architect",
+            "Generative AI Leader"
           ]
         },
-        "experience": {
-          "title": "Experience",
-          "jobs": [
-            {
-              "role": "Senior Data Engineer",
-              "company": "LiveRamp",
-              "place": "Paris",
-              "dates": "Sept. 2020 – Present",
-              "points": [
-                {
-                  "label": "Pipeline performance:",
-                  "text": "Cut end-to-end customer file processing and delivery latency by ~80% by redesigning ETL/ELT pipelines on Apache Airflow / Cloud Composer with Dataflow (Apache Beam), Spark and Cloud Storage (GCS)."
-                },
-                {
-                  "label": "Data platform:",
-                  "text": "Design and operate reliable batch pipelines and BigQuery data warehouse workloads on Google Cloud Platform using Pub/Sub, Cloud Storage and Cloud Composer for ingestion, transformation and delivery."
-                },
-                {
-                  "label": "Quality and observability:",
-                  "text": "Add data quality checks, pipeline monitoring and alerting to strengthen production reliability on critical customer delivery paths."
-                },
-                {
-                  "label": "Data Ethics automation:",
-                  "text": "Built a multi-agent, human-in-the-loop application that automates privacy-aware publisher ethics reviews, shortening the approval cycle from four weeks to two days."
-                },
-                {
-                  "label": "Engineering practice:",
-                  "text": "Own key technical decisions and lead code reviews with product and business stakeholders on production data services."
-                }
-              ]
-            }
-          ],
-          "earlier": {
-            "title": "Earlier",
-            "items": [
-              {
-                "dates": "July 2020",
-                "text": "Web Developer, Blorgania (Gennevilliers). Fixed an unreported mobile checkout bug that blocked purchases, enabling mobile orders and increasing sales."
-              },
-              {
-                "dates": "2012 – 2019",
-                "text": "Technology and operations in Paris: network support for the international press at UEFA EURO 2016, and team leadership in high-pressure hotel operations. In 2020 I changed careers into software and data engineering."
-              }
-            ]
-          }
+        "now": {
+          "title": "Now · December 2026",
+          "text": "Training for the Paris Marathon 2027 and building my own training dashboard."
         },
-        "projects": {
-          "title": "Professional projects",
+        "work": {
+          "title": "Things I've built",
+          "atWork": "At work",
+          "own": "On my own",
           "note": "Selected work; details limited for privacy",
-          "link": "View project description",
-          "featured": "Featured",
           "items": [
             {
-              "title": "Deduplication pipeline",
-              "featured": true,
-              "text": "ETL/ELT pipeline on Cloud Composer and Dataflow that cut file processing time from one week to 10 minutes.",
-              "href": "projects/deduplication.html",
-              "stack": [
-                "Apache Airflow",
-                "Cloud Composer",
-                "Dataflow",
-                "Apache Beam",
-                "BigQuery",
-                "Cloud Storage",
-                "Python"
-              ]
-            },
-            {
+              "kind": "atWork",
               "title": "Multi-agent publisher review",
               "text": "Multi-agent, human-in-the-loop application that automates privacy-aware publisher ethics reviews and cut the approval cycle from 4 weeks to 2 days.",
               "href": "projects/validation.html",
@@ -816,287 +596,27 @@ const SiteLang = (() => {
                 "Google ADK",
                 "Vertex AI",
                 "React"
-              ]
+              ],
+              "link": "View project description",
+              "metric": "4 weeks → 2 days"
             },
             {
-              "title": "Customer identity delivery pipeline",
-              "text": "Privacy-aware pipeline that matches customer files, exports hashed identifiers, and delivers results to cloud storage, with a match-rate safety check.",
-              "href": "projects/customer-identity-delivery.html",
+              "kind": "own",
+              "title": "PDF Toolkit",
+              "text": "A private, offline Android app to merge, split, compress and protect PDFs. Built with Kotlin and Jetpack Compose.",
+              "href": "projects/pdf-toolkit.html",
+              "link": "View app and download",
+              "image": "assets/pdf-toolkit-home.png",
               "stack": [
-                "Python",
-                "Apache Airflow",
-                "BigQuery",
-                "Cloud Storage"
+                "Kotlin",
+                "Jetpack Compose",
+                "Android"
               ]
             },
             {
-              "title": "Retail point-of-sale ingestion pipeline",
-              "text": "Scheduled pipeline that lands multi-brand retail data in the EU analytics region on BigQuery, with per-table write strategies and load metrics.",
-              "href": "projects/retail-pos-ingestion.html",
-              "stack": [
-                "Python",
-                "Apache Airflow",
-                "BigQuery",
-                "Cloud Storage",
-                "SQL"
-              ]
-            }
-          ],
-          "metric": {
-            "value": "1 week → 10 min",
-            "label": "file processing time"
-          },
-          "featuredLink": "Read the case study"
-        },
-        "personal": {
-          "title": "Beyond work",
-          "link": "Open dashboard",
-          "items": [
-            {
-              "title": "Training dashboard",
-              "text": "Personal bests, my road to the Paris Marathon 2027 and week-by-week training, from Garmin and Strava. A small pipeline for my own data.",
-              "href": "training.html"
-            },
-            {"title": "PDF Toolkit", "text": "A private, offline Android app to merge, split, compress and protect PDFs. Built with Kotlin and Jetpack Compose.", "href": "projects/pdf-toolkit.html", "link": "View app and download"}
-          ]
-        },
-        "education": {
-          "title": "Education",
-          "items": [
-            {
-              "degree": "Bac +3 Application Developer (Concepteur Développeur d'Applications)",
-              "school": "Simplon, Paris",
-              "dates": "2020 – 2021"
-            },
-            {
-              "degree": "Bac +2 Sports Management",
-              "school": "Université de Lyon / INSEP",
-              "dates": "2014 – 2016"
-            },
-            {
-              "degree": "Bac +3 Computer Engineering",
-              "school": "Universidad Autónoma de Occidente, Colombia",
-              "dates": "2004 – 2008"
-            }
-          ]
-        },
-        "certs": {
-          "title": "Certifications & complementary training",
-          "items": [
-            "Google Cloud Certified: Professional Cloud Architect",
-            "DAG Authoring for Apache Airflow 2 (Astronomer)"
-          ]
-        },
-        "contact": {
-          "title": "Contact"
-        },
-        "footer": "Luis Felipe Henao.",
-        "languages": {
-          "title": "Languages",
-          "heroLabel": "Languages",
-          "speak": "I speak",
-          "items": [
-            {
-              "code": "es",
-              "own": "Español",
-              "name": "Spanish",
-              "level": "Native",
-              "bar": 5,
-              "hero": true,
-              "hello": "¡Hola!"
-            },
-            {
-              "code": "fr",
-              "own": "Français",
-              "name": "French",
-              "level": "Fluent",
-              "bar": 4,
-              "hero": true,
-              "cefr": "C1",
-              "hello": "Bonjour !"
-            },
-            {
-              "code": "en",
-              "own": "English",
-              "name": "English",
-              "level": "Fluent",
-              "bar": 4,
-              "hero": true,
-              "cefr": "C1",
-              "hello": "Hello!"
-            },
-            {
-              "code": "it",
-              "own": "Italiano",
-              "name": "Italian",
-              "level": "Basic",
-              "bar": 2,
-              "hero": true,
-              "cefr": "A1",
-              "hello": "Ciao!"
-            }
-          ]
-        }
-      },
-      "es": {
-        "meta": {
-          "title": "Luis Felipe Henao | Ingeniero de Datos Senior",
-          "description": "Ingeniero de Datos Senior en París. Google Cloud Platform, BigQuery, Cloud Composer / Apache Airflow, Spark. Reduje ~80% la latencia de entrega de archivos."
-        },
-        "nav": {
-          "about": "Sobre mí",
-          "skills": "Habilidades",
-          "experience": "Experiencia",
-          "projects": "Proyectos",
-          "education": "Formación",
-          "contact": "Contacto",
-          "training": "Entrenamiento"
-        },
-        "hero": {
-          "location": "París, Francia",
-          "role": "Ingeniero de Datos Senior",
-          "summary": "Ingeniero de Datos Senior en LiveRamp en París: diseño y operación de plataformas de datos batch en Google Cloud Platform: BigQuery, Cloud Composer / Apache Airflow, Dataflow, Spark y Cloud Storage. Rediseñé pipelines ETL/ELT de archivos de clientes y reduje ~80% la latencia de extremo a extremo, y entregué un flujo multi-agente con validación humana que acortó un ciclo de aprobación de 4 semanas a 2 días. Google Cloud Professional Cloud Architect y certificado en Airflow; francés e inglés C1, español nativo, italiano A1.",
-          "scrollHint": "Pulsa ↓ o ↑ para pasar de sección",
-          "cv": "Descargar CV (PDF)",
-          "stats": [
-            {
-              "num": "80",
-              "unit": "%",
-              "label": "menos tiempo de procesamiento y entrega de archivos"
-            },
-            {
-              "num": "2",
-              "unit": " días",
-              "label": "ciclo de aprobación, antes de 4 semanas"
-            },
-            {
-              "num": "6",
-              "unit": "+",
-              "label": "años en ingeniería de datos"
-            }
-          ],
-          "stack": "GCP · BigQuery · Spark · Apache Airflow / Cloud Composer",
-          "badge": "Certificado Google Cloud · Professional Cloud Architect"
-        },
-        "about": {
-          "title": "Sobre mí",
-          "text": "Hola, soy Felipe, radicado en París. Me importan los sistemas claros, la entrega cuidadosa y las herramientas que facilitan el día a día de quien depende de los datos.\n\nFuera del trabajo me verás entrenando (correr, bici, fuerza y natación) y cambiando entre español, francés e inglés sin pensarlo. Aunque el español sea mi lengua materna, a veces se me nota el acento y mezclo las palabras. El italiano es A1: me alcanza para un ciao, un café y perderme contento."
-        },
-        "skills": {
-          "title": "Habilidades",
-          "groups": [
-            {
-              "name": "Plataforma de datos en la nube",
-              "items": [
-                "Google Cloud Platform (GCP)",
-                "BigQuery",
-                "Cloud Storage (GCS)",
-                "Dataflow (Apache Beam)",
-                "Pub/Sub",
-                "Cloud Composer"
-              ]
-            },
-            {
-              "name": "Procesamiento y modelado",
-              "items": [
-                "Apache Spark",
-                "ETL/ELT",
-                "Ingesta y entrega batch",
-                "SQL",
-                "Modelado de datos"
-              ]
-            },
-            {
-              "name": "Orquestación",
-              "items": [
-                "Apache Airflow / Cloud Composer (certificado)"
-              ]
-            },
-            {
-              "name": "Calidad y operaciones",
-              "items": [
-                "Controles de calidad de datos",
-                "Monitorización y alertas",
-                "Observabilidad",
-                "Fiabilidad en producción"
-              ]
-            },
-            {
-              "name": "Ingeniería",
-              "items": [
-                "Python",
-                "SQL",
-                "JavaScript",
-                "CI/CD (Jenkins, Git)",
-                "Code review"
-              ]
-            },
-            {
-              "name": "Adyacente",
-              "items": [
-                "Sistemas multi-agente",
-                "Validación humana (human-in-the-loop)",
-                "Entrega de identidad con enfoque de privacidad"
-              ]
-            }
-          ]
-        },
-        "experience": {
-          "title": "Experiencia",
-          "jobs": [
-            {
-              "role": "Ingeniero de Datos Senior",
-              "company": "LiveRamp",
-              "place": "París",
-              "dates": "Sept. 2020 – Presente",
-              "points": [
-                {
-                  "label": "Rendimiento de pipelines:",
-                  "text": "Reduje en ~80% la latencia de extremo a extremo del procesamiento y entrega de archivos a clientes rediseñando pipelines ETL/ELT en Apache Airflow / Cloud Composer con Dataflow (Apache Beam), Spark y Cloud Storage (GCS)."
-                },
-                {
-                  "label": "Plataforma de datos:",
-                  "text": "Diseño y opero pipelines batch fiables y cargas de data warehouse en BigQuery sobre Google Cloud Platform, con Pub/Sub, Cloud Storage y Cloud Composer para ingestión, transformación y entrega."
-                },
-                {
-                  "label": "Calidad y observabilidad:",
-                  "text": "Incorporo controles de calidad de datos, monitorización y alertas de pipelines para reforzar la fiabilidad en producción de las rutas críticas de entrega a clientes."
-                },
-                {
-                  "label": "Automatización Data Ethics:",
-                  "text": "Desarrollé una aplicación multi-agente con validación humana que automatiza revisiones éticas de publishers con enfoque de privacidad, acortando el ciclo de aprobación de cuatro semanas a dos días."
-                },
-                {
-                  "label": "Práctica de ingeniería:",
-                  "text": "Responsable de decisiones técnicas clave y de los code reviews con stakeholders de producto y negocio en servicios de datos en producción."
-                }
-              ]
-            }
-          ],
-          "earlier": {
-            "title": "Antes",
-            "items": [
-              {
-                "dates": "Julio 2020",
-                "text": "Desarrollador Web en Blorgania (Gennevilliers). Corregí un bug no reportado en el checkout móvil que bloqueaba las compras; habilitó pedidos por móvil e incrementó las ventas."
-              },
-              {
-                "dates": "2012 – 2019",
-                "text": "Tecnología y operaciones en París: soporte de la red para la prensa internacional en la UEFA EURO 2016 y liderazgo de equipos en operaciones hoteleras de alta presión. En 2020 cambié de carrera hacia la ingeniería de software y de datos."
-              }
-            ]
-          }
-        },
-        "projects": {
-          "title": "Proyectos profesionales",
-          "note": "Trabajo seleccionado; detalles limitados por privacidad",
-          "link": "Ver descripción del proyecto",
-          "featured": "Destacado",
-          "items": [
-            {
-              "title": "Pipeline de deduplicación",
-              "featured": true,
-              "text": "Pipeline ETL/ELT en Cloud Composer y Dataflow que redujo el tiempo de procesamiento de archivos de una semana a 10 minutos.",
+              "kind": "atWork",
+              "title": "Deduplication pipeline",
+              "text": "ETL/ELT pipeline on Cloud Composer and Dataflow that cut file processing time from one week to 10 minutes.",
               "href": "projects/deduplication.html",
               "stack": [
                 "Apache Airflow",
@@ -1106,9 +626,145 @@ const SiteLang = (() => {
                 "BigQuery",
                 "Cloud Storage",
                 "Python"
-              ]
+              ],
+              "link": "View project description",
+              "metric": "1 week → 10 min"
             },
             {
+              "kind": "own",
+              "title": "Training dashboard",
+              "text": "Personal bests, my road to the Paris Marathon 2027 and week-by-week training, from Garmin and Strava. A small pipeline for my own data.",
+              "href": "training.html",
+              "link": "Open dashboard",
+              "stack": [
+                "Python",
+                "React",
+                "Tailwind CSS",
+                "GitHub Actions",
+                "Garmin",
+                "Strava"
+              ],
+              "image": "assets/training-home.png"
+            },
+            {
+              "kind": "atWork",
+              "title": "Customer identity delivery pipeline",
+              "text": "Privacy-aware pipeline that matches customer files, exports hashed identifiers, and delivers results to cloud storage, with a match-rate safety check.",
+              "href": "projects/customer-identity-delivery.html",
+              "stack": [
+                "Python",
+                "Apache Airflow",
+                "BigQuery",
+                "Cloud Storage"
+              ],
+              "link": "View project description"
+            },
+            {
+              "kind": "atWork",
+              "title": "Retail point-of-sale ingestion pipeline",
+              "text": "Scheduled pipeline that lands multi-brand retail data in the EU analytics region on BigQuery, with per-table write strategies and load metrics.",
+              "href": "projects/retail-pos-ingestion.html",
+              "stack": [
+                "Python",
+                "Apache Airflow",
+                "BigQuery",
+                "Cloud Storage",
+                "SQL"
+              ],
+              "link": "View project description"
+            }
+          ]
+        },
+        "how": {
+          "title": "How I work",
+          "items": [
+            [
+              "Clear systems",
+              "The people who run a tool should be able to understand it."
+            ],
+            [
+              "Careful delivery",
+              "Quality checks, monitoring and alerts on the paths customers depend on."
+            ],
+            [
+              "People make the call",
+              "In the publisher review, AI agents do the work and a human stays in the loop."
+            ]
+          ]
+        },
+        "contact": {
+          "title": "Contact",
+          "cv": "Download CV (PDF)"
+        },
+        "footer": "Luis Felipe Henao.",
+        "languages": {
+          "speak": "I speak",
+          "items": [
+            {
+              "code": "es",
+              "name": "Spanish",
+              "level": "Native",
+              "hero": true
+            },
+            {
+              "code": "fr",
+              "name": "French",
+              "level": "Fluent",
+              "cefr": "C1",
+              "hero": true
+            },
+            {
+              "code": "en",
+              "name": "English",
+              "level": "Fluent",
+              "cefr": "C1",
+              "hero": true
+            },
+            {
+              "code": "it",
+              "name": "Italian",
+              "level": "Basic",
+              "cefr": "A1",
+              "hero": true
+            }
+          ]
+        }
+      },
+      "es": {
+        "meta": {
+          "title": "Luis Felipe Henao | Ingeniero de Datos Senior",
+          "description": "Hola, soy Felipe: ingeniero de datos senior en París. Construyo pipelines y herramientas con Google Cloud, BigQuery, Airflow y Spark. Trabajo, proyectos propios y running."
+        },
+        "nav": {
+          "work": "Proyectos",
+          "training": "Entrenamiento",
+          "contact": "Contacto",
+          "cv": "CV"
+        },
+        "skip": "Saltar al contenido",
+        "hero": {
+          "greeting": "Hola, soy Felipe.",
+          "intro": "Ingeniero de datos en París. Construyo pipelines y herramientas que facilitan las operaciones a quienes dependen de ellas.",
+          "life": "Lejos del teclado me encontrarás corriendo, pedaleando, levantando pesas o nadando, y estos días preparando mi segundo maratón: París 2027. Ven a decir hola.",
+          "role": "Ingeniero de Datos Senior en LiveRamp",
+          "certifiedLabel": "Certificaciones Google Cloud:",
+          "certs": [
+            "Cloud Architect",
+            "Generative AI Leader"
+          ]
+        },
+        "now": {
+          "title": "Ahora · diciembre de 2026",
+          "text": "Preparando el Maratón de París 2027 y construyendo mi propio panel de entrenamiento."
+        },
+        "work": {
+          "title": "Cosas que he construido",
+          "atWork": "En el trabajo",
+          "own": "Proyecto personal",
+          "note": "Trabajo seleccionado; detalles limitados por privacidad",
+          "items": [
+            {
+              "kind": "atWork",
               "title": "Revisión de publishers multi-agente",
               "text": "Aplicación multi-agente con validación humana que automatiza revisiones éticas de publishers con enfoque de privacidad y redujo el ciclo de aprobación de 4 semanas a 2 días.",
               "href": "projects/validation.html",
@@ -1119,287 +775,27 @@ const SiteLang = (() => {
                 "Google ADK",
                 "Vertex AI",
                 "React"
-              ]
+              ],
+              "link": "Ver descripción del proyecto",
+              "metric": "4 semanas → 2 días"
             },
             {
-              "title": "Pipeline de entrega de identidad de clientes",
-              "text": "Pipeline con enfoque de privacidad que cruza archivos de clientes, exporta identificadores hasheados y entrega los resultados en la nube, con una comprobación de tasa de coincidencia.",
-              "href": "projects/customer-identity-delivery.html",
+              "kind": "own",
+              "title": "PDF Toolkit",
+              "text": "Una app Android privada y sin conexión para unir, dividir, comprimir y proteger PDF. Hecha con Kotlin y Jetpack Compose.",
+              "href": "projects/pdf-toolkit.html",
+              "link": "Ver y descargar la app",
+              "image": "assets/pdf-toolkit-home.png",
               "stack": [
-                "Python",
-                "Apache Airflow",
-                "BigQuery",
-                "Cloud Storage"
+                "Kotlin",
+                "Jetpack Compose",
+                "Android"
               ]
             },
             {
-              "title": "Pipeline de ingesta de datos de venta minorista",
-              "text": "Pipeline programado que deposita datos de varias marcas en la región analítica de la UE sobre BigQuery, con estrategias de escritura por tabla y métricas de carga.",
-              "href": "projects/retail-pos-ingestion.html",
-              "stack": [
-                "Python",
-                "Apache Airflow",
-                "BigQuery",
-                "Cloud Storage",
-                "SQL"
-              ]
-            }
-          ],
-          "metric": {
-            "value": "1 semana → 10 min",
-            "label": "tiempo de procesamiento de archivos"
-          },
-          "featuredLink": "Leer el caso de estudio"
-        },
-        "personal": {
-          "title": "Más allá del trabajo",
-          "link": "Abrir panel",
-          "items": [
-            {
-              "title": "Panel de entrenamiento",
-              "text": "Mejores marcas, mi camino al Maratón de París 2027 y el entrenamiento semana a semana, desde Garmin y Strava. Un pequeño pipeline para mis propios datos.",
-              "href": "training.html"
-            },
-            {"title": "PDF Toolkit", "text": "Una app Android privada y sin conexión para unir, dividir, comprimir y proteger PDF. Hecha con Kotlin y Jetpack Compose.", "href": "projects/pdf-toolkit.html", "link": "Ver y descargar la app"}
-          ]
-        },
-        "education": {
-          "title": "Formación",
-          "items": [
-            {
-              "degree": "Bac +3 Concepteur Développeur d'Applications",
-              "school": "Simplon, París",
-              "dates": "2020 – 2021"
-            },
-            {
-              "degree": "Bac +2 Gestión Deportiva",
-              "school": "Université de Lyon / INSEP",
-              "dates": "2014 – 2016"
-            },
-            {
-              "degree": "Bac +3 Ingeniería Informática",
-              "school": "Universidad Autónoma de Occidente, Colombia",
-              "dates": "2004 – 2008"
-            }
-          ]
-        },
-        "certs": {
-          "title": "Certificaciones y formación complementaria",
-          "items": [
-            "Google Cloud Certified: Professional Cloud Architect",
-            "DAG Authoring for Apache Airflow 2 (Astronomer)"
-          ]
-        },
-        "contact": {
-          "title": "Contacto"
-        },
-        "footer": "Luis Felipe Henao.",
-        "languages": {
-          "title": "Idiomas",
-          "heroLabel": "Idiomas",
-          "speak": "Hablo",
-          "items": [
-            {
-              "code": "es",
-              "own": "Español",
-              "name": "Español",
-              "level": "Nativo",
-              "bar": 5,
-              "hero": true,
-              "hello": "¡Hola!"
-            },
-            {
-              "code": "fr",
-              "own": "Français",
-              "name": "Francés",
-              "level": "Fluido",
-              "bar": 4,
-              "hero": true,
-              "cefr": "C1",
-              "hello": "Bonjour !"
-            },
-            {
-              "code": "en",
-              "own": "English",
-              "name": "Inglés",
-              "level": "Fluido",
-              "bar": 4,
-              "hero": true,
-              "cefr": "C1",
-              "hello": "Hello!"
-            },
-            {
-              "code": "it",
-              "own": "Italiano",
-              "name": "Italiano",
-              "level": "Básico",
-              "bar": 2,
-              "hero": true,
-              "cefr": "A1",
-              "hello": "Ciao!"
-            }
-          ]
-        }
-      },
-      "fr": {
-        "meta": {
-          "title": "Luis Felipe Henao | Ingénieur Data Senior",
-          "description": "Ingénieur Data Senior à Paris. Google Cloud Platform, BigQuery, Cloud Composer / Apache Airflow, Spark. Latence de livraison fichiers réduite d'environ 80 %."
-        },
-        "nav": {
-          "about": "À propos",
-          "skills": "Compétences",
-          "experience": "Expérience",
-          "projects": "Projets",
-          "education": "Formation",
-          "contact": "Contact",
-          "training": "Entraînement"
-        },
-        "hero": {
-          "location": "Paris, France",
-          "role": "Ingénieur Data Senior",
-          "summary": "Ingénieur Data Senior chez LiveRamp à Paris : conception et exploitation de plateformes data batch sur Google Cloud Platform : BigQuery, Cloud Composer / Apache Airflow, Dataflow, Spark et Cloud Storage. Refonte des pipelines ETL/ELT de fichiers clients pour réduire d'environ 80 % la latence de bout en bout, et livraison d'un flux multi-agents avec validation humaine qui a ramené un cycle d'approbation de 4 semaines à 2 jours. Google Cloud Professional Cloud Architect et certifié Airflow ; français et anglais C1, espagnol langue maternelle, italien A1.",
-          "scrollHint": "Appuie sur ↓ ou ↑ pour changer de section",
-          "cv": "Télécharger le CV (PDF)",
-          "stats": [
-            {
-              "num": "80",
-              "unit": " %",
-              "label": "de temps de traitement et de livraison des fichiers en moins"
-            },
-            {
-              "num": "2",
-              "unit": " jours",
-              "label": "cycle d'approbation, contre 4 semaines"
-            },
-            {
-              "num": "6",
-              "unit": "+",
-              "label": "ans en data engineering"
-            }
-          ],
-          "stack": "GCP · BigQuery · Spark · Apache Airflow / Cloud Composer",
-          "badge": "Certifié Google Cloud · Professional Cloud Architect"
-        },
-        "about": {
-          "title": "À propos",
-          "text": "Hola, je suis Felipe, basé à Paris. J'accorde de l'importance aux systèmes clairs, à une livraison soignée et aux outils qui simplifient le quotidien de ceux qui s'appuient sur les données.\n\nEn dehors du travail, je m'entraîne (course, vélo, renforcement et natation) et je passe de l'espagnol au français et à l'anglais sans y penser. Même en espagnol, j'ai un accent et je mélange parfois les mots. L'italien est A1: de quoi dire ciao, commander un café et me perdre avec le sourire."
-        },
-        "skills": {
-          "title": "Compétences",
-          "groups": [
-            {
-              "name": "Plateforme data cloud",
-              "items": [
-                "Google Cloud Platform (GCP)",
-                "BigQuery",
-                "Cloud Storage (GCS)",
-                "Dataflow (Apache Beam)",
-                "Pub/Sub",
-                "Cloud Composer"
-              ]
-            },
-            {
-              "name": "Traitement et modélisation",
-              "items": [
-                "Apache Spark",
-                "ETL/ELT",
-                "Ingestion et livraison batch",
-                "SQL",
-                "Modélisation de données"
-              ]
-            },
-            {
-              "name": "Orchestration",
-              "items": [
-                "Apache Airflow / Cloud Composer (certifié)"
-              ]
-            },
-            {
-              "name": "Qualité et opérations",
-              "items": [
-                "Contrôles de qualité des données",
-                "Monitoring et alerting",
-                "Observabilité",
-                "Fiabilité en production"
-              ]
-            },
-            {
-              "name": "Ingénierie",
-              "items": [
-                "Python",
-                "SQL",
-                "JavaScript",
-                "CI/CD (Jenkins, Git)",
-                "Revue de code"
-              ]
-            },
-            {
-              "name": "Adjacents",
-              "items": [
-                "Systèmes multi-agents",
-                "Validation humaine (human-in-the-loop)",
-                "Livraison d'identités respectueuse de la vie privée"
-              ]
-            }
-          ]
-        },
-        "experience": {
-          "title": "Expérience",
-          "jobs": [
-            {
-              "role": "Ingénieur Data Senior",
-              "company": "LiveRamp",
-              "place": "Paris",
-              "dates": "Sept. 2020 – Aujourd'hui",
-              "points": [
-                {
-                  "label": "Performance des pipelines :",
-                  "text": "Réduction d'environ 80 % de la latence de bout en bout du traitement et de la livraison des fichiers clients en refondant les pipelines ETL/ELT sur Apache Airflow / Cloud Composer avec Dataflow (Apache Beam), Spark et Cloud Storage (GCS)."
-                },
-                {
-                  "label": "Plateforme data :",
-                  "text": "Conception et exploitation de pipelines batch fiables et de charges data warehouse BigQuery sur Google Cloud Platform, avec Pub/Sub, Cloud Storage et Cloud Composer pour l'ingestion, la transformation et la livraison."
-                },
-                {
-                  "label": "Qualité et observabilité :",
-                  "text": "Mise en place de contrôles de qualité des données, de monitoring et d'alerting des pipelines pour renforcer la fiabilité en production des parcours critiques de livraison clients."
-                },
-                {
-                  "label": "Automatisation Data Ethics :",
-                  "text": "Développement d'une application multi-agents avec validation humaine qui automatise des revues éthiques de publishers respectueuses de la vie privée, ramenant le cycle d'approbation de quatre semaines à deux jours."
-                },
-                {
-                  "label": "Pratique d'ingénierie :",
-                  "text": "Responsable des décisions techniques clés et des revues de code avec les parties prenantes produit et métier sur des services data en production."
-                }
-              ]
-            }
-          ],
-          "earlier": {
-            "title": "Avant",
-            "items": [
-              {
-                "dates": "Juillet 2020",
-                "text": "Développeur web chez Blorgania (Gennevilliers). Correction d'un bug non signalé sur le checkout mobile qui bloquait les achats ; a permis les commandes mobiles et augmenté les ventes."
-              },
-              {
-                "dates": "2012 – 2019",
-                "text": "Technologie et opérations à Paris : support réseau pour la presse internationale à l'UEFA EURO 2016 et encadrement d'équipes dans l'hôtellerie sous pression. En 2020, reconversion vers le développement logiciel et la data engineering."
-              }
-            ]
-          }
-        },
-        "projects": {
-          "title": "Projets professionnels",
-          "note": "Travaux sélectionnés ; détails limités pour des raisons de confidentialité",
-          "link": "Voir la description du projet",
-          "featured": "À la une",
-          "items": [
-            {
-              "title": "Pipeline de déduplication",
-              "featured": true,
-              "text": "Pipeline ETL/ELT sur Cloud Composer et Dataflow qui a réduit le temps de traitement des fichiers d'une semaine à 10 minutes.",
+              "kind": "atWork",
+              "title": "Pipeline de deduplicación",
+              "text": "Pipeline ETL/ELT en Cloud Composer y Dataflow que redujo el tiempo de procesamiento de archivos de una semana a 10 minutos.",
               "href": "projects/deduplication.html",
               "stack": [
                 "Apache Airflow",
@@ -1409,9 +805,145 @@ const SiteLang = (() => {
                 "BigQuery",
                 "Cloud Storage",
                 "Python"
-              ]
+              ],
+              "link": "Ver descripción del proyecto",
+              "metric": "1 semana → 10 min"
             },
             {
+              "kind": "own",
+              "title": "Panel de entrenamiento",
+              "text": "Mejores marcas, mi camino al Maratón de París 2027 y el entrenamiento semana a semana, desde Garmin y Strava. Un pequeño pipeline para mis propios datos.",
+              "href": "training.html",
+              "link": "Abrir panel",
+              "stack": [
+                "Python",
+                "React",
+                "Tailwind CSS",
+                "GitHub Actions",
+                "Garmin",
+                "Strava"
+              ],
+              "image": "assets/training-home.png"
+            },
+            {
+              "kind": "atWork",
+              "title": "Pipeline de entrega de identidad de clientes",
+              "text": "Pipeline con enfoque de privacidad que cruza archivos de clientes, exporta identificadores hasheados y entrega los resultados en la nube, con una comprobación de tasa de coincidencia.",
+              "href": "projects/customer-identity-delivery.html",
+              "stack": [
+                "Python",
+                "Apache Airflow",
+                "BigQuery",
+                "Cloud Storage"
+              ],
+              "link": "Ver descripción del proyecto"
+            },
+            {
+              "kind": "atWork",
+              "title": "Pipeline de ingesta de datos de venta minorista",
+              "text": "Pipeline programado que deposita datos de varias marcas en la región analítica de la UE sobre BigQuery, con estrategias de escritura por tabla y métricas de carga.",
+              "href": "projects/retail-pos-ingestion.html",
+              "stack": [
+                "Python",
+                "Apache Airflow",
+                "BigQuery",
+                "Cloud Storage",
+                "SQL"
+              ],
+              "link": "Ver descripción del proyecto"
+            }
+          ]
+        },
+        "how": {
+          "title": "Cómo trabajo",
+          "items": [
+            [
+              "Sistemas claros",
+              "Quienes usan una herramienta deben poder entenderla."
+            ],
+            [
+              "Entregas cuidadas",
+              "Controles de calidad, monitorización y alertas en las rutas de las que dependen los clientes."
+            ],
+            [
+              "Las personas deciden",
+              "En la revisión de publishers, los agentes de IA hacen el trabajo y una persona valida."
+            ]
+          ]
+        },
+        "contact": {
+          "title": "Contacto",
+          "cv": "Descargar CV (PDF)"
+        },
+        "footer": "Luis Felipe Henao.",
+        "languages": {
+          "speak": "Hablo",
+          "items": [
+            {
+              "code": "es",
+              "name": "Español",
+              "level": "Nativo",
+              "hero": true
+            },
+            {
+              "code": "fr",
+              "name": "Francés",
+              "level": "Fluido",
+              "cefr": "C1",
+              "hero": true
+            },
+            {
+              "code": "en",
+              "name": "Inglés",
+              "level": "Fluido",
+              "cefr": "C1",
+              "hero": true
+            },
+            {
+              "code": "it",
+              "name": "Italiano",
+              "level": "Básico",
+              "cefr": "A1",
+              "hero": true
+            }
+          ]
+        }
+      },
+      "fr": {
+        "meta": {
+          "title": "Luis Felipe Henao | Ingénieur Data Senior",
+          "description": "Hola, moi c'est Felipe : ingénieur data senior à Paris. Je construis des pipelines et des outils avec Google Cloud, BigQuery, Airflow et Spark. Travail, projets perso et course à pied."
+        },
+        "nav": {
+          "work": "Projets",
+          "training": "Entraînement",
+          "contact": "Contact",
+          "cv": "CV"
+        },
+        "skip": "Aller au contenu",
+        "hero": {
+          "greeting": "Hola, moi c'est Felipe.",
+          "intro": "Ingénieur data à Paris. Je construis des pipelines et des outils qui simplifient les opérations pour celles et ceux qui en dépendent.",
+          "life": "Loin du clavier, je cours, je roule, je soulève de la fonte ou je nage, et en ce moment je prépare mon deuxième marathon : Paris 2027. Venez dire hola.",
+          "role": "Ingénieur Data Senior chez LiveRamp",
+          "certifiedLabel": "Certifié Google Cloud :",
+          "certs": [
+            "Cloud Architect",
+            "Generative AI Leader"
+          ]
+        },
+        "now": {
+          "title": "En ce moment · décembre 2026",
+          "text": "Je prépare le Marathon de Paris 2027 et je construis mon propre tableau de bord d'entraînement."
+        },
+        "work": {
+          "title": "Ce que j'ai construit",
+          "atWork": "Au travail",
+          "own": "En perso",
+          "note": "Travaux sélectionnés ; détails limités pour des raisons de confidentialité",
+          "items": [
+            {
+              "kind": "atWork",
               "title": "Revue de publishers multi-agents",
               "text": "Application multi-agents avec validation humaine qui automatise des revues éthiques de publishers respectueuses de la vie privée et a ramené le cycle d'approbation de 4 semaines à 2 jours.",
               "href": "projects/validation.html",
@@ -1422,9 +954,58 @@ const SiteLang = (() => {
                 "Google ADK",
                 "Vertex AI",
                 "React"
+              ],
+              "link": "Voir la description du projet",
+              "metric": "4 semaines → 2 jours"
+            },
+            {
+              "kind": "own",
+              "title": "PDF Toolkit",
+              "text": "Une application Android privée et hors ligne pour fusionner, diviser, compresser et protéger des PDF. Écrite en Kotlin et Jetpack Compose.",
+              "href": "projects/pdf-toolkit.html",
+              "link": "Voir et télécharger l'application",
+              "image": "assets/pdf-toolkit-home.png",
+              "stack": [
+                "Kotlin",
+                "Jetpack Compose",
+                "Android"
               ]
             },
             {
+              "kind": "atWork",
+              "title": "Pipeline de déduplication",
+              "text": "Pipeline ETL/ELT sur Cloud Composer et Dataflow qui a réduit le temps de traitement des fichiers d'une semaine à 10 minutes.",
+              "href": "projects/deduplication.html",
+              "stack": [
+                "Apache Airflow",
+                "Cloud Composer",
+                "Dataflow",
+                "Apache Beam",
+                "BigQuery",
+                "Cloud Storage",
+                "Python"
+              ],
+              "link": "Voir la description du projet",
+              "metric": "1 semaine → 10 min"
+            },
+            {
+              "kind": "own",
+              "title": "Tableau de bord d'entraînement",
+              "text": "Records personnels, ma route vers le Marathon de Paris 2027 et l'entraînement semaine par semaine, depuis Garmin et Strava. Un petit pipeline pour mes propres données.",
+              "href": "training.html",
+              "link": "Ouvrir le tableau de bord",
+              "stack": [
+                "Python",
+                "React",
+                "Tailwind CSS",
+                "GitHub Actions",
+                "Garmin",
+                "Strava"
+              ],
+              "image": "assets/training-home.png"
+            },
+            {
+              "kind": "atWork",
               "title": "Pipeline de livraison d'identités clients",
               "text": "Pipeline respectueux de la vie privée qui rapproche les fichiers clients, exporte des identifiants hachés et livre les résultats dans le cloud, avec un contrôle du taux de correspondance.",
               "href": "projects/customer-identity-delivery.html",
@@ -1433,9 +1014,11 @@ const SiteLang = (() => {
                 "Apache Airflow",
                 "BigQuery",
                 "Cloud Storage"
-              ]
+              ],
+              "link": "Voir la description du projet"
             },
             {
+              "kind": "atWork",
               "title": "Pipeline d'ingestion des données de point de vente retail",
               "text": "Pipeline planifié qui dépose les données multi-marques dans la région analytique UE sur BigQuery, avec des stratégies d'écriture par table et des métriques de chargement.",
               "href": "projects/retail-pos-ingestion.html",
@@ -1445,101 +1028,62 @@ const SiteLang = (() => {
                 "BigQuery",
                 "Cloud Storage",
                 "SQL"
-              ]
-            }
-          ],
-          "metric": {
-            "value": "1 semaine → 10 min",
-            "label": "temps de traitement des fichiers"
-          },
-          "featuredLink": "Lire l'étude de cas"
-        },
-        "personal": {
-          "title": "Au-delà du travail",
-          "link": "Ouvrir le tableau de bord",
-          "items": [
-            {
-              "title": "Tableau de bord d'entraînement",
-              "text": "Records personnels, ma route vers le Marathon de Paris 2027 et l'entraînement semaine par semaine, depuis Garmin et Strava. Un petit pipeline pour mes propres données.",
-              "href": "training.html"
-            },
-            {"title": "PDF Toolkit", "text": "Une application Android privée et hors ligne pour fusionner, diviser, compresser et protéger des PDF. Écrite en Kotlin et Jetpack Compose.", "href": "projects/pdf-toolkit.html", "link": "Voir et télécharger l'application"}
-          ]
-        },
-        "education": {
-          "title": "Formation",
-          "items": [
-            {
-              "degree": "Bac +3 Concepteur Développeur d'Applications",
-              "school": "Simplon, Paris",
-              "dates": "2020 – 2021"
-            },
-            {
-              "degree": "Bac +2 Gestion du sport",
-              "school": "Université de Lyon / INSEP",
-              "dates": "2014 – 2016"
-            },
-            {
-              "degree": "Bac +3 Ingénierie informatique",
-              "school": "Universidad Autónoma de Occidente, Colombie",
-              "dates": "2004 – 2008"
+              ],
+              "link": "Voir la description du projet"
             }
           ]
         },
-        "certs": {
-          "title": "Certifications et formation complémentaire",
+        "how": {
+          "title": "Ma façon de travailler",
           "items": [
-            "Google Cloud Certified: Professional Cloud Architect",
-            "DAG Authoring for Apache Airflow 2 (Astronomer)"
+            [
+              "Des systèmes clairs",
+              "Les personnes qui utilisent un outil doivent pouvoir le comprendre."
+            ],
+            [
+              "Des livraisons soignées",
+              "Contrôles de qualité, monitoring et alerting sur les parcours dont dépendent les clients."
+            ],
+            [
+              "L'humain décide",
+              "Dans la revue des publishers, des agents IA font le travail et un humain valide."
+            ]
           ]
         },
         "contact": {
-          "title": "Contact"
+          "title": "Contact",
+          "cv": "Télécharger le CV (PDF)"
         },
         "footer": "Luis Felipe Henao.",
         "languages": {
-          "title": "Langues",
-          "heroLabel": "Langues",
           "speak": "Je parle",
           "items": [
             {
               "code": "es",
-              "own": "Español",
               "name": "Espagnol",
               "level": "Langue maternelle",
-              "bar": 5,
-              "hero": true,
-              "hello": "¡Hola!"
+              "hero": true
             },
             {
               "code": "fr",
-              "own": "Français",
               "name": "Français",
               "level": "Courant",
-              "bar": 4,
-              "hero": true,
               "cefr": "C1",
-              "hello": "Bonjour !"
+              "hero": true
             },
             {
               "code": "en",
-              "own": "English",
               "name": "Anglais",
               "level": "Courant",
-              "bar": 4,
-              "hero": true,
               "cefr": "C1",
-              "hello": "Hello!"
+              "hero": true
             },
             {
               "code": "it",
-              "own": "Italiano",
               "name": "Italien",
               "level": "Notions",
-              "bar": 2,
-              "hero": true,
               "cefr": "A1",
-              "hello": "Ciao!"
+              "hero": true
             }
           ]
         }
@@ -1551,78 +1095,20 @@ const SiteLang = (() => {
     const CAN_ANIMATE = !REDUCED && CAN_IO;
     if (CAN_ANIMATE) document.documentElement.classList.add('js-reveal');
     const io = CAN_ANIMATE ? new IntersectionObserver(onIntersect, { threshold: 0.15 }) : null;
-    const SECTION_IDS = ['top', 'experience', 'projects', 'personal', 'skills', 'education', 'languages', 'contact'];
-
     function onIntersect(entries, obs) {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const node = entry.target;
         obs.unobserve(node);
         node.classList.add('in');
-        if (node.classList.contains('stat')) countUp(node);
       });
     }
 
     function observe(root) {
       if (!io) return;
-      root.querySelectorAll('[data-reveal]:not([data-watch]), .stat:not([data-watch])').forEach(node => {
+      root.querySelectorAll('[data-reveal]:not([data-watch])').forEach(node => {
         node.dataset.watch = '';
         io.observe(node);
-      });
-    }
-
-    function sectionList() {
-      return SECTION_IDS.map(id => document.getElementById(id)).filter(Boolean);
-    }
-
-    function currentSectionIndex() {
-      const list = sectionList();
-      const marker = window.scrollY + 88;
-      let idx = 0;
-      for (let i = 0; i < list.length; i++) {
-        if (list[i].offsetTop <= marker + 2) idx = i;
-      }
-      return idx;
-    }
-
-    function goToSection(delta) {
-      const list = sectionList();
-      if (!list.length) return;
-      const next = Math.max(0, Math.min(list.length - 1, currentSectionIndex() + delta));
-      const target = list[next];
-      target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
-      try { history.replaceState(null, '', '#' + target.id); } catch (e) { /* history unavailable */ }
-    }
-
-    function isTypingTarget(el) {
-      if (!el || el === document.body || el === document.documentElement) return false;
-      const tag = (el.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return true;
-      if (el.isContentEditable) return true;
-      return false;
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (isTypingTarget(e.target)) return;
-      e.preventDefault();
-      goToSection(e.key === 'ArrowDown' ? 1 : -1);
-    });
-
-    function countUp(stat) {
-      stat.querySelectorAll('.count').forEach(node => {
-        const to = Number(node.dataset.to);
-        const start = performance.now();
-        const dur = 1100;
-        node.textContent = '0';
-        const tick = () => {
-          const p = Math.max(0, Math.min(1, (performance.now() - start) / dur));
-          const eased = 1 - Math.pow(1 - p, 3);
-          node.textContent = p < 1 ? String(Math.round(to * eased)) : node.dataset.to;
-          if (p < 1) setTimeout(tick, 16);
-        };
-        tick();
       });
     }
 
@@ -1651,21 +1137,6 @@ const SiteLang = (() => {
     window.addEventListener('scroll', updateHeader, { passive: true });
     updateHeader();
 
-    function renderStats(stats) {
-      const wrap = el('div', 'stats');
-      stats.forEach(s => {
-        const box = el('div', 'stat');
-        const value = el('p', 'stat-value');
-        const count = el('span', 'count', s.num);
-        count.dataset.to = s.num;
-        value.appendChild(count);
-        if (s.unit) value.appendChild(el('span', 'unit', s.unit));
-        box.append(value, el('p', 'stat-label', s.label));
-        wrap.appendChild(box);
-      });
-      return wrap;
-    }
-
     function el(tag, cls, text) {
       const node = document.createElement(tag);
       if (cls) node.className = cls;
@@ -1677,12 +1148,17 @@ const SiteLang = (() => {
       document.getElementById(id).textContent = text;
     }
 
-    function renderNav(t) {
+    function cvHref(lang) {
+      return 'assets/CV_Luis_Felipe_Henao_' + lang.toUpperCase() + '.pdf';
+    }
+
+    function renderNav(t, lang) {
       const nav = document.getElementById('nav');
       nav.textContent = '';
-      ['experience', 'projects', 'skills', 'education', 'contact'].forEach(key => {
-        const a = el('a', null, t.nav[key]);
-        a.href = '#' + key;
+      [['work', '#work'], ['training', 'training.html'], ['contact', '#contact'], ['cv', cvHref(lang)]].forEach(pair => {
+        const a = el('a', null, t.nav[pair[0]]);
+        a.href = pair[1];
+        if (pair[0] === 'cv') a.setAttribute('download', '');
         nav.appendChild(a);
       });
     }
@@ -1693,123 +1169,76 @@ const SiteLang = (() => {
       return chips;
     }
 
-    function renderSkills(t) {
-      const grid = document.getElementById('skills-grid');
-      grid.textContent = '';
-      t.skills.groups.forEach(group => {
-        const row = el('div', 'skill-row');
-        row.appendChild(el('h3', null, group.name));
-        row.appendChild(chipRow(group.items));
-        grid.appendChild(row);
+    // Line icons for the cards that have no screenshot, keyed by the page each card opens.
+    const WORK_ICONS = {
+      'validation': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15 11l2.5 2.5L22 9"/>',
+      'deduplication': '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/>',
+      'training': '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+      'customer-identity-delivery': '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 14h4"/>',
+      'retail-pos-ingestion': '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>'
+    };
+
+    function workIcon(href) {
+      const box = el('span', 'work-shot work-icon');
+      box.setAttribute('aria-hidden', 'true');
+      const key = href.split('/').pop().replace('.html', '');
+      box.innerHTML = '<svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + WORK_ICONS[key] + '</svg>';
+      return box;
+    }
+
+    function renderHeroCerts(t) {
+      const row = document.getElementById('hero-certs');
+      row.textContent = '';
+      row.appendChild(el('span', 'hero-certs-label', t.hero.certifiedLabel));
+      t.hero.certs.forEach(name => {
+        const pill = el('span', 'hero-lang');
+        const tick = el('span', 'hero-tick', '✓');
+        tick.setAttribute('aria-hidden', 'true');
+        pill.append(tick, el('span', null, name));
+        row.appendChild(pill);
       });
     }
 
-    function renderExperience(t) {
-      const list = document.getElementById('experience-list');
+    function renderWork(t) {
+      setText('work-title', t.work.title);
+      setText('work-note', t.work.note);
+      const list = document.getElementById('work-list');
       list.textContent = '';
-      t.experience.jobs.forEach(job => {
-        const row = el('article', 'xp');
-        row.appendChild(el('p', 'xp-date', job.dates));
-        const body = el('div', 'xp-body');
-        body.appendChild(el('h3', null, job.role));
-        body.appendChild(el('p', 'meta', job.company + ' · ' + job.place));
-        const points = el('ul');
-        job.points.forEach(point => {
-          const li = el('li', 'point');
-          if (point.label) li.appendChild(el('strong', null, point.label + ' '));
-          li.appendChild(document.createTextNode(point.text));
-          points.appendChild(li);
-        });
-        body.appendChild(points);
-        row.appendChild(body);
-        list.appendChild(row);
-      });
-      const earlier = t.experience.earlier;
-      const row = el('div', 'xp xp-earlier');
-      row.appendChild(el('p', 'xp-date', earlier.title));
-      const body = el('div', 'xp-body');
-      earlier.items.forEach(item => {
-        const p = el('p');
-        p.appendChild(el('strong', null, item.dates + ' · '));
-        p.appendChild(document.createTextNode(item.text));
-        body.appendChild(p);
-      });
-      row.appendChild(body);
-      list.appendChild(row);
-    }
-
-    function renderProjects(t) {
-      setText('projects-note', t.projects.note);
-      const grid = document.getElementById('projects-grid');
-      grid.textContent = '';
-      const items = t.projects.items;
-      const featured = items.find(item => item.featured);
-      if (featured) {
-        const box = el('article', 'feature');
-        const metric = el('div', 'feature-metric');
-        metric.appendChild(el('p', 'metric', t.projects.metric.value));
-        metric.appendChild(el('p', 'meta', t.projects.metric.label));
-        const body = el('div', 'feature-body');
-        body.appendChild(el('span', 'tag', t.projects.featured));
-        body.appendChild(el('h3', null, featured.title));
-        body.appendChild(el('p', null, featured.text));
-        body.appendChild(chipRow(featured.stack));
-        const link = el('a', 'btn', t.projects.featuredLink);
-        link.href = featured.href;
-        link.appendChild(el('span', 'sr-only', ': ' + featured.title));
-        body.appendChild(link);
-        box.append(metric, body);
-        grid.appendChild(box);
-      }
-      const minis = el('div', 'mini-grid');
-      items.filter(item => !item.featured).forEach(item => {
-        const card = el('a', 'card mini lift');
-        card.href = item.href;
-        card.appendChild(el('h3', null, item.title));
-        card.appendChild(el('p', null, item.text));
-        card.appendChild(chipRow(item.stack));
-        card.appendChild(el('span', 'mini-link', t.projects.link + ' →'));
-        minis.appendChild(card);
-      });
-      grid.appendChild(minis);
-    }
-
-    function renderPersonal(t) {
-      const grid = document.getElementById('personal-grid');
-      grid.textContent = '';
-      t.personal.items.forEach(item => {
-        const row = el('div', 'row-card');
-        const text = el('div');
-        text.appendChild(el('h3', null, item.title));
-        text.appendChild(el('p', 'meta', item.text));
-        const link = el('a', 'btn', item.link || t.personal.link);
+      t.work.items.forEach(item => {
+        const row = el('article', 'row-card work-card');
+        if (item.image) {
+          const shot = el('img', 'work-shot');
+          shot.src = item.image;
+          shot.alt = '';
+          shot.loading = 'lazy';
+          row.appendChild(shot);
+        } else {
+          row.appendChild(workIcon(item.href));
+        }
+        const body = el('div', 'work-body');
+        body.appendChild(el('span', 'tag', t.work[item.kind]));
+        body.appendChild(el('h3', null, item.title));
+        body.appendChild(el('p', 'meta', item.text));
+        if (item.stack) body.appendChild(chipRow(item.stack));
+        const link = el('a', 'mini-link', item.link + ' →');
         link.href = item.href;
         link.appendChild(el('span', 'sr-only', ': ' + item.title));
-        row.append(text, link);
-        grid.appendChild(row);
-      });
-    }
-
-    function renderEducation(t) {
-      const list = document.getElementById('education-list');
-      list.textContent = '';
-      t.education.items.forEach(item => {
-        const row = el('div', 'edu-row');
-        row.appendChild(el('p', 'xp-date', item.dates));
-        const body = el('div');
-        body.appendChild(el('h3', null, item.degree));
-        body.appendChild(el('p', 'meta', item.school));
+        body.appendChild(link);
         row.appendChild(body);
+        if (item.metric) row.appendChild(el('p', 'metric', item.metric));
         list.appendChild(row);
       });
-      const certs = document.getElementById('certs-list');
-      certs.textContent = '';
-      t.certs.items.forEach(item => certs.appendChild(el('li', null, item)));
     }
 
-    function levelText(item, lower) {
-      const word = lower ? item.level.toLowerCase() : item.level;
-      return item.cefr ? word + ' · ' + item.cefr : word;
+    function renderHow(t) {
+      setText('how-title', t.how.title);
+      const grid = document.getElementById('how-grid');
+      grid.textContent = '';
+      t.how.items.forEach(item => {
+        const card = el('div', 'how-card');
+        card.append(el('h3', null, item[0]), el('p', null, item[1]));
+        grid.appendChild(card);
+      });
     }
 
     const ITALIAN_FLAG = '<svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#CE2B37"/></svg>';
@@ -1828,29 +1257,6 @@ const SiteLang = (() => {
       });
     }
 
-    function renderLanguages(t) {
-      setText('languages-title', t.languages.title);
-      const grid = document.getElementById('languages-grid');
-      grid.textContent = '';
-      t.languages.items.forEach(item => {
-        const card = el('article', 'card lang-card');
-        const name = el('h3', null, item.own);
-        name.lang = item.code;
-        card.appendChild(name);
-        if (item.name !== item.own) card.appendChild(el('p', 'meta', item.name));
-        card.appendChild(el('span', 'pill lang-level', levelText(item, false)));
-        const bar = el('span', 'lang-bar');
-        bar.setAttribute('aria-hidden', 'true');
-        for (let n = 1; n <= 5; n++) bar.appendChild(el('i', n <= item.bar ? 'on' : null));
-        card.appendChild(bar);
-        const hello = el('span', 'lang-hello', '👋 ' + item.hello);
-        hello.lang = item.code;
-        hello.setAttribute('aria-hidden', 'true');
-        card.appendChild(hello);
-        grid.appendChild(card);
-      });
-    }
-
     function render(lang) {
       const t = T[lang];
       document.documentElement.lang = lang;
@@ -1859,39 +1265,18 @@ const SiteLang = (() => {
 
       SiteLang.renderButtons(document.getElementById('lang'), lang, switchLang);
       renderThemeToggle(lang);
-      renderNav(t);
-      setText('location', t.hero.location);
-      setText('role', t.hero.role);
-      setText('summary', t.hero.summary);
-      setText('stack', t.hero.stack);
-      setText('badge', t.hero.badge);
-      setText('scroll-hint', t.hero.scrollHint);
-      setText('cv', t.hero.cv);
-      document.getElementById('cv').href = 'assets/CV_Luis_Felipe_Henao_' + lang.toUpperCase() + '.pdf';
-      const heroStats = document.getElementById('hero-stats');
-      heroStats.textContent = '';
-      heroStats.appendChild(renderStats(t.hero.stats));
-      setText('about-title', t.about.title);
-      const about = document.getElementById('about-text');
-      about.textContent = '';
-      t.about.text.split('\n\n').forEach(block => {
-        const p = document.createElement('p');
-        p.textContent = block;
-        about.appendChild(p);
-      });
-      setText('skills-title', t.skills.title);
-      renderSkills(t);
-      setText('experience-title', t.experience.title);
-      renderExperience(t);
-      setText('projects-title', t.projects.title);
-      renderProjects(t);
-      setText('personal-title', t.personal.title);
-      renderPersonal(t);
-      setText('education-title', t.education.title);
-      renderEducation(t);
+      renderNav(t, lang);
+      setText('skip-link', t.skip);
+      ['greeting', 'intro', 'life', 'role'].forEach(key => setText(key, t.hero[key]));
       renderHeroLangs(t);
-      renderLanguages(t);
-      setText('certs-title', t.certs.title);
+      renderHeroCerts(t);
+      setText('now-title', t.now.title);
+      setText('now-text', t.now.text);
+      renderWork(t);
+      renderHow(t);
+      const cv = document.getElementById('cv-contact');
+      cv.textContent = t.contact.cv;
+      cv.href = cvHref(lang);
       setText('contact-title', t.contact.title);
       setText('footer', t.footer + ' © ' + new Date().getFullYear());
       observe(document);

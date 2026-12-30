@@ -56,7 +56,7 @@ def main():
     if not main_html:
         sys.exit("Chrome returned no <main>; is the path to Chrome right?")
     sections = "".join(re.findall(r"<section\b.*?</section>", main_html.group(1), re.S))
-    if "Senior Data Engineer" not in sections or 'id="projects-grid"' not in sections:
+    if "Senior Data Engineer" not in sections or "work-card" not in sections:
         sys.exit("Rendered page looks incomplete; not writing index.html")
 
     path = ROOT / "index.html"
