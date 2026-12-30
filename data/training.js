@@ -1,20 +1,20 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-12-29T02:44:39Z",
-  "period_start": "2025-12-29",
-  "period_end": "2026-12-29",
+  "generated_at": "2026-12-30T01:10:48Z",
+  "period_start": "2025-12-30",
+  "period_end": "2026-12-30",
   "totals": {
-    "km": 1934.1,
-    "hours": 195.5,
-    "elevation": 8820,
+    "km": 1930.4,
+    "hours": 195.3,
+    "elevation": 8813,
     "sessions": 185
   },
   "months": [
     {
       "month": "2025-12",
-      "km": 15.7,
-      "hours": 1.5,
-      "elevation": 52,
-      "sessions": 1
+      "km": 0.0,
+      "hours": 0.0,
+      "elevation": 0,
+      "sessions": 0
     },
     {
       "month": "2026-01",
@@ -95,16 +95,16 @@ window.TRAINING_DATA = {
     },
     {
       "month": "2026-12",
-      "km": 98.5,
-      "hours": 12.1,
-      "elevation": 490,
-      "sessions": 13
+      "km": 110.5,
+      "hours": 13.4,
+      "elevation": 535,
+      "sessions": 14
     }
   ],
   "weeks": [
     {
       "week": "2025-12-29",
-      "sessions": 4
+      "sessions": 3
     },
     {
       "week": "2026-01-05",
@@ -312,7 +312,7 @@ window.TRAINING_DATA = {
     },
     {
       "week": "2026-12-28",
-      "sessions": 1
+      "sessions": 2
     }
   ],
   "mix": {
@@ -335,6 +335,13 @@ window.TRAINING_DATA = {
     }
   },
   "recent": [
+    {
+      "date": "2026-12-29",
+      "category": "run",
+      "km": 12.05,
+      "seconds": 4661,
+      "elevation": 45
+    },
     {
       "date": "2026-12-28",
       "category": "run",
@@ -397,18 +404,11 @@ window.TRAINING_DATA = {
       "km": 0.0,
       "seconds": 2482,
       "elevation": 0
-    },
-    {
-      "date": "2026-12-14",
-      "category": "other",
-      "km": 0.0,
-      "seconds": 3026,
-      "elevation": 0
     }
   ],
   "year": {
     "year": 2026,
-    "run_km": 1907.9
+    "run_km": 1920.0
   },
   "pbs": {
     "best": [
@@ -433,8 +433,8 @@ window.TRAINING_DATA = {
         "date": "2026-05-03"
       }
     ],
-    "runs_checked": 497,
-    "runs_total": 497,
+    "runs_checked": 498,
+    "runs_total": 498,
     "complete": true
   },
   "predictions": {
