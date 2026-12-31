@@ -1,5 +1,5 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-12-31T09:55:03Z",
+  "generated_at": "2026-12-31T10:07:34Z",
   "period_start": "2025-12-31",
   "period_end": "2026-12-31",
   "totals": {
