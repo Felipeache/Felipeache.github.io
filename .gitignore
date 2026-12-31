@@ -4,3 +4,5 @@ __pycache__/
 /athlete-activities.json
 /athlete-activities*.json
 /athlete-activities*.json.tmp
+node_modules/
+dist/

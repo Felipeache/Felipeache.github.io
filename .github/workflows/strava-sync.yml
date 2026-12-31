@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write      # to start the publish workflow
 
 jobs:
   sync:
@@ -28,7 +29,8 @@ jobs:
           STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
         run: python3 scripts/sync_strava.py
 
-      - name: Commit the data file if it changed
+      - id: commit
+        name: Commit the data file if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -38,4 +40,12 @@ jobs:
           else
             git commit -m "Update Strava training data"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # Commits made by this job do not start other workflows, so publish explicitly.
+      - name: Publish the new data
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
