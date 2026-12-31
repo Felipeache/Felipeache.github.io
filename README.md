@@ -11,7 +11,8 @@ The personal site of Luis Felipe Henao, Senior Data Engineer: a home page, proje
 | `/` | Home page | `web/src/pages/home/` |
 | `/projects/*.html` | Deduplication, validation, customer identity delivery, retail point-of-sale ingestion, and the PDF Toolkit Android app (APK `assets/PdfToolkit-1.3.apk`; update the file name, MD5 and SHA-256 together for a new version) | `web/src/pages/project/`, one text file per project in `content/` |
 | `/training.html` | Training dashboard | `web/src/pages/training/` |
-| `/metro.html`, `/404.html` | Not migrated yet: plain HTML, published as they are | repository root |
+| `/metro.html` | Paris metro status (not linked from the home page) | `web/src/pages/metro/` |
+| `/404.html` | Shown by GitHub Pages for any missing address, with a small runner game, "Lost Page". Its links start at the root | `web/src/pages/not-found/` |
 | `CNAME` | Custom domain used by GitHub Pages (`henao.me`) | |
 
 Every React page has one HTML file under `web/` (title and link preview tags), an entry in `web/src/entries/`, and uses the shared header and footer in `web/src/layout/`.
@@ -29,7 +30,7 @@ npm run dev
 
 Page text lives in typed files, one entry per language (`en`, `es`, `fr`): `web/src/pages/home/content/` and `web/src/pages/project/content/`. The header's words are in `web/src/layout/strings.ts`. Styles shared by all pages are in `web/src/layout/base.css`; each page has its own CSS file beside it. Tailwind is used by the training page only.
 
-To add a page, list its HTML file in `PAGES` in `scripts/legacy-files.js`.
+To add a page, list its HTML file in `PAGES` in `scripts/site-files.js`, which also lists the files published as they are.
 
 ## Themes and languages
 
@@ -59,9 +60,7 @@ Custom events (via `siteTrack`):
 
 CV downloads: `click/cv-xx` is sent as Umami event `cv-download` with data `{ language: "en" | "es" | "fr" }`, so the Events view shows which CV was downloaded. Middle-clicks on the CV button are counted too. A CV opened from a direct link to the PDF outside the site (for example a shared `https://henao.me/assets/CV_Luis_Felipe_Henao_EN.pdf`) cannot be counted, because analytics scripts only run on HTML pages.
 
-What it does not record: names, email addresses, IP addresses, or anything that identifies a person. Each page loads the Umami script and `assets/analytics.js` in `<head>`. In the React pages, `web/src/lib/analytics.ts` counts visits, clicks and time on page; `metro.html` and `404.html` still do it with inline scripts.
-
-The training charts use [Chart.js](https://www.chartjs.org) 4.5.1, stored in `vendor/chart.umd.min.js` (MIT licence, copy in `vendor/CHART_JS_LICENSE.md`).
+What it does not record: names, email addresses, IP addresses, or anything that identifies a person. Each page loads the Umami script and `assets/analytics.js` in `<head>`. `web/src/lib/analytics.ts` counts visits, clicks and time on page.
 
 ## Training page (Garmin and Strava)
 

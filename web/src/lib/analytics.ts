@@ -1,4 +1,4 @@
-// siteTrack comes from assets/analytics.js, shared with the pages that are not migrated yet.
+// siteTrack comes from assets/analytics.js, a plain script each page loads.
 declare global {
   interface Window { siteTrack?: (path: string) => void }
 }

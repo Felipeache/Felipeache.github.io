@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" vite-ignore href="/assets/christmas.css">
+  <title>Paris metro status | Luis Felipe Henao</title>
+  <meta name="description" content="Live Paris metro line status and disruption history from Île-de-France Mobilités PRIM.">
+  <link rel="canonical" href="https://henao.me/metro.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Luis Felipe Henao">
+  <meta property="og:title" content="Paris metro status | Luis Felipe Henao">
+  <meta property="og:description" content="Live Paris metro line status and disruption history from Île-de-France Mobilités PRIM.">
+  <meta property="og:url" content="https://henao.me/metro.html">
+  <meta property="og:image" content="https://henao.me/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      var t = 'dark';
+      try { t = localStorage.getItem('site-theme') || 'dark'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="a1116ae4-e920-4ce0-a14b-6a8459cb377e"></script>
+  <script vite-ignore src="/assets/analytics.js"></script>
+  <script vite-ignore src="/data/metro.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/entries/metro.tsx"></script>
+</body>
+</html>

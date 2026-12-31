@@ -1,0 +1,7 @@
+.lost { text-align: center; }
+.lost .code { font-size: clamp(3.5rem, 14vw, 6rem); font-weight: 800; line-height: 1; color: var(--accent); margin: 0; }
+.lost .lead { margin: 0 auto 20px; }
+#game { display: block; width: 100%; height: 200px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#game:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lost .hint { font-size: 0.9rem; color: var(--muted); margin: 8px 0 24px; }
+.lost .links { justify-content: center; align-items: center; }
