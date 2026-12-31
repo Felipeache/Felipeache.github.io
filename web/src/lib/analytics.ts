@@ -18,8 +18,11 @@ function labelFor(a: HTMLAnchorElement): string {
   if (cv) return 'cv-' + cv[1].toLowerCase();
   if (a.hostname === 'www.linkedin.com') return 'linkedin';
   if (a.hostname === 'github.com') return 'github';
-  if (href === '#contact') return 'contact-button';
-  if (href.startsWith('#')) return 'section/' + href.slice(1);
+  // The header links to home sections as "#work" on the home page and "/#work" elsewhere.
+  const section = href.match(/^\/?#(.*)$/);
+  if (section) return section[1] === 'contact' ? 'contact-button' : 'section/' + section[1];
+  if (a.classList.contains('back')) return 'back';
+  if (href.endsWith('.apk')) return 'apk-pdf-toolkit';
   const page = PAGES.find(([part]) => href.includes(part));
   if (page) return page[1];
   return a.hostname.includes('strava.com') ? 'strava' : 'other';

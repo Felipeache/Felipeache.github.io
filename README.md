@@ -1,42 +1,35 @@
 # Luis Felipe Henao: personal site
 
-A one-page personal site for Luis Felipe Henao, Senior Data Engineer, with two detail pages for private projects. It is written in Spanish, English, and French, and has no build step and no dependencies.
+The personal site of Luis Felipe Henao, Senior Data Engineer: a home page, project pages and a training dashboard. It is written in React and TypeScript and built with Vite. The home and project pages are in Spanish, English and French.
 
 **Live:** https://felipeache.github.io (https://henao.me once the custom domain is active)
 
 ## Pages
 
-| File | Contents |
-|---|---|
-| `index.html` | Home page: hero, about, skills, experience, projects, education, contact |
-| `projects/deduplication.html` | Detail page for the deduplication pipeline |
-| `projects/validation.html` | Detail page for the agentic validation website |
-| `projects/customer-identity-delivery.html` | Detail page for the customer identity delivery pipeline |
-| `projects/retail-pos-ingestion.html` | Detail page for the retail point-of-sale ingestion pipeline |
-| `projects/pdf-toolkit.html` | Personal project: the PDF Toolkit Android app, with the APK download (`assets/PdfToolkit-1.3.apk`) and its MD5 and SHA-256. Update the file name and both hashes together for a new version |
-| `404.html` | Shown by GitHub Pages for any missing address, with a small runner game, "Lost Page". Uses root-relative paths |
-| `CNAME` | Custom domain used by GitHub Pages (`henao.me`) |
+| Address | Contents | Source |
+|---|---|---|
+| `/` | Home page | `web/src/pages/home/` |
+| `/projects/*.html` | Deduplication, validation, customer identity delivery, retail point-of-sale ingestion, and the PDF Toolkit Android app (APK `assets/PdfToolkit-1.3.apk`; update the file name, MD5 and SHA-256 together for a new version) | `web/src/pages/project/`, one text file per project in `content/` |
+| `/training.html` | Training dashboard | `web/src/pages/training/` |
+| `/metro.html`, `/404.html` | Not migrated yet: plain HTML, published as they are | repository root |
+| `CNAME` | Custom domain used by GitHub Pages (`henao.me`) | |
 
-Each page is self-contained. Its styles and scripts are inline, so the page opens by double-clicking the file.
+Every React page has one HTML file under `web/` (title and link preview tags), an entry in `web/src/entries/`, and uses the shared header and footer in `web/src/layout/`.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder:
-
 ```bash
-cd ~/Documents/Codes/personal-site
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then visit http://localhost:8000.
+`npm run build` checks the code (lint, types, tests) and writes the site to `dist/`; `npm run preview` serves that. `.github/workflows/deploy.yml` runs the same build and publishes `dist/` to GitHub Pages from `main`.
 
-## Edit the content
+## Edit the content and styles
 
-Each page keeps its text in a `const T` object inside its `<script>` block, with one entry per language: `en`, `es`, and `fr`. Keep the same keys in every language, and change the text in `T` rather than in the HTML.
+Page text lives in typed files, one entry per language (`en`, `es`, `fr`): `web/src/pages/home/content/` and `web/src/pages/project/content/`. The header's words are in `web/src/layout/strings.ts`. Styles shared by all pages are in `web/src/layout/base.css`; each page has its own CSS file beside it. Tailwind is used by the training page only.
 
-## Edit the styles and behaviour
-
-The CSS is in each page's `<style>` block, and the JavaScript is in its `<script>` blocks. A change to a shared style, the theme code, or the language switcher must be made in all three pages.
+To add a page, list its HTML file in `PAGES` in `scripts/legacy-files.js`.
 
 ## Themes and languages
 
@@ -66,19 +59,19 @@ Custom events (via `siteTrack`):
 
 CV downloads: `click/cv-xx` is sent as Umami event `cv-download` with data `{ language: "en" | "es" | "fr" }`, so the Events view shows which CV was downloaded. Middle-clicks on the CV button are counted too. A CV opened from a direct link to the PDF outside the site (for example a shared `https://henao.me/assets/CV_Luis_Felipe_Henao_EN.pdf`) cannot be counted, because analytics scripts only run on HTML pages.
 
-What it does not record: names, email addresses, IP addresses, or anything that identifies a person. Each page loads the Umami script and `assets/analytics.js` in `<head>`, plus two inline scripts before `</body>` (time on page; navigation and clicks). If you add a page, copy those.
+What it does not record: names, email addresses, IP addresses, or anything that identifies a person. Each page loads the Umami script and `assets/analytics.js` in `<head>`. In the React pages, `web/src/lib/analytics.ts` counts visits, clicks and time on page; `metro.html` and `404.html` still do it with inline scripts.
 
 The training charts use [Chart.js](https://www.chartjs.org) 4.5.1, stored in `vendor/chart.umd.min.js` (MIT licence, copy in `vendor/CHART_JS_LICENSE.md`).
 
 ## Training page (Garmin and Strava)
 
-`training.html` (English only) shows all-time personal bests, the race plan for the Paris Marathon 2027 with a week-by-week view of past training, a training calendar, a summary, the latest run and training load. It uses React, Babel, Tailwind and Lucide from public CDNs.
+`training.html` (English only) shows all-time personal bests, the race plan for the Paris Marathon 2027 with a week-by-week view of past training, a training calendar, a summary, the latest run and training load. It is built with the rest of the site, and reads `data/athlete.js` and `data/training.js` when it opens.
 
 How it works:
 - `scripts/athlete_garmin.py` fetches activities and recovery data from Garmin, and `scripts/athlete_dashboard_build.py` writes `data/athlete.js`, which is **public**. Activity names and routes are not included. `scripts/athlete_plan.py` holds the plan's weekly volumes and race dates.
 - Recovery data (sleep, HRV, resting heart rate, stress) goes only to `athlete-private.js`, which is gitignored. The Recovery card appears only where that file exists. The snapshot `athlete-activities.json` is gitignored too: never commit it.
 - `.github/workflows/athlete-sync.yml` runs daily at 20:30 UTC and commits `data/athlete.js`. It needs the `GARMIN_API_KEY` secret (a Garmin Connect personal API key).
-- On your own computer, `athlete.command` refreshes both files and opens the page. The key is read from `~/.config/garmin/connect-personal-api-key`.
+- On your own computer, `athlete.command` refreshes both files and opens the page through the development server (it needs Node), which is the only place `athlete-private.js` is served. The key is read from `~/.config/garmin/connect-personal-api-key`.
 - `scripts/sync_strava.py` still writes `data/training.js`, for the personal bests on `training.html`. Routes, maps, coordinates and activity names are never saved.
 - `.github/workflows/strava-sync.yml` runs it once a day at 20:00 UTC.
 
@@ -112,15 +105,11 @@ Credit Île-de-France Mobilités / PRIM on the page. This project is not affilia
 
 ## Pre-rendered English content
 
-Crawlers, LinkedIn previews and ATS scrapers do not run JavaScript, so `index.html` carries a baked copy of the rendered English sections between `<!-- prerender:start -->` and `<!-- prerender:end -->`. The browser still re-renders everything on load, so Spanish and French are unaffected. After you change text in `T` or the render functions, refresh the copy and commit `index.html`:
-
-```bash
-python3 scripts/prerender.py   # needs Google Chrome; set CHROME to override the macOS path
-```
+Crawlers and link previews often do not run JavaScript, so the build writes the English home and project pages into their HTML (`web/src/entry-server.tsx` and `scripts/postbuild.js`). Nothing to do by hand.
 
 ## Languages
 
-Spoken languages appear twice: a row of flag pills in the hero under "I speak" (the languages with `hero: true`, linking down) and a Languages section (all four, one card each with a level pill and a decorative five-segment indicator). Both are rendered from `T.*.languages` in `index.html`: each item has its own-language name, the page-language name, a level word, an optional CEFR code (`cefr`), the indicator value (`bar`) and whether it shows in the hero (`hero`). Order is fixed (Spanish, French, English, Italian), the same as the CVs. Levels are self-assessed, so keep the site, the CVs and LinkedIn wording the same. Hovering (or tapping) a card shows a greeting bubble in that card's language, from `hello`.
+The hero of the home page shows the spoken languages as flag pills, from `languages` in `web/src/pages/home/content/`. Levels are self-assessed, so keep the site, the CVs and LinkedIn wording the same.
 
 ## CV downloads
 
@@ -137,24 +126,16 @@ The script uses the macOS Arial fonts. The public CV has no phone number or stre
 
 A tree button in the header (next to the theme toggle) turns on a Christmas look. It is off by default and the choice is saved in `localStorage` under `site-xmas`.
 
-- `assets/christmas.js` and `assets/christmas.css` hold everything, and every page loads them with two tags in `<head>` (`../assets/...` on the project pages). If you add a page, copy both tags.
+- `assets/christmas.js` and `assets/christmas.css` hold everything. Each page links the CSS in `<head>`; the React pages load the script after rendering (`web/src/hooks/useChristmas.ts`).
 - The button is festive red while off (it pulses until a first use) and green while on, with a hover/focus tooltip in EN/ES/FR.
 - When on: red and green accent colours (both themes), slow, time-based snow in red, white and green, a string of lights under the header, a greeting line, a Santa hat on the portrait (home page), and three emoji characters floating in each bottom corner (snowman, Santa and gift on the left; gift, reindeer and tree on the right). The snow, the twinkling and the bobbing stop for visitors who prefer reduced motion.
-- When off, all of it is removed, and the page is the normal site. The pre-rendered copy in `index.html` is always the normal site.
+- When off, all of it is removed, and the page is the normal site. The pre-rendered HTML is always the normal site.
 - Analytics labels: `click/christmas-on` and `click/christmas-off`.
-- To remove the feature, delete the two asset files and the two `<head>` tags on each page.
+- To remove the feature, delete the two asset files, the `<head>` tags and `useChristmas`.
 
 ## Deploy
 
-GitHub Pages serves the `main` branch, root folder. To publish a change:
-
-```bash
-git add -A
-git commit -m "Describe the change"
-git push origin main
-```
-
-The site rebuilds in about a minute.
+Merging to `main` runs `.github/workflows/deploy.yml`, which checks, builds and publishes the site. The data jobs start the same workflow when they commit new data.
 
 ## Custom domain
 
