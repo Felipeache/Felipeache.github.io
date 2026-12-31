@@ -17,7 +17,7 @@ const Moon = () => (
 );
 
 /** Which page the header is on; its link is highlighted. */
-export type Page = 'home' | 'project' | 'training';
+export type Page = 'home' | 'project' | 'training' | 'other';
 
 interface Props {
   site: SiteSettings;
