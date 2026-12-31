@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" vite-ignore href="/assets/christmas.css">
+  <title>My training | Luis Felipe Henao</title>
+  <meta name="description" content="My training: personal bests, road to the Paris Marathon 2027 and past weeks.">
+  <link rel="canonical" href="https://henao.me/training.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Luis Felipe Henao">
+  <meta property="og:title" content="My training | Luis Felipe Henao">
+  <meta property="og:description" content="My training: personal bests, road to the Paris Marathon 2027 and past weeks.">
+  <meta property="og:url" content="https://henao.me/training.html">
+  <meta property="og:image" content="https://henao.me/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      var t = 'dark';
+      try { t = localStorage.getItem('site-theme') || 'dark'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="a1116ae4-e920-4ce0-a14b-6a8459cb377e"></script>
+  <script vite-ignore src="/assets/analytics.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script vite-ignore src="/data/athlete.js"></script>
+  <!-- Recovery data: the file exists only on my own computer and is never published. -->
+  <script vite-ignore src="/athlete-private.js" onerror="this.remove()"></script>
+  <script vite-ignore src="/data/training.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/entries/training.tsx"></script>
+</body>
+</html>

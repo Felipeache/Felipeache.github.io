@@ -1,6 +1,6 @@
-import type { Lang } from '../content';
+export type Lang = 'en' | 'es' | 'fr';
 
-// Same key as the pages that are not migrated yet, so the choice follows the visitor.
+// The same key the site has always used, so a visitor's choice carries over.
 const KEY = 'site-lang';
 
 export const LANGS: Lang[] = ['es', 'en', 'fr'];
@@ -20,4 +20,4 @@ export function storeLanguage(lang: Lang): void {
   try { localStorage.setItem(KEY, lang); } catch { /* storage unavailable */ }
 }
 
-export const cvHref = (lang: Lang) => `assets/CV_Luis_Felipe_Henao_${lang.toUpperCase()}.pdf`;
+export const cvHref = (lang: Lang) => `/assets/CV_Luis_Felipe_Henao_${lang.toUpperCase()}.pdf`;

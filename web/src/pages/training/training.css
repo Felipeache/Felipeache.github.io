@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { background: rgb(var(--c-bg)); font-family: Inter, system-ui, sans-serif; }
+
+/* Tailwind's reset, limited to the training content so it cannot restyle the shared header. */
+.training { line-height: 1.5; }
+:where(.training), :where(.training) *, :where(.training) ::before, :where(.training) ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+:where(.training) :is(h1, h2, h3, p, ul, ol, figure) { margin: 0; }
+:where(.training) :is(h1, h2, h3) { font-size: inherit; font-weight: inherit; line-height: inherit; }
+:where(.training) :is(ul, ol) { list-style: none; padding: 0; }
+:where(.training) li { margin: 0; }
+:where(.training) a { color: inherit; text-decoration: inherit; }
+:where(.training) b { font-weight: bolder; }
+:where(.training) button { font: inherit; letter-spacing: inherit; color: inherit; margin: 0; padding: 0; text-transform: none; background: transparent; cursor: pointer; }
+:where(.training) button:disabled { cursor: default; }
+:where(.training) :is(svg, img) { display: block; vertical-align: middle; }
+:where(.training) [hidden] { display: none; }
+:root { --c-bg: 15 17 21; --c-card: 24 27 32; --c-line: 37 42 50; --pb-bg: #171e2d; --gold: #e0b030; }
+:root[data-theme="light"] { --c-bg: 232 239 249; --c-card: 243 247 253; --c-line: 201 214 232; --pb-bg: #ffffff; --gold: #a87400; }
+[data-theme="light"] .training :is(.text-zinc-100, .text-zinc-200) { color: #1d2433; }
+[data-theme="light"] .training .text-zinc-300 { color: #2f3a4d; }
+[data-theme="light"] .training :is(.text-zinc-400, .text-zinc-500) { color: #5b6474; }
+[data-theme="light"] .training .text-zinc-600 { color: #7b8494; }
+[data-theme="light"] .training .text-amber-300 { color: #92580a; }
+[data-theme="light"] .training .text-emerald-400 { color: #0b7a55; }
+[data-theme="light"] .training .text-rose-400 { color: #be123c; }
+.num { font-variant-numeric: tabular-nums; }
+.bar { transition: height .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.pop { animation: pop .3s ease both; }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: rgb(var(--c-line)); border-radius: 8px; }
+.trophies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 900px) { .trophies { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.trophy-card { min-width: 0; padding: 14px 16px; text-align: center; background: var(--pb-bg); border: 1px solid var(--border); border-radius: 10px; }
+.trophy-head { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; margin-bottom: 8px; }
+.trophy-head h3 { font-size: .98rem; font-weight: 700; line-height: 1.25; }
+.trophy { width: 40px; height: 40px; flex: 0 0 40px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.trophy.earned { stroke: var(--gold); fill: rgba(224, 176, 48, .18); }
+.trophy-time { font-size: clamp(1.5rem, 4vw, 1.9rem); font-weight: 700; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.trophy-date { margin-top: 8px; font-size: .92rem; color: var(--muted); }
+@media (max-width: 480px) { .trophy-head h3 { font-size: .85rem; } }
+/* Personal bests: a gold glint crosses each card every 6 s, one card after another */
+.trophy-card { position: relative; overflow: hidden; }
+.trophy-card::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; pointer-events: none;
+background: linear-gradient(90deg, transparent, rgba(224, 176, 48, .22), transparent); transform: skewX(-20deg); animation: shine 6s ease-in-out infinite; }
+.trophy-card:nth-child(2)::after { animation-delay: .4s; }
+.trophy-card:nth-child(3)::after { animation-delay: .8s; }
+.trophy-card:nth-child(4)::after { animation-delay: 1.2s; }
+@keyframes shine { 0% { left: -60%; } 20%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .trophy-card::after { display: none; } }
