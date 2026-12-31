@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write      # to start the publish workflow
 
 jobs:
   sync:
@@ -27,7 +28,8 @@ jobs:
           python3 scripts/athlete_garmin.py
           python3 scripts/athlete_dashboard_build.py
 
-      - name: Commit the data file if it changed
+      - id: commit
+        name: Commit the data file if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -38,4 +40,12 @@ jobs:
             git commit -m "Update Garmin training data"
             git pull --rebase
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # Commits made by this job do not start other workflows, so publish explicitly.
+      - name: Publish the new data
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
