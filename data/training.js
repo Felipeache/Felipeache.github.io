@@ -1,21 +1,14 @@
 window.TRAINING_DATA = {
-  "generated_at": "2026-12-31T10:07:34Z",
-  "period_start": "2025-12-31",
-  "period_end": "2026-12-31",
+  "generated_at": "2027-01-01T01:11:12Z",
+  "period_start": "2026-01-01",
+  "period_end": "2027-01-01",
   "totals": {
-    "km": 1934.1,
-    "hours": 195.7,
-    "elevation": 8852,
-    "sessions": 186
+    "km": 1941.1,
+    "hours": 196.5,
+    "elevation": 8925,
+    "sessions": 187
   },
   "months": [
-    {
-      "month": "2025-12",
-      "km": 0.0,
-      "hours": 0.0,
-      "elevation": 0,
-      "sessions": 0
-    },
     {
       "month": "2026-01",
       "km": 260.5,
@@ -95,10 +88,17 @@ window.TRAINING_DATA = {
     },
     {
       "month": "2026-12",
-      "km": 114.2,
-      "hours": 13.7,
-      "elevation": 574,
-      "sessions": 15
+      "km": 121.2,
+      "hours": 14.5,
+      "elevation": 647,
+      "sessions": 16
+    },
+    {
+      "month": "2027-01",
+      "km": 0.0,
+      "hours": 0.0,
+      "elevation": 0,
+      "sessions": 0
     }
   ],
   "weeks": [
@@ -312,11 +312,11 @@ window.TRAINING_DATA = {
     },
     {
       "week": "2026-12-28",
-      "sessions": 3
+      "sessions": 4
     }
   ],
   "mix": {
-    "run": 162,
+    "run": 163,
     "other": 11,
     "strength": 7,
     "swim": 6
@@ -335,6 +335,13 @@ window.TRAINING_DATA = {
     }
   },
   "recent": [
+    {
+      "date": "2026-12-31",
+      "category": "run",
+      "km": 7.05,
+      "seconds": 2914,
+      "elevation": 73
+    },
     {
       "date": "2026-12-30",
       "category": "run",
@@ -397,18 +404,11 @@ window.TRAINING_DATA = {
       "km": 0.0,
       "seconds": 2801,
       "elevation": 0
-    },
-    {
-      "date": "2026-12-15",
-      "category": "run",
-      "km": 5.9,
-      "seconds": 2580,
-      "elevation": 0
     }
   ],
   "year": {
-    "year": 2026,
-    "run_km": 1923.7
+    "year": 2027,
+    "run_km": 0.0
   },
   "pbs": {
     "best": [
@@ -433,8 +433,8 @@ window.TRAINING_DATA = {
         "date": "2026-05-03"
       }
     ],
-    "runs_checked": 499,
-    "runs_total": 499,
+    "runs_checked": 500,
+    "runs_total": 500,
     "complete": true
   },
   "predictions": {
