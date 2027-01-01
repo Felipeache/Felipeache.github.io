@@ -4725,20 +4725,29 @@ window.ATHLETE = {
    "moving_s": 1354,
    "elev": 39,
    "effort": 21
+  },
+  {
+   "date": "2026-12-31",
+   "sport": "Run",
+   "group": "Run",
+   "km": 7.053,
+   "moving_s": 2255,
+   "elev": 73,
+   "effort": 51
   }
  ],
  "name": "Luis Felipe Henao",
  "initials": "LH",
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "source": "Garmin",
  "effortLabel": "Effort (estimate)",
  "ranges": {
   "Last 7 Days": {
    "All": {
-    "dist": 55.4,
-    "elev": 287,
-    "time": 328.9,
-    "effort": 283,
+    "dist": 62.5,
+    "elev": 360,
+    "time": 366.5,
+    "effort": 334,
     "avg": {
      "dist": 22.3,
      "elev": 107.2,
@@ -4750,33 +4759,33 @@ window.ATHLETE = {
       17.7,
       24.6,
       22.2,
-      55.4
+      62.5
      ],
      "elev": [
       89,
       136,
       87,
-      287
+      360
      ],
      "time": [
-      195.7,
-      225.3,
-      207.8,
-      328.9
+      138.1,
+      266.8,
+      166.3,
+      366.5
      ],
      "effort": [
-      370,
-      425,
-      433,
-      283
+      256,
+      487,
+      371,
+      334
      ]
     }
    },
    "Run": {
-    "dist": 55.4,
-    "elev": 287,
-    "time": 328.9,
-    "effort": 283,
+    "dist": 62.5,
+    "elev": 360,
+    "time": 366.5,
+    "effort": 334,
     "avg": {
      "dist": 22.3,
      "elev": 107.2,
@@ -4788,25 +4797,25 @@ window.ATHLETE = {
       17.7,
       24.6,
       22.2,
-      55.4
+      62.5
      ],
      "elev": [
       89,
       136,
       87,
-      287
+      360
      ],
      "time": [
       89.7,
       127.1,
       116.8,
-      328.9
+      366.5
      ],
      "effort": [
       177,
       264,
       305,
-      283
+      334
      ]
     }
    },
@@ -4889,10 +4898,10 @@ window.ATHLETE = {
   },
   "Last 30 Days": {
    "All": {
-    "dist": 119.9,
-    "elev": 599,
-    "time": 957.7,
-    "effort": 1511,
+    "dist": 127.0,
+    "elev": 672,
+    "time": 995.3,
+    "effort": 1562,
     "avg": {
      "dist": 87.9,
      "elev": 360.5,
@@ -4901,36 +4910,36 @@ window.ATHLETE = {
     },
     "spark": {
      "dist": [
-      104.0,
+      99.7,
       85.1,
       88.0,
-      119.9
+      127.0
      ],
      "elev": [
-      417,
+      406,
       336,
       226,
-      599
+      672
      ],
      "time": [
-      598.2,
-      636.7,
-      918.5,
-      957.7
+      574.1,
+      686.2,
+      868.9,
+      995.3
      ],
      "effort": [
-      1007,
-      1205,
-      1584,
-      1511
+      980,
+      1294,
+      1495,
+      1562
      ]
     }
    },
    "Run": {
-    "dist": 119.9,
-    "elev": 599,
-    "time": 662.5,
-    "effort": 1029,
+    "dist": 127.0,
+    "elev": 672,
+    "time": 700.1,
+    "effort": 1080,
     "avg": {
      "dist": 87.7,
      "elev": 360.5,
@@ -4939,28 +4948,28 @@ window.ATHLETE = {
     },
     "spark": {
      "dist": [
-      104.0,
+      99.7,
       84.3,
       88.0,
-      119.9
+      127.0
      ],
      "elev": [
-      417,
+      406,
       336,
       226,
-      599
+      672
      ],
      "time": [
-      561.6,
+      537.5,
       433.6,
       450.1,
-      662.5
+      700.1
      ],
      "effort": [
-      932,
+      905,
       791,
       987,
-      1029
+      1080
      ]
     }
    },
@@ -5043,78 +5052,78 @@ window.ATHLETE = {
   },
   "YTD": {
    "All": {
-    "dist": 2004.6,
-    "elev": 9058,
-    "time": 12522.0,
-    "effort": 16181,
+    "dist": 0,
+    "elev": 0,
+    "time": 0.0,
+    "effort": 0,
     "avg": {
-     "dist": 175.6,
-     "elev": 769.7,
-     "time": 1071.6,
-     "effort": 1322.5
+     "dist": 167.6,
+     "elev": 760.9,
+     "time": 1046.6,
+     "effort": 1352.7
     },
     "spark": {
      "dist": [
-      90.5,
       114.4,
       72.4,
-      95.6
+      95.6,
+      132.1
      ],
      "elev": [
-      501,
       460,
       288,
-      274
+      274,
+      672
      ],
      "time": [
-      648.3,
       653.1,
       567.6,
-      936.8
+      936.8,
+      1046.0
      ],
      "effort": [
-      1045,
       1083,
       1119,
-      1530
+      1530,
+      1702
      ]
     }
    },
    "Run": {
-    "dist": 1993.4,
-    "elev": 8968,
-    "time": 11060.2,
-    "effort": 14059,
+    "dist": 0,
+    "elev": 0,
+    "time": 0.0,
+    "effort": 0,
     "avg": {
-     "dist": 173.8,
-     "elev": 757.3,
-     "time": 971.1,
-     "effort": 1183.9
+     "dist": 166.7,
+     "elev": 753.4,
+     "time": 924.8,
+     "effort": 1175.8
     },
     "spark": {
      "dist": [
-      90.5,
       114.4,
       71.6,
-      95.6
+      95.6,
+      132.1
      ],
      "elev": [
-      501,
       460,
       288,
-      274
+      274,
+      672
      ],
      "time": [
-      495.1,
       616.5,
       364.6,
-      497.2
+      497.2,
+      722.0
      ],
      "effort": [
-      794,
       1008,
       705,
-      934
+      934,
+      1219
      ]
     }
    },
@@ -5124,10 +5133,10 @@ window.ATHLETE = {
     "time": 0.0,
     "effort": 0,
     "avg": {
-     "dist": 0.9,
-     "elev": 4.8,
-     "time": 3.4,
-     "effort": 0.4
+     "dist": 0,
+     "elev": 0,
+     "time": 0.0,
+     "effort": 0
     },
     "spark": {
      "dist": [
@@ -5157,10 +5166,10 @@ window.ATHLETE = {
     }
    },
    "Swim": {
-    "dist": 3.1,
+    "dist": 0,
     "elev": 0,
-    "time": 68.9,
-    "effort": 114,
+    "time": 0.0,
+    "effort": 0,
     "avg": {
      "dist": 0.3,
      "elev": 0,
@@ -5170,8 +5179,8 @@ window.ATHLETE = {
     "spark": {
      "dist": [
       0,
-      0,
       0.8,
+      0,
       0
      ],
      "elev": [
@@ -5182,14 +5191,14 @@ window.ATHLETE = {
      ],
      "time": [
       0.0,
-      0.0,
       20.1,
+      0.0,
       0.0
      ],
      "effort": [
       0,
-      0,
       23,
+      0,
       0
      ]
     }
@@ -5197,13 +5206,21 @@ window.ATHLETE = {
   }
  },
  "load": {
-  "ctl": 48.3,
-  "atl": 45.7,
-  "tsb": 2.7,
-  "ctl_d": -1.5,
-  "atl_d": -15.6
+  "ctl": 48.4,
+  "atl": 45.4,
+  "tsb": 3.0,
+  "ctl_d": -0.3,
+  "atl_d": -7.1
  },
  "latestRuns": [
+  {
+   "when": "Thu 31 Dec · 15:22",
+   "dist": 7.05,
+   "pace": "5:20",
+   "time": "37:35",
+   "hr": 147,
+   "elev": 73
+  },
   {
    "when": "Wed 30 Dec · 19:16",
    "dist": 3.68,
@@ -5219,14 +5236,6 @@ window.ATHLETE = {
    "time": "1:18:08",
    "hr": 141,
    "elev": 45
-  },
-  {
-   "when": "Mon 28 Dec · 16:40",
-   "dist": 13.98,
-   "pace": "5:30",
-   "time": "1:16:59",
-   "hr": 153,
-   "elev": 68
   }
  ],
  "racePlan": {
@@ -5235,7 +5244,7 @@ window.ATHLETE = {
     "key": "half",
     "name": "Paris Half Marathon",
     "date": "2027-03-07",
-    "days": 66,
+    "days": 65,
     "estimate": "1:35:39",
     "pb": "1:35:39",
     "faster": 0,
@@ -5245,7 +5254,7 @@ window.ATHLETE = {
     "key": "marathon",
     "name": "Paris Marathon",
     "date": "2027-04-04",
-    "days": 94,
+    "days": 93,
     "estimate": "3:24:59",
     "pb": "3:38:17",
     "faster": 798,
@@ -5266,15 +5275,15 @@ window.ATHLETE = {
   "weekNo": 2,
   "weeksTotal": 15,
   "weekKm": 60.0,
-  "weekDoneKm": 29.7,
-  "baselineKm": 30.0,
-  "recent4wKm": 30.0,
-  "avg12wKm": 22.6,
+  "weekDoneKm": 36.8,
+  "baselineKm": 31.7,
+  "recent4wKm": 31.7,
+  "avg12wKm": 23.2,
   "peakKm": 94,
   "peakWeek": "2027-01-25",
   "planSource": "your plan",
   "notes": [
-   "Form is +2.7 (ATL/CTL 0.94), inside the productive band: no adjustment, plan runs as written."
+   "Form is +3.0 (ATL/CTL 0.94), inside the productive band: no adjustment, plan runs as written."
   ],
   "sessions": [
    {
@@ -5308,10 +5317,10 @@ window.ATHLETE = {
     "day": "Thu",
     "date": "2026-12-31",
     "title": "Easy",
-    "km": 7,
-    "detail": "7 km easy, 5:20 to 5:52/km, HR under 164 bpm",
-    "status": "today",
-    "doneKm": 0
+    "km": 8,
+    "detail": "8 km easy, 5:20 to 5:52/km, HR under 164 bpm",
+    "status": "done",
+    "doneKm": 7.1
    },
    {
     "day": "Fri",
@@ -5326,8 +5335,8 @@ window.ATHLETE = {
     "day": "Sat",
     "date": "2027-01-02",
     "title": "Easy + strides",
-    "km": 9,
-    "detail": "9 km easy, 5:20 to 5:52/km, HR under 164 bpm, then 6 × 20 s strides",
+    "km": 8,
+    "detail": "8 km easy, 5:20 to 5:52/km, HR under 164 bpm, then 6 × 20 s strides",
     "status": "upcoming",
     "doneKm": 0
    },
@@ -5349,9 +5358,9 @@ window.ATHLETE = {
     "type": "load",
     "group": "Base",
     "km": 60.0,
-    "doneKm": 29.7,
+    "doneKm": 36.8,
     "provisional": false,
-    "leftKm": 30.3,
+    "leftKm": 23.2,
     "behindKm": 0.0,
     "sessions": [
      {
@@ -5385,10 +5394,10 @@ window.ATHLETE = {
       "day": "Thu",
       "date": "2026-12-31",
       "title": "Easy",
-      "km": 7,
-      "detail": "7 km easy, 5:20 to 5:52/km, HR under 164 bpm",
-      "status": "today",
-      "doneKm": 0
+      "km": 8,
+      "detail": "8 km easy, 5:20 to 5:52/km, HR under 164 bpm",
+      "status": "done",
+      "doneKm": 7.1
      },
      {
       "day": "Fri",
@@ -5403,8 +5412,8 @@ window.ATHLETE = {
       "day": "Sat",
       "date": "2027-01-02",
       "title": "Easy + strides",
-      "km": 9,
-      "detail": "9 km easy, 5:20 to 5:52/km, HR under 164 bpm, then 6 × 20 s strides",
+      "km": 8,
+      "detail": "8 km easy, 5:20 to 5:52/km, HR under 164 bpm, then 6 × 20 s strides",
       "status": "upcoming",
       "doneKm": 0
      },
@@ -5867,9 +5876,9 @@ window.ATHLETE = {
    }
   ],
   "form": {
-   "ctl": 48.3,
-   "atl": 45.7,
-   "tsb": 2.7,
+   "ctl": 48.4,
+   "atl": 45.4,
+   "tsb": 3.0,
    "ratio": 0.94
   }
  }
