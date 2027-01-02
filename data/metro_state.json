@@ -2270,7 +2270,7 @@
         "disrupted": false
       },
       "6": {
-        "disrupted": false
+        "disrupted": true
       },
       "7": {
         "disrupted": false
@@ -2279,7 +2279,7 @@
         "disrupted": false
       },
       "8": {
-        "disrupted": false
+        "disrupted": true
       },
       "9": {
         "disrupted": false
@@ -3198,6 +3198,26 @@
       "severity": "perturbed",
       "title": "Métro 11 : Ajustement de l'intervalle entre les trains - Vitesse réduite",
       "body": "Les trains circulent à vitesse réduite sur toute la ligne en raison d'un ajustement de l'intervalle entre les trains à Châtelet .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "55f2b078-f4d2-4fa1-a216-a75cd509168c": {
+      "line": "6",
+      "first_seen": "2027-01-02",
+      "severity": "perturbed",
+      "title": "Métro 6 : Personnes sur les voies - Trafic perturbé",
+      "body": "Le trafic est perturbé sur toute la ligne en raison de personnes sur les voies à Nation .",
+      "tags": [
+        "Actualité"
+      ]
+    },
+    "de91c17f-3ee3-43c2-9d2f-459fa7a739e1": {
+      "line": "8",
+      "first_seen": "2027-01-02",
+      "severity": "perturbed",
+      "title": "Métro 8 : Panne de signalisation - Reprise progressive / trafic reste perturbé",
+      "body": "Le trafic reprend mais reste perturbé sur toute la ligne en raison d'une panne de signalisation à Créteil – Université .",
       "tags": [
         "Actualité"
       ]
