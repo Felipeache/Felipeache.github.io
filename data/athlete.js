@@ -4738,84 +4738,84 @@ window.ATHLETE = {
  ],
  "name": "Luis Felipe Henao",
  "initials": "LH",
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "source": "Garmin",
  "effortLabel": "Effort (estimate)",
  "ranges": {
   "Last 7 Days": {
    "All": {
-    "dist": 62.5,
-    "elev": 360,
-    "time": 366.5,
-    "effort": 334,
+    "dist": 61.0,
+    "elev": 349,
+    "time": 356.4,
+    "effort": 325,
     "avg": {
-     "dist": 22.3,
-     "elev": 107.2,
-     "time": 200.1,
-     "effort": 391.5
+     "dist": 22.6,
+     "elev": 110,
+     "time": 202.6,
+     "effort": 393.8
     },
     "spark": {
      "dist": [
       17.7,
-      24.6,
-      22.2,
-      62.5
+      28.1,
+      20.2,
+      61.0
      ],
      "elev": [
       89,
-      136,
-      87,
-      360
+      149,
+      85,
+      349
      ],
      "time": [
       138.1,
-      266.8,
-      166.3,
-      366.5
+      286.4,
+      156.8,
+      356.4
      ],
      "effort": [
       256,
-      487,
-      371,
-      334
+      516,
+      351,
+      325
      ]
     }
    },
    "Run": {
-    "dist": 62.5,
-    "elev": 360,
-    "time": 366.5,
-    "effort": 334,
+    "dist": 61.0,
+    "elev": 349,
+    "time": 356.4,
+    "effort": 325,
     "avg": {
-     "dist": 22.3,
-     "elev": 107.2,
-     "time": 116.3,
-     "effort": 251
+     "dist": 22.6,
+     "elev": 110,
+     "time": 118.8,
+     "effort": 253.2
     },
     "spark": {
      "dist": [
       17.7,
-      24.6,
-      22.2,
-      62.5
+      28.1,
+      20.2,
+      61.0
      ],
      "elev": [
       89,
-      136,
-      87,
-      360
+      149,
+      85,
+      349
      ],
      "time": [
       89.7,
-      127.1,
-      116.8,
-      366.5
+      146.7,
+      107.2,
+      356.4
      ],
      "effort": [
       177,
-      264,
-      305,
-      334
+      293,
+      285,
+      325
      ]
     }
    },
@@ -4910,27 +4910,27 @@ window.ATHLETE = {
     },
     "spark": {
      "dist": [
-      99.7,
-      85.1,
-      88.0,
+      121.0,
+      68.8,
+      83.0,
       127.0
      ],
      "elev": [
-      406,
-      336,
+      494,
+      248,
       226,
       672
      ],
      "time": [
-      574.1,
-      686.2,
-      868.9,
+      670.5,
+      647.0,
+      811.7,
       995.3
      ],
      "effort": [
-      980,
-      1294,
-      1495,
+      1229,
+      1166,
+      1374,
       1562
      ]
     }
@@ -4948,27 +4948,27 @@ window.ATHLETE = {
     },
     "spark": {
      "dist": [
-      99.7,
-      84.3,
-      88.0,
+      121.0,
+      68.0,
+      83.0,
       127.0
      ],
      "elev": [
-      406,
-      336,
+      494,
+      248,
       226,
       672
      ],
      "time": [
-      537.5,
-      433.6,
-      450.1,
+      633.9,
+      359.0,
+      428.3,
       700.1
      ],
      "effort": [
-      905,
-      791,
-      987,
+      1154,
+      662,
+      867,
       1080
      ]
     }
@@ -5206,11 +5206,11 @@ window.ATHLETE = {
   }
  },
  "load": {
-  "ctl": 48.4,
-  "atl": 45.4,
-  "tsb": 3.0,
-  "ctl_d": -0.3,
-  "atl_d": -7.1
+  "ctl": 47.2,
+  "atl": 38.9,
+  "tsb": 8.3,
+  "ctl_d": -0.5,
+  "atl_d": -7.4
  },
  "latestRuns": [
   {
@@ -5244,7 +5244,7 @@ window.ATHLETE = {
     "key": "half",
     "name": "Paris Half Marathon",
     "date": "2027-03-07",
-    "days": 65,
+    "days": 64,
     "estimate": "1:35:39",
     "pb": "1:35:39",
     "faster": 0,
@@ -5254,7 +5254,7 @@ window.ATHLETE = {
     "key": "marathon",
     "name": "Paris Marathon",
     "date": "2027-04-04",
-    "days": 93,
+    "days": 92,
     "estimate": "3:24:59",
     "pb": "3:38:17",
     "faster": 798,
@@ -5278,12 +5278,12 @@ window.ATHLETE = {
   "weekDoneKm": 36.8,
   "baselineKm": 31.7,
   "recent4wKm": 31.7,
-  "avg12wKm": 23.2,
+  "avg12wKm": 22.8,
   "peakKm": 94,
   "peakWeek": "2027-01-25",
   "planSource": "your plan",
   "notes": [
-   "Form is +3.0 (ATL/CTL 0.94), inside the productive band: no adjustment, plan runs as written."
+   "Form is +8.3 (ATL/CTL 0.82), inside the productive band: no adjustment, plan runs as written."
   ],
   "sessions": [
    {
@@ -5337,7 +5337,7 @@ window.ATHLETE = {
     "title": "Easy + strides",
     "km": 8,
     "detail": "8 km easy, 5:20 to 5:52/km, HR under 164 bpm, then 6 × 20 s strides",
-    "status": "upcoming",
+    "status": "today",
     "doneKm": 0
    },
    {
@@ -5414,7 +5414,7 @@ window.ATHLETE = {
       "title": "Easy + strides",
       "km": 8,
       "detail": "8 km easy, 5:20 to 5:52/km, HR under 164 bpm, then 6 × 20 s strides",
-      "status": "upcoming",
+      "status": "today",
       "doneKm": 0
      },
      {
@@ -5876,10 +5876,10 @@ window.ATHLETE = {
    }
   ],
   "form": {
-   "ctl": 48.4,
-   "atl": 45.4,
-   "tsb": 3.0,
-   "ratio": 0.94
+   "ctl": 47.2,
+   "atl": 38.9,
+   "tsb": 8.3,
+   "ratio": 0.82
   }
  }
 };
